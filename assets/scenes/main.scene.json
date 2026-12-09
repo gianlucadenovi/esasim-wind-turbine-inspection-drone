@@ -10,11 +10,19 @@
   "scenes/look.js",
   "scenes/ground.js",
   "scenes/nature.js",
+  "scenes/lighthouse.js",
+  "scenes/rocks.js",
+  "scenes/trees.js",
+  "scenes/dust.js",
+  "scenes/structure.js",
+  "scenes/forces.js",
+  "scenes/props.js",
   "scenes/main.js"
  ],
  "data": {
   "smooth": 0.25,
-  "delay": 2.0
+  "delay": 3.5,
+  "max_gap": 4
  },
  "environment": {
   "sky": "sunset",
@@ -55,13 +63,24 @@
    "position": [
     0,
     0,
-    0
+    -0.25
    ],
    "rotation": [
     0,
     0,
     180
-   ]
+   ],
+   "parts": {
+    "hub": {
+     "rotation": [
+      {
+       "expr": "0 - (@site.rotor or 0)"
+      },
+      0,
+      0
+     ]
+    }
+   }
   },
   {
    "id": "turbine_2",
@@ -69,7 +88,7 @@
    "position": [
     -249.0,
     -25.5,
-    22.58
+    22.33
    ],
    "rotation": [
     0,
@@ -91,7 +110,9 @@
   {
    "id": "drone",
    "model": "hexa_xt2_333380157.preview.glb",
-   "position": "@drone.pos",
+   "position": {
+    "expr": "@drone.pos or [4.6, 2.9, 0.18]"
+   },
    "rotation": "@drone.quat",
    "parts": {
     "base_link": {
@@ -145,14 +166,18 @@
     },
     "leg_l": {
      "rotation": [
-      "@drone.gear_l",
+      {
+       "expr": "@drone.pos ? @drone.gear_l : -90"
+      },
       0,
       0
      ]
     },
     "leg_r": {
      "rotation": [
-      "@drone.gear_r",
+      {
+       "expr": "@drone.pos ? @drone.gear_r : 90"
+      },
       0,
       0
      ]
@@ -165,6 +190,39 @@
      ]
     }
    }
+  },
+  {
+   "id": "lighthouse",
+   "model": "models/lighthouse.glb",
+   "position": [
+    -55.3,
+    88.2,
+    -5.225
+   ],
+   "rotation": [
+    0,
+    0,
+    -237.91
+   ],
+   "scale": 5
+  },
+  {
+   "id": "rocks_src",
+   "model": "models/rocks.glb",
+   "position": [
+    0,
+    0,
+    -500
+   ]
+  },
+  {
+   "id": "trees_src",
+   "model": "models/trees.glb",
+   "position": [
+    0,
+    0,
+    -600
+   ]
   }
  ],
  "cameras": [
@@ -203,23 +261,54 @@
  ],
  "sounds": [
   {
-   "synth": "rotor",
+   "sound": "sounds/drone.ogg",
    "parent": "drone",
-   "rate": "@drone.rpm"
+   "radius": 30,
+   "volume": {
+    "expr": "S3D_SOUND * clamp((@drone.rpm_mean or 0) / 3650, 0, 1)"
+   },
+   "pitch": {
+    "expr": "clamp(0.25 + 0.95 * (@drone.rpm_mean or 0) / 4400, 0.25, 1.2)"
+   }
   },
   {
-   "synth": "wind",
+   "sound": "sounds/ocean.ogg",
    "volume": {
-    "bind": "@drone.wind_speed",
-    "map": [
-     0,
-     20
-    ],
-    "to": [
-     0,
-     0.6
-    ]
+    "expr": "S3D_SOUND * 0.55"
    }
+  },
+  {
+   "sound": "sounds/gulls.ogg",
+   "volume": {
+    "expr": "S3D_SOUND * 0.3"
+   }
+  },
+  {
+   "sound": "sounds/wind.ogg",
+   "volume": {
+    "expr": "S3D_SOUND * clamp(0.08 + 0.62 * (@drone.wind_speed or 0) / 20, 0, 0.7)"
+   }
+  }
+ ],
+ "controls": [
+  {
+   "type": "slider",
+   "name": "wind",
+   "min": 0,
+   "max": 16,
+   "value": 9,
+   "label": "Wind (m/s)"
+  },
+  {
+   "type": "toggle",
+   "name": "coverage",
+   "label": "Inspection colours",
+   "value": true
+  },
+  {
+   "type": "button",
+   "label": "Finish",
+   "send": "finish"
   }
  ]
 }

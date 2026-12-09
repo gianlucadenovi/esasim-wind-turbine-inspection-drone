@@ -10,11 +10,15 @@
   "scenes/look.js",
   "scenes/ground.js",
   "scenes/nature.js",
+  "scenes/lighthouse.js",
+  "scenes/rocks.js",
+  "scenes/trees.js",
   "scenes/camera.js"
  ],
  "data": {
   "smooth": 0.25,
-  "delay": 2.0
+  "delay": 3.5,
+  "max_gap": 4
  },
  "environment": {
   "sky": "sunset",
@@ -55,13 +59,24 @@
    "position": [
     0,
     0,
-    0
+    -0.25
    ],
    "rotation": [
     0,
     0,
     180
-   ]
+   ],
+   "parts": {
+    "hub": {
+     "rotation": [
+      {
+       "expr": "0 - (@site.rotor or 0)"
+      },
+      0,
+      0
+     ]
+    }
+   }
   },
   {
    "id": "turbine_2",
@@ -69,7 +84,7 @@
    "position": [
     -249.0,
     -25.5,
-    22.58
+    22.33
    ],
    "rotation": [
     0,
@@ -165,6 +180,39 @@
      ]
     }
    }
+  },
+  {
+   "id": "lighthouse",
+   "model": "models/lighthouse.glb",
+   "position": [
+    -55.3,
+    88.2,
+    -5.225
+   ],
+   "rotation": [
+    0,
+    0,
+    -237.91
+   ],
+   "scale": 5
+  },
+  {
+   "id": "rocks_src",
+   "model": "models/rocks.glb",
+   "position": [
+    0,
+    0,
+    -500
+   ]
+  },
+  {
+   "id": "trees_src",
+   "model": "models/trees.glb",
+   "position": [
+    0,
+    0,
+    -600
+   ]
   }
  ],
  "cameras": [

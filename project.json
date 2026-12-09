@@ -5,7 +5,7 @@
         "workspace": "Gianluca De Novi's workspace"
     },
     "name": "Wind turbine inspection drone",
-    "description": "An inspection quadcopter learns to hold its position against gusty, shifting sea wind (PPO), a camera detector learns to find cracks, rust, leading-edge erosion and lightning damage on rendered photos (YOLO), then the drone inspects a whole offshore turbine — tower, nacelle and the three blades — live in 3D, with a findings report.",
+    "description": "An inspection hexacopter learns to hold its position in gusty, shifting wind (PPO), a camera detector learns to find cracks, rust, leading-edge erosion and lightning damage on rendered photos (YOLO), then the drone inspects a whole onshore wind turbine (tower, nacelle and the three blades) live in 3D, with its findings, their photos and a report.",
     "type": "drones",
     "cover": "c2",
     "cover_file": "assets/cover.svg",
@@ -32,8 +32,8 @@
         {
             "name": "3 · Inspect the turbine",
             "file": "blueprints/3-inspect-the-turbine.json",
-            "published_version": 13,
-            "nodes": 12
+            "published_version": 17,
+            "nodes": 11
         },
         {
             "name": "Maintenance · Probe the marketplace models",
@@ -45,8 +45,13 @@
     "blocks": [
         {
             "id": "ws-wind-turbine-inspection-drone",
-            "version": 23,
+            "version": 41,
             "name": "Wind turbine inspection drone"
+        },
+        {
+            "id": "ws-findings-with-photos",
+            "version": 1,
+            "name": "Findings with photos"
         },
         {
             "id": "ws-turbine-and-drone-probe-scratch",

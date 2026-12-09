@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Wind turbine inspection drone (ws-wind-turbine-inspection-drone) · version 23 · worker block, Python: def run(ctx)
+# Wind turbine inspection drone (ws-wind-turbine-inspection-drone) · version 41 · worker block, Python: def run(ctx)
 # An onshore turbine on Northumberlandia and an M600-class hexacopter with a Zenmuse XT2: make the 3D models, learn to fly the six rotors and hold station in gusty shifting wind (PPO), learn to see crac
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-09
@@ -496,8 +496,9 @@ def _mat_tex(model, m):
         return int(t)
 
 
-def use(folder, rows=None):
-    """reads the turbine in folder and installs it into part_geom"""
+def use(folder, rows=None, rotor_deg=0.0):
+    """reads the turbine in folder and installs it into part_geom, its rotor turned rotor_deg from the model's own
+    pose (the rotor joint's angle: where the rotor happens to be parked on the day)"""
     import numpy as np
     import mujoco
     global ROT
@@ -505,6 +506,10 @@ def use(folder, rows=None):
     xml = find_xml(folder)
     model = mujoco.MjModel.from_xml_path(xml)
     data = mujoco.MjData(model)
+    try:
+        data.qpos[model.jnt_qposadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "rotor")]] = math.radians(rotor_deg)
+    except Exception:
+        pass
     mujoco.mj_forward(model, data)
     ROT = np.diag([-1.0, -1.0, 1.0])
     texs = _textures(model)
@@ -1408,6 +1413,8 @@ T_ROTOR = 50.0                            # the most one rotor pushes (N); hover
 MOTOR_LAG = 0.08                          # the rotors' thrust lag (s)
 CDA_H, CDA_V = 0.20, 0.42                 # drag area sideways and vertical (m2)
 C_ROT = 0.06                              # rotational damping (N m s)
+H_CP = 0.06                               # the wind's drag acts 6 cm above the centre of mass (the arms, the rotors, the
+                                          # GPS mast sit above it; the battery and the gimbal below): a lean, a moment
 TILT_MAX = math.radians(25)               # the hand-written controller keeps the M600's attitude limit
 DT, SUB = 0.005, 4                        # physics at 200 Hz, a decision every 4 steps (50 Hz)
 OBS = 43
@@ -1533,12 +1540,16 @@ class Drones:
         Fd = -0.5 * RHO * CDA_H * dh.norm(dim=-1, keepdim=True) * dh
         Fd[:, 2] = Fd[:, 2] - 0.5 * RHO * CDA_V * va[:, 2].abs() * va[:, 2]
         F = thrust + Fd
+        # the drag's moment about the centre of mass (it acts at the centre of pressure, H_CP up the body's z axis)
+        Mw = torch.cross(R[:, :, 2] * H_CP, Fd, dim=-1)
+        self.Fd, self.Mw = Fd, Mw
         self.acc_meas = F / MASS                                   # what the accelerometer reads (world frame)
         acc = self.acc_meas - torch.tensor([0.0, 0.0, G0], device=self.dev)
         self.vel = self.vel + acc * dt
         self.pos = self.pos + self.vel * dt
         # the torques in the body: the arms' lever on each thrust, and the rotors' reaction about z
         tau = torch.stack([(self.r[:, 1] * self.T).sum(-1), (-self.r[:, 0] * self.T).sum(-1), (self.k * self.T).sum(-1)], -1)
+        tau = tau + (R.transpose(1, 2) @ Mw.unsqueeze(-1)).squeeze(-1)
         Jw = self.J * self.w
         wdot = (tau - torch.cross(self.w, Jw, dim=-1) - C_ROT * self.w) / self.J
         self.w = self.w + wdot * dt
@@ -2183,6 +2194,9 @@ import math
 STANDOFF = 8.0           # metres from the surface the camera looks at
 SAFE_X = -22.0           # the clear plane upwind of the rotor, for the transfers
 PASS_V, MOVE_V = 2.0, 3.5
+R_COLLIDE = 0.8                   # the drone's reach from its centre (arms and rotor tips), less a little: closer is a hit
+LAUNCH_XY = (4.6, 2.9)            # where the drone stands to take off: on the pad by the tower, beside the door stairs
+                                  # (main.scene.json shows the drone there until the flight's first data)
 
 
 def _pts(a, b, step=0.5):
@@ -2249,6 +2263,15 @@ def plan(parts=("tower", "nacelle", "blades"), ground=None, rng=None):
         tower) back off along the line from the surface they look at, up to 6 m more; the rest are left out, and
         the drone goes round them between the pieces of the pass"""
         P = [np.asarray(p, float) for p in P]
+        # the camera looks straight ahead, level (it is fixed to the drone, steadied only against the drone's lean): so
+        # the drone flies level with the point it photographs, at the same distance, off to the side of it
+        for n, (p, l) in enumerate(zip(P, L)):
+            l = np.asarray(l, float); dv = p - l; dist = float(np.linalg.norm(dv)); vh = np.array([dv[0], dv[1], 0.0]); nh = float(np.linalg.norm(vh))
+            if nh > 0.2 * dist:
+                P[n] = l + vh / nh * dist
+            else:                                          # straight above or below (the nacelle's top): to its side instead,
+                side = 1.0 if l[1] >= 0 else -1.0          # square to the rotor's axis (x), never along it into the rotor
+                P[n] = l + np.array([0.0, side, 0.0]) * dist
         outs, push = [], []
         for p, l in zip(P, L):
             out = p - np.asarray(l, float); out /= max(np.linalg.norm(out), 1e-6)
@@ -2313,19 +2336,26 @@ def plan(parts=("tower", "nacelle", "blades"), ground=None, rng=None):
                 best, best_key = pts, key
         leg(best, [None] * len(best), "transfer", "transfer", MOVE_V)
 
-    # take-off: somewhere round the hill, 35-70 m from the tower, on the ground
-    az = rng.uniform(0, 2 * math.pi)
-    rr = rng.uniform(35, 70)
-    lx, ly = rr * math.cos(az), rr * math.sin(az)
-    if lx > G.HUB[0] - tip - 5 and lx < down_x and abs(ly) < tip + 5:       # not under the rotor
-        lx = G.HUB[0] - tip - 8
-    Si = __import__("part_site")
-    for _ in range(40):                                  # nor near the other hill's turbine
-        if math.hypot(lx - Si.TURBINE2[0], ly - Si.TURBINE2[1]) > 50:
-            break
-        az = rng.uniform(-math.pi / 2, math.pi / 2); rr = rng.uniform(35, 70)
-        lx, ly = rr * math.cos(az), rr * math.sin(az)
-    launch = np.array([lx, ly, gz(lx, ly) + 0.4])
+    # take-off: from the level ground at the tower's foot, as a crew would set up beside the tower: 10-13 m from its
+    # axis, wherever round it is clearest of the door's stairs and the tower itself (and flattest)
+    from scipy.spatial import cKDTree
+    D = tree.data
+    near = D[(np.hypot(D[:, 0], D[:, 1]) < 22) & (D[:, 2] < 8)]
+    near = near[np.array([p[2] > gz(p[0], p[1]) + 0.3 for p in near], bool)] if len(near) else near
+    stuff = cKDTree(near[:, :2]) if len(near) else None   # the tower's foot, its stairs (seen from above)
+    best_l, best_s = None, None
+    for k in range(24):
+        az = 2 * math.pi * k / 24 + rng.uniform(-0.05, 0.05)
+        for rr in (10.5, 12.0, 13.5):
+            lx, ly = rr * math.cos(az), rr * math.sin(az)
+            z0 = gz(lx, ly)
+            slope = max(abs(gz(lx + 1.5, ly) - gz(lx - 1.5, ly)), abs(gz(lx, ly + 1.5) - gz(lx, ly - 1.5))) / 3.0
+            clear = float(stuff.query([lx, ly])[0]) if stuff is not None else 8.0
+            score = min(clear, 8.0) - 25.0 * slope + rng.uniform(0, 0.3)
+            if best_s is None or score > best_s:
+                best_s, best_l = score, (lx, ly)
+    lx, ly = LAUNCH_XY if LAUNCH_XY is not None else best_l   # the crew's spot: always the same, so the views can
+    launch = np.array([lx, ly, gz(lx, ly) + 0.4])             # show the drone there before the run sends anything
     climb = launch + np.array([0, 0, 12.0])
     leg(_pts(launch, climb), [None] * 999, "transfer", "Taking off", 1.5)
 
@@ -2395,7 +2425,7 @@ def plan(parts=("tower", "nacelle", "blades"), ground=None, rng=None):
                 roof = np.full(len(xs), top - 0.2)
             L = [[x, G.HUB[1], z] for x, z in zip(xs, roof)]
             P = [[x, G.HUB[1], float(roof.max()) + h] for x in xs]          # level, 6 m over the highest point
-            safe_pass(P, L, "nacelle", "Nacelle, from above", PASS_V, via_safe=False)
+            safe_pass(P, L, "nacelle", "Nacelle, from the side", PASS_V, via_safe=False)   # (the level camera: from beside it, at its roof)
         else:
             _, k, j, outward = job
             name = "blade_" + G.BLADES[k]
@@ -2416,7 +2446,25 @@ def plan(parts=("tower", "nacelle", "blades"), ground=None, rng=None):
     # home: back over the launch point, then down
     transfer(climb, via_safe=False)
     leg(_pts(climb, launch)[1:], [None] * 999, "transfer", "Landing", 1.2)
+
+    def home_from(p):
+        """the way home from p (the battery at its reserve, or the pilot calling the flight off): by the same safe
+        transfers back over the launch point, then straight down onto it"""
+        saved = W[:]
+        del W[:]
+        W.append({"p": np.asarray(p, float), "look": None, "part": "transfer", "pass": "Returning home", "v": MOVE_V, "fov": 40.0})
+        transfer(climb, via_safe=False)
+        for w in W:
+            w["pass"] = "Returning home"
+        leg(_pts(climb, launch)[1:], [None] * 999, "transfer", "Landing", 1.2)
+        H = W[:]
+        W[:] = saved
+        return H
+    HOME[0] = home_from
     return W
+
+
+HOME = [None]
 
 
 # ── the camera's zoom: it keeps the detail on the surface it looks at, whatever the distance the wind leaves it at ──
@@ -2499,6 +2547,15 @@ def mat_quat(M):
     return [(m[0, 2] + m[2, 0]) / s, (m[1, 2] + m[2, 1]) / s, 0.25 * s, (m[1, 0] - m[0, 1]) / s]
 
 
+def quat_mat(q):
+    """a quaternion [x, y, z, w] to a rotation matrix"""
+    import numpy as np
+    x, y, z, w = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                     [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                     [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+
+
 # ── flying the plan ─────────────────────────────────────────────────────────────────────────────────────────────
 def mission_env(seed, wind_mps):
     """one drone in the hold environment, its setpoint driven by the plan instead of reset at random"""
@@ -2525,39 +2582,67 @@ def mission_env(seed, wind_mps):
     return env
 
 
-def fly(W, act_fn, wind_mps=9.0, seed=7, photo_every_m=2.5, on_tick=None, on_photo=None, stop=None, controls=None):
+def fly(W, act_fn, wind_mps=9.0, seed=7, photo_every_m=2.5, on_tick=None, on_photo=None, stop=None, controls=None, rth=None):
     """flies the plan: the setpoint walks along it (slowing when the drone falls behind), the drone follows with
     act_fn; on_tick(state) every control step, on_photo(state, pos, look, rot) every photo_every_m along a pass"""
     import numpy as np
     F = __import__("part_flight")
     torch = F._t()
     env = mission_env(seed, wind_mps)
-    P = np.array([w["p"] for w in W])
-    seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
-    S = np.concatenate([[0], np.cumsum(seg)])
     dtc = F.DT * F.SUB
     s, t, yaw_sp = 0.0, 0.0, None
     next_photo = 0.0
     # a flyable profile along the route, as a flight controller's mission planner would make it: the speed changes by
     # at most ACC_SP, and it slows down before every turn sharper than 20 degrees, so the drone never gets a step
     ACC_SP, V_TURN = 0.8, 0.4
-    U = np.diff(P, axis=0) / np.maximum(seg, 1e-9)[:, None]
-    cosang = (U[:-1] * U[1:]).sum(1)
-    corner_S = S[1:-1][cosang < math.cos(math.radians(20))]
+
+    def setup(W):
+        P = np.array([w["p"] for w in W])
+        seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
+        S = np.concatenate([[0], np.cumsum(seg)])
+        U = np.diff(P, axis=0) / np.maximum(seg, 1e-9)[:, None]
+        cosang = (U[:-1] * U[1:]).sum(1)
+        corner_S = S[1:-1][cosang < math.cos(math.radians(20))]
+        next_look = [None] * len(W)                      # for each waypoint, the next point a pass will look at
+        nxt = None
+        for j in range(len(W) - 1, -1, -1):
+            if W[j]["look"] is not None:
+                nxt = W[j]["look"]
+            next_look[j] = nxt if nxt is not None else (np.asarray(W[j]["p"]) + np.array([10.0, 0.0, -1.5]))
+        return P, seg, S, corner_S, next_look
+    P, seg, S, corner_S, next_look = setup(W)
+    homing = False
+    replan_out = [None]
+    s0_frac = [1.0]
     v_now = 0.0
     d = env.d
     d.set_pose(0, torch.tensor(P[0], dtype=torch.float32), 0.0)
     st = {"err_max": 0.0, "err_sum": 0.0, "steps": 0, "photos": 0}
+    # the turbines' surfaces, for collisions: the drone (its rotors' tips 0.85 m from its centre) touching any of them
+    # breaks it, and the flight ends there
+    ctree = _surfaces(None)
     gim = {"f": None}
-    next_look = [None] * len(W)                          # for each waypoint, the next point a pass will look at
-    nxt = None
-    for j in range(len(W) - 1, -1, -1):
-        if W[j]["look"] is not None:
-            nxt = W[j]["look"]
-        next_look[j] = nxt if nxt is not None else (np.asarray(W[j]["p"]) + np.array([10.0, 0.0, -1.5]))
     while s < S[-1] - 1e-6:
         if stop and stop():
             break
+        if rth and not homing and HOME[0] is not None and t > 5.0:
+            why = rth()
+            if why:
+                i0 = int(np.searchsorted(S, s, side="right") - 1)
+                if W[min(i0 + 1, len(W) - 1)]["pass"] != "Landing":
+                    homing = True
+                    s0_frac[0] = s / max(S[-1], 1e-9)
+                    sp0 = P[min(i0, len(W) - 2)] + (P[min(i0, len(W) - 2) + 1] - P[min(i0, len(W) - 2)]) * ((s - S[min(i0, len(W) - 2)]) / max(seg[min(i0, len(W) - 2)], 1e-9))
+                    W = HOME[0](sp0)
+                    for w in W:
+                        if w["pass"] == "Returning home":
+                            w["pass"] = "Returning home: " + why
+                    P, seg, S, corner_S, next_look = setup(W)
+                    s = 0.0
+                    v_now = min(v_now, 0.6)
+                    st["rth"] = why
+                    replan_out[0] = [list(map(float, w["p"])) for w in W]
+                    st["done"] = float(s0_frac[0])
         if controls:
             c = controls()
             if c.get("wind") is not None:
@@ -2578,14 +2663,15 @@ def fly(W, act_fn, wind_mps=9.0, seed=7, photo_every_m=2.5, on_tick=None, on_pho
         dirv = (P[i + 1] - P[i]) / max(seg[i], 1e-9)
         look = wp["look"]
         # the heading: towards what the camera looks at, along the way on transfers (at most 35 degrees a second)
-        tgt = look if look is not None else sp + dirv * 10
+        # (the camera only looks ahead: between passes the drone already faces where the next one begins)
+        tgt = look if look is not None else next_look[min(i + 1, len(W) - 1)]
         h = np.asarray(tgt) - sp
         want = math.atan2(h[1], h[0]) if np.hypot(h[0], h[1]) > 0.8 else (yaw_sp if yaw_sp is not None else 0.0)
         if yaw_sp is None:
             yaw_sp = want
             d.set_pose(0, torch.tensor(P[0], dtype=torch.float32), want)
         dy = math.atan2(math.sin(want - yaw_sp), math.cos(want - yaw_sp))
-        yaw_sp += max(-math.radians(35) * dtc, min(math.radians(35) * dtc, dy))
+        yaw_sp += max(-math.radians(45) * dtc, min(math.radians(45) * dtc, dy))
         env.sp[0] = torch.tensor(sp, dtype=torch.float32)
         env.sp_v[0] = torch.tensor(dirv * v, dtype=torch.float32)
         env.sp_yaw[0] = yaw_sp
@@ -2593,39 +2679,43 @@ def fly(W, act_fn, wind_mps=9.0, seed=7, photo_every_m=2.5, on_tick=None, on_pho
             env.step(act_fn(env))
         s += v * dtc
         t += dtc
+        hit_d, hit_i = ctree.query(d.pos[0].numpy().astype(float))
+        if hit_d < R_COLLIDE:
+            st["crash"] = {"t": t, "pos": d.pos[0].numpy().astype(float).tolist(), "vel": d.vel[0].numpy().astype(float).tolist(),
+                           "quat": d.quat()[0].numpy().astype(float).tolist(), "surface": ctree.data[hit_i].tolist(), "pass": wp["pass"]}
+            break
         e2 = float((d.pos[0] - env.sp[0]).norm())
         st["err_max"] = max(st["err_max"], e2); st["err_sum"] += e2; st["steps"] += 1
         pos = d.pos[0].numpy().astype(float)
         state = {"t": t, "s": s, "total": float(S[-1]), "pos": pos, "quat": d.quat()[0].numpy().astype(float).tolist(),
                  "yaw": float(d.yaw[0]), "err": e2, "thrust": d.T[0].numpy().astype(float).tolist(), "wind": env.wind_now[0].numpy().astype(float).tolist(),
-                 "wind_speed": float(env.w.U[0]), "part": wp["part"], "pass": wp["pass"], "look": look, "i": i}
-        # the gimbal: on a pass it aims at the surface; between passes it looks ahead to where the next pass begins
-        # (down at the nacelle, up at a blade above). It slews at most 60 degrees a second, pitch -90 to +30 as the
-        # Zenmuse XT2's on the M600, so it turns smoothly and never snaps
-        aim = look if look is not None else next_look[min(i + 1, len(W) - 1)]
-        cpos, rot = gimbal_pose(pos, aim, float(d.yaw[0]))
-        f_want = rot[:, 0]
-        if gim["f"] is None:
-            gim["f"] = f_want.copy()
-        else:
-            c = float(np.clip(np.dot(gim["f"], f_want), -1.0, 1.0)); ang = math.acos(c)
-            step = math.radians(60.0) * dtc
-            if ang > step:
-                axis = np.cross(gim["f"], f_want); na = np.linalg.norm(axis)
-                if na < 1e-9:
-                    axis = np.array([0.0, 0.0, 1.0]); na = 1.0
-                axis /= na
-                v = gim["f"]
-                gim["f"] = v * math.cos(step) + np.cross(axis, v) * math.sin(step) + axis * np.dot(axis, v) * (1 - math.cos(step))
-            else:
-                gim["f"] = f_want.copy()
-        f = gim["f"] / np.linalg.norm(gim["f"])
-        pitch = math.asin(float(np.clip(f[2], -1, 1)))
-        pitch = min(math.radians(30.0), max(math.radians(-90.0), pitch))
-        hz = math.hypot(f[0], f[1]); h = (f[:2] / hz) if hz > 1e-6 else np.array([math.cos(float(d.yaw[0])), math.sin(float(d.yaw[0]))])
-        f = np.array([h[0] * math.cos(pitch), h[1] * math.cos(pitch), math.sin(pitch)])
-        gim["f"] = f
-        cpos, rot = gimbal_pose(pos, cpos + f * 10.0, float(d.yaw[0]))
+                 "wind_speed": float(env.w.U[0]), "wind_force": d.Fd[0].numpy().astype(float).tolist() if hasattr(d, "Fd") else [0.0] * 3,
+                 "wind_moment": d.Mw[0].numpy().astype(float).tolist() if hasattr(d, "Mw") else [0.0] * 3, "part": wp["part"], "pass": wp["pass"], "look": look, "i": i, "replan": replan_out[0]}
+        replan_out[0] = None
+        # the camera: fixed to the drone, looking straight ahead along its heading; the only active thing is the
+        # zoom. Its mount steadies it passively against the drone's roll and pitch up to +-20 degrees (it stays level);
+        # a lean beyond that tilts the picture by the excess, through the mount's dampers (0.15 s)
+        yw = float(d.yaw[0])
+        cpos, rot = gimbal_pose(pos, pos + np.array([10.0 * math.cos(yw), 10.0 * math.sin(yw), -0.26]), yw)
+        qx, qy, qz, qw = state["quat"]
+        roll = math.atan2(2 * (qw * qx + qy * qz), 1 - 2 * (qx * qx + qy * qy))
+        pitch_b = math.asin(max(-1.0, min(1.0, 2 * (qw * qy - qz * qx))))
+        lim = math.radians(20.0)
+        er_t = math.copysign(max(0.0, abs(roll) - lim), roll)
+        ep_t = math.copysign(max(0.0, abs(pitch_b) - lim), pitch_b)
+        ex = gim.setdefault("ex", [0.0, 0.0])
+        kf = 1.0 - math.exp(-dtc / 0.15)
+        ex[0] += (er_t - ex[0]) * kf
+        ex[1] += (ep_t - ex[1]) * kf
+        er, ep = ex
+        if abs(er) > 1e-6 or abs(ep) > 1e-6:
+            cy, sy = math.cos(yw), math.sin(yw)
+            Rz = np.array([[cy, -sy, 0], [sy, cy, 0], [0, 0, 1.0]])
+            cr, sr, cp_, sp_ = math.cos(er), math.sin(er), math.cos(ep), math.sin(ep)
+            Rx = np.array([[1, 0, 0], [0, cr, -sr], [0, sr, cr]])
+            Ry = np.array([[cp_, 0, sp_], [0, 1, 0], [-sp_, 0, cp_]])
+            rot = Rz @ Ry @ Rx @ Rz.T @ rot
+        state["gimbal_excess_deg"] = (math.degrees(er), math.degrees(ep))
         state["cam_pos"], state["cam_rot"] = cpos, rot
         if on_tick:
             on_tick(state)
@@ -2739,6 +2829,9 @@ def load_site(ctx):
     if not terrain:
         ctx.log("No terrain wired in: the turbine stands on open grass")
     return terrain, Si.Ground(terrain)
+
+
+SITE = [None]          # the day's turbine: where its rotor is parked (for the views)
 
 
 def load_turbine(ctx):
@@ -2943,10 +3036,13 @@ def learn_see(ctx):
 
 
 # ── 3 · the inspection ───────────────────────────────────────────────────────────────────────────────────────────
-def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=None, ctl=None, on_live=None):
+def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=None, ctl=None, on_live=None, ground=None):
     """flies a plan with the drone and its gimbal camera streamed to the 3D view, paced to speed x real time"""
     Mi = __import__("part_mission")
     Fl = __import__("part_flight")
+    import threading
+    RESERVE = 30.0                                      # the charge at which the drone heads home (a 30 % landing reserve)
+    import numpy as np
     RPM_HOVER = 3650.0                                  # the M600's 2170 propellers at hover (about 3,600-3,700 rpm)
     ctl = ctl or Controls(ctx)
     lens_mm = _num(ctx, "detail_mm", 4.0)
@@ -2954,10 +3050,153 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
     _T0[0] = t_wall0
     last = {"tick": -1.0, "prog": 0.0, "t0": t_wall0}
     trace = []
-    battery0 = 100.0
+    last["bat"] = 100.0
+    p0 = [float(v) for v in W[0]["p"]]
+    ang = last.setdefault("ang", [0.0] * 6)
+
+    tel_raw, tel_lock = ctx.telemetry, threading.Lock()
+
+    def send_raw(ch, d):
+        with tel_lock:
+            tel_raw(ch, d)
+
+    def ground_sample(tw, pos, q, rpm, pname, extra=None):
+        """the drone standing on the ground (before take-off, after landing): no wind on it, the rotors at rpm"""
+        dt_t = tw - last.get("tg", tw); last["tg"] = tw
+        for k in range(6):
+            ang[k] = (ang[k] + Fl.SPIN[k] * 780.0 * (rpm / RPM_HOVER) * dt_t) % 360.0
+        d = {"t": round(tw, 2), "sim_t": 0.0, "pos": [round(v, 3) for v in pos], "quat": [round(v, 4) for v in q], "err": 0.0,
+             "wind": round(wind, 1), "wind_vec": [round(wind, 2), 0.0, 0.0], "wind_speed": round(wind, 1), "wind_mean": round(wind, 1),
+             "battery": round(last["bat"], 1), "part": "transfer", "pass": pname, "done_pct": 0.0 if not extra else 100.0,
+             "p1": round(ang[0], 1), "p2": round(ang[1], 1), "p3": round(ang[2], 1), "p4": round(ang[3], 1), "p5": round(ang[4], 1), "p6": round(ang[5], 1),
+             "thrust": [0.0] * 6, "rpm": [round(rpm)] * 6, "rpm_mean": round(rpm), "gear_l": -90.0, "gear_r": 90.0, "tilt": 0.0, "landed": False}
+        d.update(extra or {})
+        send_raw("drone", d)
+        yaw = 2 * math.atan2(q[2], q[3])
+        cpos, rot = Mi.gimbal_pose(np.array(pos), np.array(pos) + np.array([10 * math.cos(yaw), 10 * math.sin(yaw), -0.5]), yaw)
+        send_raw("cam", {"t": round(tw, 2), "fov": Mi.LENS_FOV_WIDE, "zoom": 1.0, "dist": 0.0, "gsd_mm": 0.0,
+                              "pos": [round(float(v), 3) for v in cpos], "quat": [round(v, 5) for v in Mi.mat_quat(rot)]})
+
+    # the day's turbine (where its rotor is parked) and the plan as made, for the views (Structure draws it in red)
+    def plan_msg(pts, tw):
+        P = np.asarray(pts, float)
+        if len(P) > 1:
+            keep = [0]
+            for k in range(1, len(P)):
+                if np.linalg.norm(P[k] - P[keep[-1]]) >= 1.0 or k == len(P) - 1:
+                    keep.append(k)
+            P = P[keep]
+        return {"t": round(tw, 2), "pts": [round(float(v), 2) for v in P.ravel()]}
+    if SITE[0]:
+        ctx.telemetry("site", dict(SITE[0], t=0.0))
+    ctx.telemetry("plan", plan_msg([w["p"] for w in W], 0.0))
+
+    # on the ground first, motors off: the crew's checks, then the motors start, idle, and spin up for the take-off
+    # (in a thread: it holds the drone at take-off power until the simulation's first step is ready, so the views
+    # never wait between the two)
+    PRE_OFF, PRE_IDLE, PRE_UP = 5.0, 3.0, 1.2
+    pre = {"go": False}
+
+    def preflight():
+        t_pre = time.time()
+        while True:
+            e = time.time() - t_pre
+            if e > PRE_OFF + PRE_IDLE + PRE_UP and pre["go"]:
+                break
+            if e < PRE_OFF:
+                rpm, pname = 0.0, "On the ground: pre-flight checks"
+            elif e < PRE_OFF + PRE_IDLE:
+                rpm, pname = 1700.0 * min(1.0, (e - PRE_OFF) / 1.5), "Motors started"
+            else:
+                rpm, pname = 1700.0 + (RPM_HOVER - 1700.0) * min(1.0, (e - PRE_OFF - PRE_IDLE) / PRE_UP), "Taking off"
+            ground_sample(time.time() - t_wall0, p0, [0.0, 0.0, 0.0, 1.0], rpm, pname)
+            time.sleep(0.1)
+    pre_th = threading.Thread(target=preflight, daemon=True)
+    pre_th.start()
+    last["t0"] = None
+
+    # The views get the flight at an even pace, whatever the worker does. The simulation runs up to LEAD seconds ahead
+    # of the views; every sample it makes (the drone, the camera, and what the inspection sends meanwhile: photos,
+    # coverage, findings) waits in a queue with the time it is due, and a sender thread lets each go at that time.
+    # A photo being rendered and checked stalls the simulation for a moment, not the views: the queue still holds
+    # seconds of flight. (Before, the stalls reached the views: their clock ran past the newest sample and jumped.)
+    import collections
+    LEAD = 3.0
+    Qs = collections.deque()
+    tel0 = tel_raw
+    flying = {"on": True, "due": time.time() + 9.3}
+
+    def tel_now(ch, d):
+        with tel_lock:
+            tel0(ch, d)
+
+    def tel_q(ch, d, due=None):
+        due = flying["due"] if due is None else due
+        if isinstance(d, dict) and "t" in d:
+            d = dict(d, t=round(due - t_wall0, 2))
+        Qs.append((due, ch, d))
+
+    # Everything the block tells the worker during the flight (telemetry, progress, log lines) goes through this one
+    # thread, in order: the worker's channel is used by one thread only. Progress and log lines go at once.
+    prog0, log0 = ctx.progress, ctx.log
+    Qn = collections.deque()                             # (kind, args): progress and log, not timed
+
+    def sender():
+        while flying["on"] or Qs or Qn:
+            try:
+                while Qn:
+                    kind, args = Qn.popleft()
+                    with tel_lock:
+                        (prog0 if kind == "p" else log0)(*args)
+                if Qs and Qs[0][0] <= time.time():
+                    _, ch, d = Qs.popleft()
+                    with tel_lock:
+                        tel0(ch, d)
+                else:
+                    time.sleep(0.004)
+            except Exception as e:                       # a bad message is dropped, the sender goes on
+                try:
+                    import sys
+                    print("telemetry: %r" % (e,), file=sys.stderr)
+                except Exception:
+                    pass
+
+    def tel_main(ch, d):          # what the rest of the block sends during the flight goes in the queue too, in order
+        tel_q(ch, d)
+    patched = False
+    try:
+        ctx.telemetry = tel_main
+        ctx.progress = lambda *a: Qn.append(("p", a))
+        ctx.log = lambda *a: Qn.append(("l", a))
+        patched = True
+    except Exception:
+        pass
+    th = [threading.Thread(target=sender, daemon=True)]
+    th[0].start()
+
+    def watchdog():               # (if the sender ever stopped, a new one takes over)
+        if not th[0].is_alive() and flying["on"]:
+            th[0] = threading.Thread(target=sender, daemon=True)
+            th[0].start()
+
+    def dt_gear(t):
+        d = max(0.0, t - last.get("tg_gear", t)); last["tg_gear"] = t
+        return d
 
     def tick(st):
         t = st["t"]
+        if last["t0"] is None:                               # the first step: the pre-flight ends here
+            pre["go"] = True
+            pre_th.join()
+            last["t0"] = time.time() + 0.05 - t / max(speed, 0.05)
+        # the battery: six TB48S packs, about 32 min of hover with the XT2, drawn faster when the motors work harder
+        Tn = st.get("thrust") or [Fl.HOVER] * 6
+        load = max(0.2, sum(float(v) for v in Tn) / (6 * Fl.HOVER))
+        last["bat"] = max(0.0, last["bat"] - (t - last.get("tb", 0.0)) * 100.0 / (32 * 60) * load ** 1.5)
+        last["tb"] = t
+        last["pos"], last["quat_raw"] = [float(v) for v in st["pos"]], list(st["quat"])
+        if st.get("replan"):                              # the way home, when the battery or the pilot called it
+            last["replan"] = st["replan"]
         # the flight as flown, every control step for the first 3 minutes: for checking how smoothly it flies
         if t < 180.0:
             trace.append((round(t, 3), *[round(float(v), 4) for v in st["pos"]], *[round(float(v), 5) for v in st["quat"]],
@@ -2965,12 +3204,16 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
         # paced to speed x real time. When the worker falls behind (a photo being rendered and checked), the flight
         # does not race to catch up (the drone would dart about in the views): the clock slips instead, and the views,
         # which play half a second behind, show a steady flight
-        ahead = t / max(speed, 0.05) - (time.time() - last["t0"])
-        if ahead > 0.005:
-            time.sleep(min(ahead, 0.5))
-        elif ahead < -0.25:
-            last["t0"] += (-ahead - 0.25)
-        if t - last["tick"] < 0.05:                     # 20 samples a second to the views
+        due = last["t0"] + t / max(speed, 0.05)              # when the views should show this moment
+        now = time.time()
+        if due - now > LEAD:
+            time.sleep(min(due - now - LEAD, 0.5))
+        elif due < now + 0.05:                               # the queue ran dry (a long stall): the clock slips
+            last["t0"] += now + 0.05 - due
+            due = now + 0.05
+        flying["due"] = due
+        watchdog()
+        if t - last["tick"] < 0.1:                      # 10 samples a second to the views (the worker uploads about 35 items a second: more and the views fall behind)
             return
         last["tick"] = t
         p = st["pos"]
@@ -2987,12 +3230,23 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
         if qp is not None and sum(a * b for a, b in zip(q, qp)) < 0:
             q = [-v for v in q]
         last["q"] = q
-        bat = max(0.0, battery0 - 100 * t / (32 * 60))       # six TB48S packs: about 32 min with the XT2
-        gear = st["pass"] in ("Taking off", "Landing")
+        bat = last["bat"]
+        # the landing gear (the model's legs are drawn folded, out level; -90/+90 swings them down): down on the ground
+        # and below 4 m, folded up 90 degrees, out level, above, swinging at
+        # 50 degrees a second, as the M600's retracting legs do a few metres after take-off and before landing
+        h_agl = float(p[2]) - (p0[2] - 0.4)
+        gw = 90.0 if h_agl > 4.0 else 0.0
+        g = last.get("gear", 0.0)
+        dg = 50.0 * dt_gear(t)
+        g += max(-dg, min(dg, gw - g))
+        last["gear"] = g
         fz = float(st["cam_rot"][2, 0])
         tilt = max(-90.0, min(30.0, math.degrees(math.asin(max(-1.0, min(1.0, fz))))))
-        tw = round(last["t0"] + t / max(speed, 0.05) - t_wall0, 2)      # the flight's own time on the views' clock: evenly spaced
-        ctx.telemetry("drone", {"t": tw, "sim_t": round(t, 2), "pos": [round(float(v), 3) for v in p], "quat": [round(v, 4) for v in q],
+        tw = round(flying["due"] - t_wall0, 2)              # the flight's own time on the views' clock: evenly spaced
+        last["tw"] = tw
+        if last.get("replan"):
+            tel_q("plan", plan_msg(last.pop("replan"), tw))
+        tel_q("drone", {"t": tw, "sim_t": round(t, 2), "pos": [round(float(v), 3) for v in p], "quat": [round(v, 4) for v in q],
                                 "err": round(st["err"], 3), "wind": round(st["wind_speed"], 1), "wind_vec": [round(v, 2) for v in st["wind"]],
                                 "wind_speed": round(math.hypot(st["wind"][0], st["wind"][1]), 1), "wind_mean": round(st["wind_speed"], 1),
                                 "battery": round(bat, 1), "part": st["part"], "pass": st["pass"] if st["pass"] != "transfer" else "Moving to the next pass",
@@ -3002,8 +3256,12 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
                                 "p1": round(ang[0], 1), "p2": round(ang[1], 1), "p3": round(ang[2], 1), "p4": round(ang[3], 1), "p5": round(ang[4], 1), "p6": round(ang[5], 1),
                                 "thrust": [round(float(v), 1) for v in Tr],
                                 "rpm": [round(RPM_HOVER * math.sqrt(max(0.0, float(v)) / Fl.HOVER)) for v in Tr],
-                                "gear_l": -75.0 if gear else 0.0, "gear_r": 75.0 if gear else 0.0,
-                                "tilt": round(-tilt, 1)})
+                                "rpm_mean": round(sum(RPM_HOVER * math.sqrt(max(0.0, float(v)) / Fl.HOVER) for v in Tr) / 6),
+                                "gear_l": round(g - 90.0, 1), "gear_r": round(90.0 - g, 1),
+                                "tilt": round(-tilt, 1), "landed": False,
+                                # the wind's push on the drone (N) and the moment it makes about its centre (N m)
+                                "wf": [round(float(v), 2) for v in st.get("wind_force", [0, 0, 0])],
+                                "wm": [round(float(v), 3) for v in st.get("wind_moment", [0, 0, 0])]})
         if st["look"] is not None:
             dist = float(math.dist(st["look"], st["cam_pos"]))
             fov, zoom, gsd = Mi.lens(dist, lens_mm)
@@ -3013,7 +3271,7 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
         if cp is not None and sum(a * b for a, b in zip(cq, cp)) < 0:
             cq = [-v for v in cq]
         last["cq"] = cq
-        ctx.telemetry("cam", {"t": tw, "fov": round(fov, 2), "zoom": round(zoom, 2), "dist": round(dist, 2), "gsd_mm": round(gsd, 2), "pos": [round(float(v), 3) for v in st["cam_pos"]], "quat": cq})
+        tel_q("cam", {"t": tw, "fov": round(fov, 2), "zoom": round(zoom, 2), "dist": round(dist, 2), "gsd_mm": round(gsd, 2), "pos": [round(float(v), 3) for v in st["cam_pos"]], "quat": cq})
         if on_live is not None:
             on_live(st, dist, fov, zoom, gsd)
         if st["s"] / st["total"] - last["prog"] > 0.01:
@@ -3022,7 +3280,80 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
 
     ctx.telemetry("event", {"t": _clock(), "text": "Flying with %s in %.0f m/s wind" % (label, wind)})
     res = Mi.fly(W, act_fn, wind_mps=wind, seed=int(_num(ctx, "seed", 1)) + 7, photo_every_m=_num(ctx, "photo_every", 2.0),
-                 on_tick=tick, on_photo=on_photo if photos else None, stop=lambda: ctl.finish, controls=ctl)
+                 on_tick=tick, on_photo=on_photo if photos else None, controls=ctl,
+                 rth=lambda: "battery at its 30 % reserve" if last["bat"] < RESERVE else ("inspection called off" if ctl.finish else None))
+    # the queue played out, then back to sending straight away
+    flying["on"] = False
+    th[0].join(timeout=LEAD + 10)
+    if patched:
+        try:
+            ctx.telemetry, ctx.progress, ctx.log = tel0, prog0, log0
+        except Exception:
+            pass
+    crash = res.get("crash")
+    if crash:
+        # it hit the turbine: the rotors break, the drone tumbles and falls (gravity, the air's drag, a bounce off the
+        # surface it struck), and lies where it lands. The mission has failed
+        rng_c = np.random.default_rng(int(crash["t"] * 1000) % 100000)
+        P = np.array(crash["pos"], float); Vv = np.array(crash["vel"], float)
+        nrm = P - np.array(crash["surface"], float); nn = float(np.linalg.norm(nrm)); nrm = nrm / nn if nn > 1e-6 else np.array([0, 0, 1.0])
+        vn = float(Vv @ nrm)
+        if vn < 0:
+            Vv = Vv - 1.3 * vn * nrm                          # it bounces off, losing most of the speed it hit with
+        Vv = Vv + nrm * 1.5
+        q = np.array(crash["quat"], float)
+        w = rng_c.normal(0, 1, 3); w = w / np.linalg.norm(w) * rng_c.uniform(4.0, 7.0)   # tumbling (rad/s)
+        msg = "Collision with the turbine (%s): mission failed" % crash["pass"]
+        ctx.telemetry("event", {"t": _clock(), "text": "The drone hit the turbine on %s and fell: mission failed" % crash["pass"]})
+        def gz_at(x, y):
+            try:
+                return float(ground.z(np.array([x]), np.array([y]))[0]) if ground is not None else p0[2] - 0.4
+            except Exception:
+                return p0[2] - 0.4
+        t_c = time.time(); tw0 = max(last.get("tw", 0.0), t_c - t_wall0 - 0.05); tl = t_c; down = False; e_down = None
+        while True:
+            now = time.time(); dt = min(0.05, now - tl); tl = now; e = now - t_c
+            if not down:
+                Vv = Vv + np.array([0, 0, -9.81]) * dt - 0.5 * 1.225 * 0.3 * np.linalg.norm(Vv) * Vv / 11.91 * dt
+                P = P + Vv * dt
+                a_t = np.linalg.norm(w) * dt; ax = w / max(np.linalg.norm(w), 1e-9)   # (not "ang": the rotors' angles)
+                dq = np.array([*(ax * math.sin(a_t / 2)), math.cos(a_t / 2)])
+                x1, y1, z1, w1 = dq; x2, y2, z2, w2 = q
+                q = np.array([w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2, w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
+                              w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2, w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2]); q /= np.linalg.norm(q)
+                g = gz_at(P[0], P[1])
+                if P[2] <= g + 0.25:                          # on the ground: on its side, still
+                    P[2] = g + 0.25; down = True; e_down = e
+                    yw = 2 * math.atan2(q[2], q[3]); r = math.radians(rng_c.uniform(60, 100))
+                    cy, sy, cr, sr = math.cos(yw / 2), math.sin(yw / 2), math.cos(r / 2), math.sin(r / 2)
+                    q = np.array([sr * cy, sr * sy, cr * sy, cr * cy])
+            ground_sample(tw0 + 0.05 + e, [float(v) for v in P], [float(v) for v in q], 0.0, msg,
+                          {"crashed": True, "landed": False, "gear_l": last.get("gear", 0.0) - 90.0, "gear_r": 90.0 - last.get("gear", 0.0)})
+            if down and e - e_down > 4.0:
+                break
+            if e > 40:
+                break
+            time.sleep(0.1)
+        res["failed"] = msg
+    # down: the motors spin down on the ground, and the battery's charge is read
+    elif "pos" in last:
+        pe, qe = last["pos"], last["quat_raw"]
+        yaw = math.atan2(2 * (qe[3] * qe[2] + qe[0] * qe[1]), 1 - 2 * (qe[1] ** 2 + qe[2] ** 2))
+        ql = [0.0, 0.0, math.sin(yaw / 2), math.cos(yaw / 2)]
+        t_end = time.time()
+        tw0 = max(last.get("tw", 0.0), t_end - t_wall0 - 0.05)
+        why = res.get("rth")
+        msg = "Landed: %s" % ("returned with the battery at its reserve" if why and "battery" in why else "inspection called off" if why else "inspection complete")
+        rpm0 = 3200.0
+        while time.time() - t_end < 7.0:
+            e = time.time() - t_end
+            pos = [pe[0] + (p0[0] - pe[0]) * min(1, e), pe[1] + (p0[1] - pe[1]) * min(1, e), pe[2] + (p0[2] - pe[2]) * min(1, e)] if math.dist(pe, p0) < 3 else pe
+            rpm = rpm0 * math.exp(-e / 0.9) if e < 4.5 else 0.0
+            ground_sample(tw0 + 0.05 + e, pos, ql, rpm, "Motors stopping" if rpm > 0 else msg,
+                          {"landed": rpm == 0, "done_pct": 100.0 if not why else round(100 * res.get("done", 0), 1)})
+            time.sleep(0.1)
+        ctx.telemetry("event", {"t": _clock(), "text": "%s, battery %.0f %%" % (msg, last["bat"])})
+    res["battery"] = last["bat"]
     try:
         with open(ctx.output("metrics", "flight.csv"), "w", encoding="utf-8") as f:
             f.write("t,x,y,z,qx,qy,qz,qw,T1,T2,T3,T4,T5,T6,err\n")
@@ -3062,15 +3393,30 @@ def inspect(ctx):
     if det_files:
         from ultralytics import YOLO
         model = YOLO(sorted(det_files, key=lambda f: f.name)[-1].path)
+    terrain, ground = load_site(ctx)
+    Si = __import__("part_site")
+    # The rotor is parked wherever it stopped (braked and locked, blade A within 60 degrees of straight down), not in
+    # the pose the inspection was planned on. As a crew does, the rotor's angle is read before take-off (the turbine's
+    # SCADA azimuth, checked from the ground: about +-0.5 degrees) and the blade passes are laid out for that angle.
+    # The plan is made on the measured angle; the turbine the drone meets is at the true one.
+    tfiles = [f.path for f in ctx.inputs.get("turbine", [])]
+    txml = [p for p in tfiles if os.path.basename(p).startswith("wind_turbine") and p.endswith(".xml")]
+    rotor_true = float(rng.uniform(-60.0, 60.0)) if txml else 0.0
+    rotor_meas = rotor_true + float(rng.normal(0.0, 0.5)) if txml else 0.0
+    T = __import__("part_turbine")
+    if txml:
+        T.use(os.path.dirname(txml[0]), rotor_deg=rotor_meas)
+    W = Mi.plan(parts, ground=ground, rng=rng)
+    if txml:
+        T.use(os.path.dirname(txml[0]), rotor_deg=rotor_true)
+    SITE[0] = {"rotor": round(rotor_true, 2), "rotor_measured": round(rotor_meas, 2)}
+    ctx.log("Rotor parked at %.1f degrees from the model's pose; measured %.1f (the plan's)" % (rotor_true, rotor_meas))
     ctx.progress(1, "Painting the turbine's defects (seed %d)" % seed)
     tex, defects = G.make_turbine(seed)
     by_id = {d["id"]: d for d in defects}
-    terrain, ground = load_site(ctx)
-    Si = __import__("part_site")
     import tempfile
     cam = Rn.Camera(tempfile.mkdtemp(prefix="turbine-scene-"), tex, seed=SHOWPIECE, terrain=terrain, sun=Si.SUN_DIR)
     haze = float(rng.uniform(3000, 6000))
-    W = Mi.plan(parts, ground=ground, rng=rng)
     cov = Si.Coverage()
     ctx.log("Flight plan: %d passes, %.0f m, about %.1f minutes; pilot: %s; detector: %s" % (
         len(set(w["pass"] for w in W if w["part"] != "transfer")), Mi.plan_length(W), Mi.plan_time(W) / 60, pilot,
@@ -3150,16 +3496,10 @@ def inspect(ctx):
             items = [{"id": f["id"], "kind": f["kind"], "pos": f["pos"], "color": KIND_COL.get(f["kind"], "#ffffff"), "label": "%s · %s" % (f["id"], f["kind"])} for f in S["found"].values()]
             items += [{"id": "?%d" % i, "kind": q["kind"], "pos": q["pos"], "color": "#9aa4b2", "label": "unconfirmed %s" % q["kind"]} for i, q in enumerate(S["fp"])]
             ctx.telemetry("findings", {"t": round(time.time() - S["wall0"], 2), "items": items, "count": len(S["found"]), "false": len(S["fp"])})
-        if time.time() - S["last_sent"] > 0.6 or new:
-            S["last_sent"] = time.time()
-            im = ann if ann is not None else V.draw_boxes(out.copy(), [], pred=True)
-            ctx.telemetry("photo", {"t": round(time.time() - S["wall0"], 2), "image": _data_url(im), "label": "%s · %s · %.1f m · zoom %.1fx · %.1f mm/px%s · %d found" % (name, st["pass"], dist, zoom, gsd, "" if sharp and in_range else " · not counted (%s)" % ("blurred" if not sharp else "out of range"), len(preds)), "file": name})
-            # the live feed holds the photo a moment, with what the detector marked on it
-            ctx.telemetry("live", {"t": round(time.time() - S["wall0"], 2), "image": _data_url(im, width=960, limit=56000),
-                                   "label": "PHOTO %s · %s · %.1f m · zoom %.1fx · %.1f mm/px%s · %d found" % (name, st["pass"], dist, zoom, gsd, "" if sharp and in_range else " · not counted", len(preds))})
-            S["hold_until"] = time.time() + 1.2
-            ctx.telemetry("thumb", {"t": round(time.time() - S["wall0"], 2), "image": _data_url(im, width=480, limit=24000), "label": "%s · %.1f m · zoom %.1fx · %.1f mm/px%s · %d found" % (st["pass"], dist, zoom, gsd, "" if sharp and in_range else " · not counted", len(preds))})
-        if time.time() - S.get("shape_t", -1e9) > 20:            # the cells' places, now and then (for views opened late)
+        # (no pictures in the telemetry: the views draw the camera themselves, and the photos with findings are files
+        # of the photos output, shown in the Findings table. Pictures in the live stream slowed the worker's uploads
+        # until they were sent again late and out of order, and the 3D views stalled waiting for the flight's data)
+        if time.time() - S.get("shape_t", -1e9) > 90:            # the cells' places, now and then (for views opened late)
             S["shape_t"] = time.time()
             ctx.telemetry("shape", dict(shape, t=round(time.time() - S["wall0"], 2)))
         cm = cov.message()
@@ -3186,7 +3526,7 @@ def inspect(ctx):
                                "label": ("%s · %.1f m · zoom %.1fx · %.1f mm/px" % (st["pass"], dist, zoom, gsd)) if dist > 0 else
                                "%s · zoom 1.0x" % (st["pass"] if st["pass"] != "transfer" else "Moving to the next pass")})
 
-    st = fly_live(ctx, W, act_fn, wind, speed=speed, label=pilot, on_photo=photo, on_live=None)   # (the Camera view draws itself in the browser now)
+    st = fly_live(ctx, W, act_fn, wind, speed=speed, label=pilot, on_photo=photo, on_live=None, ground=ground)   # (the Camera view draws itself in the browser now)
     # the report
     parts_in = {"tower": "tower", "nacelle": "nacelle", "blades": "blade"}
     targets = [d for d in defects if any(d["part"].startswith(parts_in[p]) for p in parts if p != "nacelle")]
@@ -3204,7 +3544,7 @@ def inspect(ctx):
         for i, q in enumerate(fp):
             f.write("U%02d,%s,,(none: false alarm),%.2f,%.2f,%.2f,%.2f,,%s,%.1f\n" % (i + 1, q["kind"], q["confidence"], *q["pos"], q["photo"], q["t"]))
     missed = [d for d in targets if d["id"] not in found]
-    lines = ["# Wind turbine inspection report", "",
+    lines = ["# Wind turbine inspection report", ""] + (["**Mission failed.** %s, %.0f s into the flight: the drone broke and fell. What it covered before is below." % (st["failed"], st["crash"]["t"]), ""] if st.get("failed") else []) + [
              "Turbine: onshore, on Northumberlandia, %.0f m tower, %.0f m rotor (parked and locked for the inspection). Inspected: %s." % (G.TOWER_H, 2 * G.TIP_R, parts_sel.lower()), "",
              "| | |", "|---|---|",
              "| Pilot | %s |" % pilot,

@@ -1,0 +1,41 @@
+{
+    "id": "ws-findings-with-photos",
+    "version": "1",
+    "name": "Findings with photos",
+    "category": "My blocks",
+    "icon": "table",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "A table of the inspection's findings, each row with the photo it was found on (click to enlarge)",
+    "help": "Wire the findings table (findings.csv) to Findings and the photos to Photos. Each finding's row shows the photo named in its photo column.",
+    "inputs": [
+        {
+            "id": "data",
+            "label": "Findings",
+            "type": "table",
+            "formats": [
+                "csv"
+            ]
+        },
+        {
+            "id": "photos",
+            "label": "Photos",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "jpg",
+                "png"
+            ]
+        }
+    ],
+    "outputs": [],
+    "params": [],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "esasim": {
+        "version": 1
+    }
+}

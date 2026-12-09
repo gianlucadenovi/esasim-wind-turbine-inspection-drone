@@ -119,30 +119,65 @@ function addDetail(m) {
   m.needsUpdate = true;
 }
 
-// the foundation: a concrete pedestal (2.1 m round, 0.2 m out of the gravel), the tower's flange bolted on it
-function concreteTex() {
-  var c = document.createElement("canvas"); c.width = c.height = 512;
-  var g = c.getContext("2d"); g.fillStyle = "#9d978d"; g.fillRect(0, 0, 512, 512);
-  var img = g.getImageData(0, 0, 512, 512), s = 9;
-  function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-  for (var i = 0; i < img.data.length; i += 4) { var v = (rnd() - 0.5) * 22; img.data[i] += v; img.data[i + 1] += v; img.data[i + 2] += v; }
-  g.putImageData(img, 0, 0);
-  for (var k = 0; k < 40; k++) { g.fillStyle = "rgba(60,55,48," + (0.03 + rnd() * 0.06) + ")"; g.beginPath(); g.arc(rnd() * 512, rnd() * 512, 10 + rnd() * 60, 0, 7); g.fill(); }
-  g.fillStyle = "rgba(70,60,50,0.18)"; g.fillRect(0, 430, 512, 82);          // dirt splashed up its side
-  var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
-}
+// the foundation: a concrete pedestal (2.1 m round, 0.2 m out of the ground), the tower's flange bolted on it.
+// Real cast concrete: formwork board lines every 25 cm, exposed aggregate, air pores, weathering (colour, normal and
+// height maps, 1 m a tile). Up close (under 30 m) the pedestal is a finely divided mesh whose surface the height map
+// raises and pits by up to 1.5 cm; farther away a plain one: tessellation where it can be seen.
+var PADS = [[0, 0, -0.25], [-249.0, -25.5, 22.33]];               // the turbines' feet (as the scenes place them)
 function addPedestal() {
-  var tex = concreteTex();
-  var side = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 });
-  var top = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.88, color: 0xd8d2c6 });
-  var geo = new THREE.CylinderGeometry(2.08, 2.2, 1.6, 72, 1, false);
-  [[0, 0, 0], [-249.0, -25.5, 22.58]].forEach(function (at) {      // the inspected turbine's, and the other hill's
-    var p = new THREE.Mesh(geo, [side, top, side]);
-    p.rotation.x = Math.PI / 2;                                 // the cylinder's axis along the scene's z
-    p.position.set(at[0], at[1], at[2] - 0.6);                  // from 1.4 m into the ground to 0.2 m above it
-    p.castShadow = true; p.receiveShadow = true;
-    S.root.add(p); pedestal = p;
+  var L = new THREE.TextureLoader(), reg = {};
+  function tex(name, srgb, rx, ry) {                              // a texture of the set, repeated rx x ry
+    var e = reg[name];
+    if (!e) {
+      e = reg[name] = { img: null, users: [] };
+      var a = S.ctx.assets.find("textures/" + name);
+      if (a) S.ctx.assets.url(a).then(function (u) { L.load(u, function (t) {
+        e.img = t.image; e.users.forEach(function (k) { k.image = e.img; k.needsUpdate = true; }); }); });
+    }
+    var t = new THREE.Texture(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = S.renderer.capabilities.getMaxAnisotropy();
+    if (e.img) { t.image = e.img; t.needsUpdate = true; }
+    e.users.push(t); return t;
+  }
+  function mats(rx, ry, disp) {
+    var m = new THREE.MeshStandardMaterial({ map: tex("concrete-albedo.jpg", true, rx, ry), normalMap: tex("concrete-normal.jpg", false, rx, ry),
+      roughness: 0.93, metalness: 0, normalScale: new THREE.Vector2(0.9, 0.9) });
+    if (disp) { m.displacementMap = tex("concrete-height.png", false, rx, ry); m.displacementScale = 0.015; m.displacementBias = -0.0075; }
+    m.envMapIntensity = 0.45;
+    return m;
+  }
+  var circ = 2 * Math.PI * 2.14, sideFar = mats(circ, 1.6, false), sideNear = mats(circ, 1.6, true);
+  var topFar = mats(4.2, 4.2, false), topNear = mats(4.2, 4.2, true);
+  var far = new THREE.CylinderGeometry(2.08, 2.2, 1.6, 72, 1, false);
+  var near = new THREE.CylinderGeometry(2.08, 2.2, 1.6, 360, 80, true);
+  // the top's cap finely divided too (rings), so its surface can be raised
+  var capNear = ringify(null, 40);
+  PADS.forEach(function (at) {
+    var lod = new THREE.LOD();
+    var hi = new THREE.Group(), lo = new THREE.Group();
+    var sH = new THREE.Mesh(near, sideNear); var cH = new THREE.Mesh(capNear, topNear);
+    cH.rotation.x = -Math.PI / 2; cH.position.y = 0.8005;
+    hi.add(sH); hi.add(cH);
+    lo.add(new THREE.Mesh(far, [sideFar, topFar, sideFar]));
+    [sH, cH].concat(lo.children).forEach(function (m) { m.castShadow = true; m.receiveShadow = true; });
+    lod.addLevel(hi, 0); lod.addLevel(lo, 30);
+    lod.rotation.x = Math.PI / 2;                               // the cylinder's axis along the scene's z
+    lod.position.set(at[0], at[1], at[2] + 0.2 - 0.8);          // its top 0.2 m above the ground, 1.4 m into it
+    S.root.add(lod); pedestal = lod;
   });
+}
+function ringify(geo, rings) {                                      // a disc with rings of vertices (for displacement)
+  var seg = 360, P = [], UV = [], I = [];
+  for (var r = 0; r <= rings; r++) for (var k = 0; k <= seg; k++) {
+    var rr = 2.08 * r / rings, a = k / seg * Math.PI * 2;
+    P.push(rr * Math.cos(a), rr * Math.sin(a), 0); UV.push(0.5 + rr * Math.cos(a) / 4.16, 0.5 + rr * Math.sin(a) / 4.16);
+  }
+  for (r = 0; r < rings; r++) for (k = 0; k < seg; k++) {
+    var i0 = r * (seg + 1) + k, i1 = i0 + 1, i2 = i0 + seg + 1, i3 = i2 + 1;
+    I.push(i0, i2, i1, i1, i2, i3);
+  }
+  var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I); g.computeVertexNormals(); return g;
 }
 
 // ── the camera never goes into the ground ───────────────────────────────────────────────────────────────────────────
@@ -173,6 +208,7 @@ function groundHeight(x, y) {
   if (Math.min(a, b, e, f) < -1e8) return Math.max(a, b, e, f);
   return (a * (1 - fx) + b * fx) * (1 - fy) + (e * (1 - fx) + f * fx) * fy;
 }
+S.scene.userData.groundHeight = groundHeight;     // (the dust under the drone, the director's ground shots)
 function floorAt(x, y) { return Math.max(SEA_LEVEL, groundHeight(x, y)) + GROUND.CLEAR; }
 // Like a camera on a boom: if the ground comes between the point the camera looks at and the camera, the camera is
 // brought in along that line to just before the ground; if the point itself is in the ground, the camera is lifted.
@@ -181,8 +217,14 @@ function floorAt(x, y) { return Math.max(SEA_LEVEL, groundHeight(x, y)) + GROUND
 function keepAboveGround() {
   var cam = S.camera; if (!GROUND.meshes.length) return null;
   var free = S.controls && S.controls.enabled;
+  if (free) {                                                       // flying freely: only never below the ground (no boom)
+    var cf = S.root.worldToLocal(cam.position.clone()), ff = floorAt(cf.x, cf.y);
+    if (cf.z < ff) { var lift = ff - cf.z; cf.z = ff; var up = S.root.localToWorld(new THREE.Vector3(0, 0, lift)).sub(S.root.localToWorld(new THREE.Vector3()));
+      cam.position.copy(S.root.localToWorld(cf)); S.controls.target.add(up); cam.updateMatrixWorld(); }
+    return null;
+  }
   var lookW = free ? S.controls.target.clone()
-                   : cam.position.clone().add(cam.getWorldDirection(new THREE.Vector3()).multiplyScalar(40));
+                   : cam.position.clone().add(cam.getWorldDirection(new THREE.Vector3()).multiplyScalar(Math.min(40, S.scene.userData.lookDist || 40)));   // (the shot's own subject, when it says how far)
   var c = S.root.worldToLocal(cam.position.clone()), t = S.root.worldToLocal(lookW.clone());
   var L = c.distanceTo(t), n = Math.min(200, Math.max(2, Math.ceil(L / 1.0))), out = null;
   if (t.z > floorAt(t.x, t.y)) {
@@ -200,9 +242,69 @@ function keepAboveGround() {
 }
 var SEA_LEVEL = -92.4;
 
+// The camera never goes into a turbine (its tower, nacelle, blades). Flying freely, a move that would cross a surface
+// stops half a metre before it; in the other modes, if a turbine comes between the camera and what it frames, the
+// camera is brought in along that line to just before the surface (for the picture only, like the ground check).
+var SOLIDS = [], RC = new THREE.Raycaster(), lastFree = null;
+var NW = new THREE.Vector3(), NM = new THREE.Matrix3();
+function solidHit(from, dir, far) {                 // the first surface met from outside (a ray that starts inside a
+  RC.set(from, dir); RC.near = 0; RC.far = far;     // tower leaves it through the inside of its wall: not a wall in the way)
+  var hs = RC.intersectObjects(SOLIDS, false);
+  for (var i = 0; i < hs.length; i++) {
+    var h = hs[i]; if (!h.face) continue;
+    NW.copy(h.face.normal).applyMatrix3(NM.getNormalMatrix(h.object.matrixWorld)).normalize();
+    if (NW.dot(dir) < 0) return h;
+  }
+  return null;
+}
+function keepCamera() {
+  var saved = keepAboveGround();
+  var cam = S.camera, free = S.controls && S.controls.enabled;
+  if (!SOLIDS.length || S.scene.userData.noSolidCheck) return saved;   // (the drone's own camera: where the flight puts it)
+  if (free) {
+    var cur = cam.position.clone();
+    if (lastFree && lastFree.distanceToSquared(cur) > 1e-8) {
+      var d = cur.clone().sub(lastFree), L = d.length(); d.normalize();
+      var h = solidHit(lastFree, d, L + 0.5);
+      if (h) {
+        var np = lastFree.clone().addScaledVector(d, Math.max(0, h.distance - 0.5)), mv = np.clone().sub(cur);
+        cam.position.copy(np); S.controls.target.add(mv); cam.updateMatrixWorld();
+      }
+    }
+    lastFree = cam.position.clone();
+    return saved;
+  }
+  lastFree = null;
+  var ld = S.scene.userData.lookDist; if (!(ld > 0)) ld = 40;
+  var lookW = cam.position.clone().addScaledVector(cam.getWorldDirection(new THREE.Vector3()), Math.min(40, ld));
+  var back = cam.position.clone().sub(lookW), Lb = back.length(); if (Lb < 0.3) return saved; back.normalize();
+  var hb = solidHit(lookW, back, Lb);
+  if (!hb) return saved;
+  var keep = saved || { p: cam.position.clone(), q: cam.quaternion.clone() };
+  cam.position.copy(lookW).addScaledVector(back, Math.max(0.4, hb.distance - 0.6)); cam.lookAt(lookW); cam.updateMatrixWorld();
+  return keep;
+}
+
+// the turbines' shaded sides: lit by the sky only, like the ground in their shadow. The image-based light of the
+// bright sunset sky alone would leave a white tower's shade side far brighter than the shadow it casts on the grass
+var shadeDone = new WeakSet();
+function shadeTurbines() {
+  S.root.traverse(function (o) {
+    if (!o.isMesh || shadeDone.has(o)) return;
+    var n = "", p = o; while (p && n.length < 160) { n += " " + (p.name || ""); p = p.parent; }
+    if (!/turbine/.test(n)) return;
+    shadeDone.add(o); SOLIDS.push(o);
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) {
+      if (m && m.isMeshStandardMaterial) { m.envMapIntensity = 0.32; m.needsUpdate = true; }
+    });
+    o.castShadow = true; o.receiveShadow = true;
+  });
+}
+var shadeN = 0;
 S.on("step", function () {
+  if (shadeN++ % 30 === 0) shadeTurbines();
   if (!ready) setLook();
-  if (S.controls && S.controls.maxPolarAngle > Math.PI * 0.6) S.controls.maxPolarAngle = Math.PI * 0.58;
+
   if (!pedestal) addPedestal();
   // the terrain: smooth normals and the detail texture, once each mesh has come
   S.root.traverse(function (o) {
@@ -264,6 +366,7 @@ function setupOptics() {
     FX.bloom = new A.UnrealBloomPass(new THREE.Vector2(sz.x, sz.y), 0.55, 0.55, 0.92);
     FX.composer.addPass(FX.bloom);
     if (A.OutputPass) FX.composer.addPass(new A.OutputPass());
+    (S.scene.userData.postPasses || []).forEach(function (p) { FX.composer.addPass(p); });   // a view's own last passes (the Camera view's lens)
     FX.composer.setSize(sz.x, sz.y);
   }
   // the sun's disc, far out along its direction: HDR-bright, so it blooms; hidden by whatever stands in front
@@ -282,7 +385,7 @@ function setupOptics() {
 }
 S.on("resize", function (w, h) { if (FX.composer) { FX.composer.setSize(w, h); } });
 S.on("draw", function () {
-  var heldCam = keepAboveGround();
+  var heldCam = keepCamera();
   var r = S.renderer, cam = S.camera;
   if (!FX.flare) setupOptics();
   var sd = dirWorld(SUN);
@@ -295,7 +398,7 @@ S.on("draw", function () {
     FX.visT = now;
     var want = 0;
     if (onScreen) {
-      FX.ray.set(cam.position, sd); FX.ray.far = 5000;
+      FX.ray.set(cam.position, sd); FX.ray.far = 5000; FX.ray.camera = cam;           // (sprites need the camera to be hit-tested)
       var hits = FX.ray.intersectObjects(S.root.children, true).filter(function (h) { return h.object.visible && h.object.isMesh && !(h.object.geometry && h.object.geometry.parameters && h.object.geometry.parameters.width >= 20000); });
       want = hits.length ? 0 : 1;
     }

@@ -54,6 +54,8 @@ var GLSL = [
   "  return h; }",
   "float groundBumps(vec2 p, float spacing) {",
   "  float d = length(p - gCam.xy); float fade = 1.0 - smoothstep(20.0, 60.0, d);",
+  "  float dt = min(min(length(p), length(p - vec2(-249.0, -25.5))), length(p - vec2(-55.3, 88.2)));",   // level round the turbines' and the lighthouse's feet
+  "  fade *= smoothstep(6.5, 11.0, dt);",
   "  if (fade <= 0.0) return 0.0;",
   "  vec2 w = vec2(p.x, -p.y);",                                    // as the normal map is laid (the world's x, z)
   "  float l1 = log2(max(spacing, 0.005) / (2.7 / 512.0)), l2 = log2(max(spacing, 0.005) / (19.0 / 512.0));",

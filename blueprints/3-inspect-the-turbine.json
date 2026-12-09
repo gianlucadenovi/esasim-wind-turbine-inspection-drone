@@ -5,8 +5,8 @@
     },
     "name": "3 · Inspect the turbine",
     "description": "The drone flies the whole inspection live in 3D: tower, nacelle, the three blades; photos, findings in 3D and the report.",
-    "published_version": 13,
-    "updated": "2026-12-09 07:51:32",
+    "published_version": 17,
+    "updated": "2026-12-09 22:00:13",
     "graph": {
         "nodes": [
             {
@@ -71,8 +71,8 @@
                 "x": 380,
                 "y": -60,
                 "params": {
-                    "interval": 0.05,
-                    "channels": "drone,cam,mission,coverage,shape,event",
+                    "interval": 0.2,
+                    "channels": "drone,cam,mission,coverage,shape,event,plan,site",
                     "keep": 8000
                 },
                 "title": "Live"
@@ -100,21 +100,10 @@
                 "title": "Camera"
             },
             {
-                "id": "structure",
-                "type": "scene-3d",
-                "x": 820,
-                "y": 60,
-                "params": {
-                    "scene": "scenes/structure.scene.json",
-                    "quality": "balanced"
-                },
-                "title": "Structure"
-            },
-            {
                 "id": "analytics",
                 "type": "timeline-view",
                 "x": 820,
-                "y": 240,
+                "y": 60,
                 "params": {
                     "values": "drone.wind_speed=Wind (m/s),drone.err=Off its track (m),cam.dist=To the surface (m),cam.zoom=Zoom (x),cam.gsd_mm=Detail (mm/px),mission.covered_pct=Surface inspected (%),mission.photos=Photos,mission.found=Defects found,mission.false_alarms=False alarms,drone.battery=Battery (%)",
                     "events_channel": "event",
@@ -124,9 +113,9 @@
             },
             {
                 "id": "findings",
-                "type": "table-view",
+                "type": "ws-findings-with-photos",
                 "x": 820,
-                "y": 420,
+                "y": 240,
                 "params": [],
                 "title": "Findings"
             },
@@ -134,7 +123,7 @@
                 "id": "report",
                 "type": "text-view",
                 "x": 820,
-                "y": 580,
+                "y": 420,
                 "params": [],
                 "title": "Report"
             }
@@ -207,17 +196,6 @@
                 }
             },
             {
-                "id": "tel.stream>structure.data",
-                "from": {
-                    "node": "tel",
-                    "port": "stream"
-                },
-                "to": {
-                    "node": "structure",
-                    "port": "data"
-                }
-            },
-            {
                 "id": "tel.stream>camera.data",
                 "from": {
                     "node": "tel",
@@ -251,6 +229,17 @@
                 }
             },
             {
+                "id": "mission.photos>findings.photos",
+                "from": {
+                    "node": "mission",
+                    "port": "photos"
+                },
+                "to": {
+                    "node": "findings",
+                    "port": "photos"
+                }
+            },
+            {
                 "id": "mission.report>report.text",
                 "from": {
                     "node": "mission",
@@ -268,31 +257,25 @@
                 "main": {
                     "x": 0,
                     "y": 0,
-                    "w": 6,
+                    "w": 7,
                     "h": 13
                 },
                 "report": {
-                    "x": 3,
-                    "y": 23,
-                    "w": 3,
-                    "h": 8
-                },
-                "findings": {
                     "x": 0,
                     "y": 23,
-                    "w": 3,
-                    "h": 8
+                    "w": 8,
+                    "h": 30
                 },
-                "camera": {
+                "findings": {
                     "x": 8,
                     "y": 13,
                     "w": 4,
                     "h": 10
                 },
-                "structure": {
-                    "x": 6,
+                "camera": {
+                    "x": 7,
                     "y": 0,
-                    "w": 6,
+                    "w": 5,
                     "h": 13
                 },
                 "analytics": {

@@ -413,6 +413,20 @@
             "in": "repo"
         },
         {
+            "path": "models/lighthouse.glb",
+            "size": 3113236,
+            "sha256": "82d6e50a90c61518101a9f6a6e26487c6a3ede18e714776985e93ab83693a87a",
+            "zip": "assets/models/lighthouse.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/rocks.glb",
+            "size": 1963312,
+            "sha256": "c76e61555e0ce22590c3407d7154a56657736618ccb1b7afd20471f6884b223b",
+            "zip": "assets/models/rocks.glb",
+            "in": "repo"
+        },
+        {
             "path": "models/terrain-far.glb",
             "size": 1237760,
             "sha256": "e3cf9338b001901300f19fd2d451e8bee051bf67f92392cfb0392ceab27976b5",
@@ -422,8 +436,15 @@
         {
             "path": "models/terrain-near.glb",
             "size": 2997972,
-            "sha256": "973480ad078e2b9c1061c42422f45e3e90ecface8ebcdb682ba5bb054aa577b2",
+            "sha256": "92ca54b718299190c4020ae447b2783628bc83b5c2e3eaa65af5455a344b78fb",
             "zip": "assets/models/terrain-near.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/trees.glb",
+            "size": 3044244,
+            "sha256": "e6ea596760f58fd464810400f694a317a7d6fd12a7af2f941f2900edc5afebf4",
+            "zip": "assets/models/trees.glb",
             "in": "repo"
         },
         {
@@ -449,29 +470,36 @@
         },
         {
             "path": "scenes/camera.js",
-            "size": 4325,
-            "sha256": "6d48258e76a0795fdf413fb5280f5f1452f9218bd2c96e73f1905ae8707346d8",
+            "size": 9045,
+            "sha256": "21e613cf621aec15418ad65c5ca542955edc11c6e55351cd6ca53a87cb657411",
             "zip": "assets/scenes/camera.js",
             "in": "repo"
         },
         {
             "path": "scenes/camera.scene.json",
-            "size": 2363,
-            "sha256": "084f894dd5a0ded46f33167a2592919b5d0338753533fb3c219d480689b152e5",
+            "size": 2993,
+            "sha256": "74a445d63ad86f2fe04dacc87bb78df90c3d1f11e802e25a9f48a3fc99ff82ac",
             "zip": "assets/scenes/camera.scene.json",
             "in": "repo"
         },
         {
+            "path": "scenes/dust.js",
+            "size": 5987,
+            "sha256": "7bf38f902f537dbfdac21612473124555053c35b43a643333b7a57eea7c8af6e",
+            "zip": "assets/scenes/dust.js",
+            "in": "repo"
+        },
+        {
             "path": "scenes/forces.js",
-            "size": 4222,
-            "sha256": "891f67b9b03e0d76d80e11b40b63988e274ae1306209553ec04e5e27ed224276",
+            "size": 8161,
+            "sha256": "e416a9dc490e7e1d55e5b75a71049a32a289c35dd1553fbd924bfa2a6510e582",
             "zip": "assets/scenes/forces.js",
             "in": "repo"
         },
         {
             "path": "scenes/ground.js",
-            "size": 14523,
-            "sha256": "b3ca7859e618fc78c08bb75bfc7c84a9b2e619de55691cb9a9ec25176582c0ca",
+            "size": 14725,
+            "sha256": "c28a3f5a10d58b38a33cbe7406a7430d74b52d9a3ef2e3f85352b899fdd1da2d",
             "zip": "assets/scenes/ground.js",
             "in": "repo"
         },
@@ -490,45 +518,129 @@
             "in": "repo"
         },
         {
+            "path": "scenes/lighthouse.js",
+            "size": 4598,
+            "sha256": "daebdfe066b59c01537f5897737927cab293149e1e6d4883068fc18a003ecf4c",
+            "zip": "assets/scenes/lighthouse.js",
+            "in": "repo"
+        },
+        {
             "path": "scenes/look.js",
-            "size": 19743,
-            "sha256": "23b04f403c81bb951e51e98bc71f9cef753ecdef69e6af08d14fc87a07d07319",
+            "size": 25812,
+            "sha256": "fb7f15c9c3ff70ddb7d966caa413fb46b8e7d5f3ba6dde3cc2ee72d368ac61cb",
             "zip": "assets/scenes/look.js",
             "in": "repo"
         },
         {
             "path": "scenes/main.js",
-            "size": 6340,
-            "sha256": "6002d930c527d38c76b260efb022e717110d6b95575792dad69ae5aa0175eeb7",
+            "size": 15658,
+            "sha256": "6f60063d7a7d4481098d2a7e4874f24114483bcc3d03fb405a4c3ceec8c4dd50",
             "zip": "assets/scenes/main.js",
             "in": "repo"
         },
         {
             "path": "scenes/main.scene.json",
-            "size": 2796,
-            "sha256": "1633f563ab10bb850e546780f20c2c0e00096c11fbb83a98cdafe707eba7daa3",
+            "size": 4314,
+            "sha256": "01d735eaeddd59d67f7846f6196c2ce0715263a8d0af8f08f0f12bbc6c586907",
             "zip": "assets/scenes/main.scene.json",
             "in": "repo"
         },
         {
             "path": "scenes/nature.js",
-            "size": 21310,
-            "sha256": "d179ba4462e7c1d70195135ae16c9581bf05376b44dddb52e6f928a76fb16173",
+            "size": 22316,
+            "sha256": "fe2eace3abbe640e77dc002a26aabb3ee0fc93dfdf7a7a484aa9b4b2a373d573",
             "zip": "assets/scenes/nature.js",
             "in": "repo"
         },
         {
+            "path": "scenes/props.js",
+            "size": 3413,
+            "sha256": "1e266b2f3fc4acea8b1c8ddf6986a5e2b19bd662b33696c2eff7bc4c4e7742e4",
+            "zip": "assets/scenes/props.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/rocks.js",
+            "size": 23010,
+            "sha256": "0fd2738084838193dd0470284a0f676e3a7176a15b9a66418b1a54957b6421c3",
+            "zip": "assets/scenes/rocks.js",
+            "in": "repo"
+        },
+        {
             "path": "scenes/structure.js",
-            "size": 5639,
-            "sha256": "3bdaa99aa781d28d55da0baf5e02a1c6967d8566fbfa0c4a1e1728e306f1800d",
+            "size": 9611,
+            "sha256": "8da4ba4dcd924c583414f1853bbd777f10a59e396f09e896831e40a0e5235de7",
             "zip": "assets/scenes/structure.js",
             "in": "repo"
         },
         {
             "path": "scenes/structure.scene.json",
-            "size": 2881,
-            "sha256": "39175d1b1f96cb020998626d8d8f14c851db797e71ac228f004b7124e214854b",
+            "size": 3356,
+            "sha256": "16c2c181a5e46bedcf15c6b53bf13b4ac75acebdf28f660110ec2879f5873aad",
             "zip": "assets/scenes/structure.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/trees.js",
+            "size": 4954,
+            "sha256": "b76f5ffde89b77ff2081bf6782be67f52630e28146d174554910db7cab4df63c",
+            "zip": "assets/scenes/trees.js",
+            "in": "repo"
+        },
+        {
+            "path": "sounds/drone.ogg",
+            "size": 31304,
+            "sha256": "224eb6b8bb6b48b9a4d01866c06b63013d6bce53d87cd16c6171388cc3c20c06",
+            "zip": "assets/sounds/drone.ogg",
+            "in": "repo"
+        },
+        {
+            "path": "sounds/gulls.ogg",
+            "size": 36512,
+            "sha256": "2824d24894fe84dae23bd5756a69fc2f9679658d609790061cc4141b22c76a3e",
+            "zip": "assets/sounds/gulls.ogg",
+            "in": "repo"
+        },
+        {
+            "path": "sounds/ocean.ogg",
+            "size": 188219,
+            "sha256": "a62d4a88ca3425fd34e311af78c352e73ccc2d4cb4fed2dcc3f95ecf04bf340e",
+            "zip": "assets/sounds/ocean.ogg",
+            "in": "repo"
+        },
+        {
+            "path": "sounds/wind.ogg",
+            "size": 137641,
+            "sha256": "102439d8b63c7e09a756533865312b2472a13ebfd903a88105c89a49e1a48e77",
+            "zip": "assets/sounds/wind.ogg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/concrete-albedo.jpg",
+            "size": 233139,
+            "sha256": "348827bb77b5a94ebe1fa872e85692592bd9feed3cc2170059e30e1af0aa9294",
+            "zip": "assets/textures/concrete-albedo.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/concrete-height.png",
+            "size": 189868,
+            "sha256": "895286dec1efe1cf09f167e4d2faa46c8b9f51fa47274f0e92d852f337270eeb",
+            "zip": "assets/textures/concrete-height.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/concrete-normal.jpg",
+            "size": 945145,
+            "sha256": "c1fe85fb6c98f1762c53430a2338ac2bdebde2e034b3a6baab100548a9ee6131",
+            "zip": "assets/textures/concrete-normal.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/dust-puff.jpg",
+            "size": 2278,
+            "sha256": "a56a1519276a2dca64576d26fd2ce729898eb722a1854efae4c14020f195c00f",
+            "zip": "assets/textures/dust-puff.jpg",
             "in": "repo"
         },
         {
@@ -540,15 +652,15 @@
         },
         {
             "path": "textures/ground-height-1k.png",
-            "size": 1421718,
-            "sha256": "bf12f939c26c4b54fd9403152ab7ee9c86a6246302aa158dfbe9b2e118224f1f",
+            "size": 1421538,
+            "sha256": "741e7e2545634459d9b649c85c0be1e3ef236dbf6445bfe3436ac5a047b61886",
             "zip": "assets/textures/ground-height-1k.png",
             "in": "repo"
         },
         {
             "path": "textures/ground-height-far.png",
-            "size": 774110,
-            "sha256": "9169bd0e8c52f283dae8fbb222456e2c567c61e05b1a48c4d0f7743b6dd9f923",
+            "size": 774091,
+            "sha256": "62ca0b57b928b187afbb82a555ae1b131b7a5df67bf9c435ceaf82db2e2ec71f",
             "zip": "assets/textures/ground-height-far.png",
             "in": "repo"
         },
@@ -1022,5 +1134,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-09T08:09:52+00:00"
+    "saved": "2026-12-09T23:23:14+00:00"
 }

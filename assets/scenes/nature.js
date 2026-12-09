@@ -192,6 +192,8 @@ function makeGrass() {
         "float turf = clamp((sat - 0.16) / 0.12, 0.0, 1.0) * (gs.g >= gs.r * 0.9 ? 1.0 : 0.25) * clamp(1.0 - ((gs.r + gs.g + gs.b) / 3.0 - 0.62) / 0.15, 0.0, 1.0);",
         "float gz = groundZ(wp, 0.05);",
         "keep *= step(-91.5, gz);",                                       // not under the sea
+        "keep *= step(2.35, min(length(wp), length(wp - vec2(-249.0, -25.5))));",   // nor on the pedestals
+        "keep *= step(4.4, length(wp - vec2(-55.3, 88.2)));",                    // nor inside the lighthouse's base
         "float dist = length(wp - uFocus);",
         "float reach = P * (0.12 + 0.33 * fract(aRnd.w * 7.31 + aRnd.z));",   // each blade's own reach: fewer and fewer with distance
         "float fade = 1.0 - smoothstep(reach - 1.5, reach + 1.5, dist);",
@@ -199,8 +201,9 @@ function makeGrass() {
         "float t = position.y; vT = t;",
         // the wind: a lean with the mean wind, gusts running across the field, a flutter
         "float W = length(uWind); vec2 wd = W > 0.01 ? uWind / W : vec2(1.0, 0.0);",
-        "float gust = nse(wp * 0.07 - wd * uTime * W * 0.09) * 0.8 + nse(wp * 0.23 - wd * uTime * W * 0.2) * 0.4;",
-        "float lean = clamp(W / 14.0, 0.0, 1.0) * (0.35 + 0.65 * gust) + 0.07 * sin(uTime * (5.0 + 4.0 * aRnd.z) + aRnd.y * 6.0);",
+        "float gust = nse(wp * 0.06 - wd * uTime * W * 0.06) * 0.9 + nse(wp * 0.21 - wd * uTime * W * 0.21) * 0.45;",
+        "float kW = clamp(W / 12.0, 0.0, 1.2);",
+        "float lean = kW * (0.25 + 0.85 * gust) + (0.03 + 0.07 * kW) * sin(uTime * (4.0 + 6.0 * kW + 3.0 * aRnd.z) + aRnd.y * 6.0);",
         // the downwash under the drone
         "vec2 dv = wp - uDrone.xy; float dd = length(dv); float hgt = max(uDrone.z - gz, 0.5);",
         "float ring = exp(-pow((dd - 0.35 * hgt) / (0.6 + 0.4 * hgt), 2.0)) * clamp(1.6 - hgt / 9.0, 0.0, 1.0) * uDown;",
@@ -271,8 +274,13 @@ S.on("step", function () {
   // the sun's direction in the camera's frame, for the grass
   var sw = S.root.localToWorld(new THREE.Vector3(SUN[0], SUN[1], SUN[2])).sub(S.root.localToWorld(new THREE.Vector3()));
   gUni.uSunV.value.copy(sw.transformDirection(S.camera.matrixWorldInverse));
-  var w = S.value("drone.wind_vec");
-  if (w && w.length >= 2) gUni.uWind.value.set(w[0], w[1]);
+  // the wind over the field: the flight's wind (where the drone is), eased over a couple of seconds so the grass and
+  // the trees lean with the mean wind and its slow swings; the gusts run across the field in the grass's own waves
+  var w = S.value("drone.wind_vec"), wnow = performance.now() / 1000, wdt = Math.min(0.1, wnow - (S.scene.userData.windT || wnow));
+  S.scene.userData.windT = wnow;
+  var wv = S.scene.userData.wind || (S.scene.userData.wind = { x: 6, y: 0 });
+  if (w && w.length >= 2 && isFinite(+w[0]) && isFinite(+w[1])) { var kw = 1 - Math.exp(-wdt / 2.0); wv.x += (+w[0] - wv.x) * kw; wv.y += (+w[1] - wv.y) * kw; }
+  gUni.uWind.value.set(wv.x, wv.y);
   var dp = S.value("drone.pos");
-  if (dp && dp.length === 3) { gUni.uDrone.value.set(dp[0], dp[1], dp[2]); gUni.uDown.value = 1.0; } else gUni.uDown.value = 0.0;
+  if (dp && dp.length === 3) { var rm = +(S.value("drone.rpm_mean")); gUni.uDrone.value.set(dp[0], dp[1], dp[2]); gUni.uDown.value = isFinite(rm) ? Math.min(1.3, Math.pow(rm / 3650, 2)) : 1.0; } else gUni.uDown.value = 0.0;   // the downwash: as the rotors' thrust (speed squared)
 });
