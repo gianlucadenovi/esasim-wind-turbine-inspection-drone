@@ -1,0 +1,15 @@
+{
+    "esasim": {
+        "kind": "project",
+        "project_id": 50,
+        "workspace": "Gianluca De Novi's workspace"
+    },
+    "name": "Wind turbine inspection drone",
+    "description": "An inspection quadcopter learns to hold its position against gusty, shifting sea wind (PPO), a camera detector learns to find cracks, rust, leading-edge erosion and lightning damage on rendered photos (YOLO), then the drone inspects a whole offshore turbine — tower, nacelle and the three blades — live in 3D, with a findings report.",
+    "type": "drones",
+    "cover": "c2",
+    "cover_file": "assets/cover.svg",
+    "readme": "README.md",
+    "blueprints": [],
+    "blocks": []
+}
