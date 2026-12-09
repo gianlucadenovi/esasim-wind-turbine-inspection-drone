@@ -1,0 +1,240 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 206
+    },
+    "name": "1 · Hold station in the wind",
+    "description": "PPO on thousands of drones in gusty, suddenly shifting wind; tested against the hand-written controller; then one tower pass live in 12 m/s.",
+    "published_version": 1,
+    "updated": "2026-12-09 05:54:58",
+    "graph": {
+        "nodes": [
+            {
+                "id": "policy_in",
+                "type": "project-assets",
+                "x": -380,
+                "y": -160,
+                "params": {
+                    "files": "assets/turbine-policy/*.pt"
+                },
+                "title": "The last policy (to continue)"
+            },
+            {
+                "id": "turbine_in",
+                "type": "project-assets",
+                "x": -380,
+                "y": 0,
+                "params": {
+                    "files": "assets/wind_turbine*"
+                },
+                "title": "The turbine (marketplace: Wind turbine, kinematic)"
+            },
+            {
+                "id": "terrain_in",
+                "type": "project-assets",
+                "x": -380,
+                "y": 160,
+                "params": {
+                    "files": "assets/models/terrain-*.glb"
+                },
+                "title": "The site: Northumberlandia"
+            },
+            {
+                "id": "learn",
+                "type": "ws-wind-turbine-inspection-drone",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "mode": "Learn to hold station",
+                    "minutes": 20,
+                    "start": "Continue",
+                    "show_flight": true
+                },
+                "title": "Learn to hold station",
+                "keep": {
+                    "folder": "turbine-policy",
+                    "ports": [
+                        "policy"
+                    ]
+                }
+            },
+            {
+                "id": "tel",
+                "type": "telemetry",
+                "x": 380,
+                "y": 0,
+                "params": {
+                    "interval": 0.1,
+                    "channels": "drone,cam,train,event",
+                    "keep": 600
+                },
+                "title": "Live"
+            },
+            {
+                "id": "chart",
+                "type": "chart",
+                "x": 760,
+                "y": -200,
+                "params": {
+                    "kind": "line",
+                    "x": "minutes",
+                    "y": "mean_error_cm",
+                    "channel": "train",
+                    "title": "Mean distance from where it should be (cm)"
+                },
+                "title": "Position error while learning (cm)"
+            },
+            {
+                "id": "lost",
+                "type": "chart",
+                "x": 760,
+                "y": -40,
+                "params": {
+                    "kind": "line",
+                    "x": "minutes",
+                    "y": "lost_pct",
+                    "channel": "train"
+                },
+                "title": "Drones lost (%)"
+            },
+            {
+                "id": "view",
+                "type": "scene-3d",
+                "x": 760,
+                "y": 140,
+                "params": {
+                    "scene": "scenes/main.scene.json",
+                    "quality": "high"
+                },
+                "title": "The tower pass in 12 m/s"
+            },
+            {
+                "id": "test",
+                "type": "table-view",
+                "x": 760,
+                "y": 320,
+                "params": [],
+                "title": "Policy against the hand-written controller"
+            }
+        ],
+        "edges": [
+            {
+                "id": "policy_in.files>learn.policy",
+                "from": {
+                    "node": "policy_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "turbine_in.files>learn.turbine",
+                "from": {
+                    "node": "turbine_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "turbine"
+                }
+            },
+            {
+                "id": "terrain_in.files>learn.terrain",
+                "from": {
+                    "node": "terrain_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "terrain"
+                }
+            },
+            {
+                "id": "learn.telemetry>tel.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "tel.stream>chart.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "chart",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>lost.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "lost",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>view.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "view",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "learn.test>test.data",
+                "from": {
+                    "node": "learn",
+                    "port": "test"
+                },
+                "to": {
+                    "node": "test",
+                    "port": "data"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "chart": {
+                    "x": 0,
+                    "y": 14,
+                    "w": 4,
+                    "h": 7
+                },
+                "lost": {
+                    "x": 4,
+                    "y": 14,
+                    "w": 4,
+                    "h": 7
+                },
+                "view": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 12,
+                    "h": 14
+                },
+                "test": {
+                    "x": 8,
+                    "y": 14,
+                    "w": 4,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

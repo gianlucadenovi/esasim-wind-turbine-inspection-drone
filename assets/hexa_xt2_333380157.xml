@@ -1,0 +1,242 @@
+<mujoco model="hexa_xt2">
+  <!-- Heavy-lift hexacopter (M600 class) with Zenmuse XT2. Mesh: "DJI Matrice 600 Pro"-style hexacopter by MotionReel (CC BY 4.0, see README_333380157.md), levelled, scaled to the M600's 1133 mm wheelbase and split into its moving parts; not reshaped. -->
+  <compiler angle="radian" meshdir="." autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" density="1.225" viscosity="0"/>
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="collision"><geom group="3" condim="3" friction="0.9 0.005 0.0001" mass="0"/></default>
+  </default>
+  <asset>
+    <mesh name="base_link__Standard6E979B" file="hexa_xt2__base_link__Standard6E979B_333380157.obj"/>
+    <mesh name="base_link__Standard596D68" file="hexa_xt2__base_link__Standard596D68_333380157.obj"/>
+    <mesh name="base_link__ReflectiveE56077" file="hexa_xt2__base_link__ReflectiveE56077_333380157.obj"/>
+    <mesh name="base_link__ReflectiveDBEE11" file="hexa_xt2__base_link__ReflectiveDBEE11_333380157.obj"/>
+    <mesh name="base_link__ReflectiveD75B43" file="hexa_xt2__base_link__ReflectiveD75B43_333380157.obj"/>
+    <mesh name="base_link__ReflectiveB2B5CE" file="hexa_xt2__base_link__ReflectiveB2B5CE_333380157.obj"/>
+    <mesh name="base_link__ReflectiveB1861A" file="hexa_xt2__base_link__ReflectiveB1861A_333380157.obj"/>
+    <mesh name="base_link__ReflectiveABABAB" file="hexa_xt2__base_link__ReflectiveABABAB_333380157.obj"/>
+    <mesh name="base_link__Reflective7B5987" file="hexa_xt2__base_link__Reflective7B5987_333380157.obj"/>
+    <mesh name="base_link__Reflective6C737D" file="hexa_xt2__base_link__Reflective6C737D_333380157.obj"/>
+    <mesh name="base_link__Reflective65669E" file="hexa_xt2__base_link__Reflective65669E_333380157.obj"/>
+    <mesh name="base_link__Reflective5B9DEC" file="hexa_xt2__base_link__Reflective5B9DEC_333380157.obj"/>
+    <mesh name="base_link__Reflective41A95C" file="hexa_xt2__base_link__Reflective41A95C_333380157.obj"/>
+    <mesh name="base_link__Reflective404041" file="hexa_xt2__base_link__Reflective404041_333380157.obj"/>
+    <mesh name="base_link__Reflective16203E" file="hexa_xt2__base_link__Reflective16203E_333380157.obj"/>
+    <mesh name="base_link__Reflective000000" file="hexa_xt2__base_link__Reflective000000_333380157.obj"/>
+    <mesh name="base_link__Standard131515" file="hexa_xt2__base_link__Standard131515_333380157.obj"/>
+    <mesh name="base_link__Reflective823990" file="hexa_xt2__base_link__Reflective823990_333380157.obj"/>
+    <mesh name="base_link__Reflective3A3074" file="hexa_xt2__base_link__Reflective3A3074_333380157.obj"/>
+    <mesh name="leg_r__Standard613233" file="hexa_xt2__leg_r__Standard613233_333380157.obj"/>
+    <mesh name="leg_r__Reflective16203E" file="hexa_xt2__leg_r__Reflective16203E_333380157.obj"/>
+    <mesh name="leg_l__Standard613233" file="hexa_xt2__leg_l__Standard613233_333380157.obj"/>
+    <mesh name="leg_l__Reflective16203E" file="hexa_xt2__leg_l__Reflective16203E_333380157.obj"/>
+    <mesh name="gimbal_pitch__ReflectiveE56077" file="hexa_xt2__gimbal_pitch__ReflectiveE56077_333380157.obj"/>
+    <mesh name="gimbal_pitch__ReflectiveABABAB" file="hexa_xt2__gimbal_pitch__ReflectiveABABAB_333380157.obj"/>
+    <mesh name="gimbal_pitch__Reflective7B5987" file="hexa_xt2__gimbal_pitch__Reflective7B5987_333380157.obj"/>
+    <mesh name="gimbal_pitch__Reflective16203E" file="hexa_xt2__gimbal_pitch__Reflective16203E_333380157.obj"/>
+    <mesh name="gimbal_pitch__ReflectiveB07EA4" file="hexa_xt2__gimbal_pitch__ReflectiveB07EA4_333380157.obj"/>
+    <mesh name="gimbal_roll__ReflectiveB1861A" file="hexa_xt2__gimbal_roll__ReflectiveB1861A_333380157.obj"/>
+    <mesh name="gimbal_roll__Reflective65669E" file="hexa_xt2__gimbal_roll__Reflective65669E_333380157.obj"/>
+    <mesh name="gimbal_roll__Reflective16203E" file="hexa_xt2__gimbal_roll__Reflective16203E_333380157.obj"/>
+    <mesh name="prop_6__ReflectiveA06D23" file="hexa_xt2__prop_6__ReflectiveA06D23_333380157.obj"/>
+    <mesh name="prop_6__Reflective16203E" file="hexa_xt2__prop_6__Reflective16203E_333380157.obj"/>
+    <mesh name="prop_5__ReflectiveA06D23" file="hexa_xt2__prop_5__ReflectiveA06D23_333380157.obj"/>
+    <mesh name="prop_5__Reflective16203E" file="hexa_xt2__prop_5__Reflective16203E_333380157.obj"/>
+    <mesh name="prop_4__ReflectiveA06D23" file="hexa_xt2__prop_4__ReflectiveA06D23_333380157.obj"/>
+    <mesh name="prop_4__Reflective16203E" file="hexa_xt2__prop_4__Reflective16203E_333380157.obj"/>
+    <mesh name="prop_3__ReflectiveA06D23" file="hexa_xt2__prop_3__ReflectiveA06D23_333380157.obj"/>
+    <mesh name="prop_3__Reflective16203E" file="hexa_xt2__prop_3__Reflective16203E_333380157.obj"/>
+    <mesh name="prop_1__ReflectiveA06D23" file="hexa_xt2__prop_1__ReflectiveA06D23_333380157.obj"/>
+    <mesh name="prop_1__Reflective16203E" file="hexa_xt2__prop_1__Reflective16203E_333380157.obj"/>
+    <mesh name="prop_2__ReflectiveA06D23" file="hexa_xt2__prop_2__ReflectiveA06D23_333380157.obj"/>
+    <mesh name="prop_2__Reflective16203E" file="hexa_xt2__prop_2__Reflective16203E_333380157.obj"/>
+    <material name="Standard6E979B" rgba="0.7021 0.8070 0.8160 1.000" specular="0.30" shininess="0.05"/>
+    <material name="Standard596D68" rgba="0.6380 0.6993 0.6825 1.000" specular="0.30" shininess="0.05"/>
+    <material name="ReflectiveE56077" rgba="0.9948 0.0000 0.0498 1.000" specular="0.75" shininess="0.44"/>
+    <material name="ReflectiveDBEE11" rgba="0.9965 0.9102 0.0000 1.000" specular="0.77" shininess="0.44"/>
+    <material name="ReflectiveD75B43" rgba="0.8250 0.1809 0.0000 1.000" specular="0.30" shininess="0.44"/>
+    <material name="ReflectiveB2B5CE" rgba="0.8680 0.8762 0.9276 1.000" specular="0.30" shininess="0.44"/>
+    <material name="ReflectiveB1861A" rgba="0.6125 0.6125 0.6125 1.000" specular="0.30" shininess="0.44"/>
+    <material name="ReflectiveABABAB" rgba="0.8532 0.8532 0.8532 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective7B5987" rgba="0.2778 0.2778 0.2778 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective6C737D" rgba="0.6938 0.7156 0.7418 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective65669E" rgba="0.2690 0.2690 0.3178 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective5B9DEC" rgba="0.9737 0.9965 1.0000 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective41A95C" rgba="0.0849 0.0849 0.0849 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective404041" rgba="0.5495 0.5495 0.5532 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective16203E" rgba="0.2069 0.2297 0.2864 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective000000" rgba="0.0000 0.0000 0.0000 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Standard131515" rgba="0.3103 0.3251 0.3251 1.000" specular="0.30" shininess="0.05"/>
+    <material name="Reflective823990" rgba="0.2069 0.2069 0.2069 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Reflective3A3074" rgba="0.5223 0.4801 0.7183 1.000" specular="0.30" shininess="0.44"/>
+    <material name="Standard613233" rgba="0.0849 0.0849 0.0849 1.000" specular="0.30" shininess="0.05"/>
+    <material name="ReflectiveB07EA4" rgba="0.0498 0.0000 1.0000 1.000" specular="0.30" shininess="0.44"/>
+    <material name="ReflectiveA06D23" rgba="0.2690 0.2690 0.2690 1.000" specular="0.30" shininess="0.44"/>
+  </asset>
+  <worldbody>
+    <light name="top" pos="0 0 6" dir="0 0 -1" directional="true"/>
+    <body name="base_link" pos="0 0 0.4750">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0" mass="10.010" diaginertia="0.4343 0.4343 0.8142"/>
+      <geom class="visual" mesh="base_link__Standard6E979B" material="Standard6E979B"/>
+      <geom class="visual" mesh="base_link__Standard596D68" material="Standard596D68"/>
+      <geom class="visual" mesh="base_link__ReflectiveE56077" material="ReflectiveE56077"/>
+      <geom class="visual" mesh="base_link__ReflectiveDBEE11" material="ReflectiveDBEE11"/>
+      <geom class="visual" mesh="base_link__ReflectiveD75B43" material="ReflectiveD75B43"/>
+      <geom class="visual" mesh="base_link__ReflectiveB2B5CE" material="ReflectiveB2B5CE"/>
+      <geom class="visual" mesh="base_link__ReflectiveB1861A" material="ReflectiveB1861A"/>
+      <geom class="visual" mesh="base_link__ReflectiveABABAB" material="ReflectiveABABAB"/>
+      <geom class="visual" mesh="base_link__Reflective7B5987" material="Reflective7B5987"/>
+      <geom class="visual" mesh="base_link__Reflective6C737D" material="Reflective6C737D"/>
+      <geom class="visual" mesh="base_link__Reflective65669E" material="Reflective65669E"/>
+      <geom class="visual" mesh="base_link__Reflective5B9DEC" material="Reflective5B9DEC"/>
+      <geom class="visual" mesh="base_link__Reflective41A95C" material="Reflective41A95C"/>
+      <geom class="visual" mesh="base_link__Reflective404041" material="Reflective404041"/>
+      <geom class="visual" mesh="base_link__Reflective16203E" material="Reflective16203E"/>
+      <geom class="visual" mesh="base_link__Reflective000000" material="Reflective000000"/>
+      <geom class="visual" mesh="base_link__Standard131515" material="Standard131515"/>
+      <geom class="visual" mesh="base_link__Reflective823990" material="Reflective823990"/>
+      <geom class="visual" mesh="base_link__Reflective3A3074" material="Reflective3A3074"/>
+      <geom name="hub" class="collision" type="box" pos="0 0 0.02" size="0.20 0.20 0.11"/>
+      <geom name="arm_1" class="collision" type="capsule" fromto="0.1634 0.1154 0.04 0.4573 0.3229 0.0440" size="0.02"/>
+      <geom name="arm_2" class="collision" type="capsule" fromto="-0.0084 0.1998 0.04 -0.0242 0.5782 0.0574" size="0.02"/>
+      <geom name="arm_3" class="collision" type="capsule" fromto="-0.1776 0.0920 0.04 -0.4937 0.2558 0.0512" size="0.02"/>
+      <geom name="arm_4" class="collision" type="capsule" fromto="-0.1586 -0.1218 0.04 -0.4605 -0.3537 0.0483" size="0.02"/>
+      <geom name="arm_5" class="collision" type="capsule" fromto="0.0118 -0.1996 0.04 0.0325 -0.5485 0.0534" size="0.02"/>
+      <geom name="arm_6" class="collision" type="capsule" fromto="0.1760 -0.0950 0.04 0.5055 -0.2727 0.0553" size="0.02"/>
+      <site name="fc" pos="0 0 0.06" size="0.012" rgba="0.2 0.8 0.2 1"/>
+      <site name="thrust_1" pos="0.4573 0.3229 0.0740" size="0.01" rgba="1 0.3 0.1 1"/>
+      <site name="thrust_2" pos="-0.0242 0.5782 0.0874" size="0.01" rgba="1 0.3 0.1 1"/>
+      <site name="thrust_3" pos="-0.4937 0.2558 0.0812" size="0.01" rgba="1 0.3 0.1 1"/>
+      <site name="thrust_4" pos="-0.4605 -0.3537 0.0783" size="0.01" rgba="1 0.3 0.1 1"/>
+      <site name="thrust_5" pos="0.0325 -0.5485 0.0834" size="0.01" rgba="1 0.3 0.1 1"/>
+      <site name="thrust_6" pos="0.5055 -0.2727 0.0853" size="0.01" rgba="1 0.3 0.1 1"/>
+      <site name="tof_front" pos="0.200 0.000 0.030" quat="0.707107 0.000000 0.707107 0.000000" size="0.008" rgba="0.2 0.5 1 1"/>
+      <site name="tof_rear" pos="-0.200 0.000 0.030" quat="0.707107 0.000000 -0.707107 0.000000" size="0.008" rgba="0.2 0.5 1 1"/>
+      <site name="tof_left" pos="0.000 0.200 0.030" quat="0.707107 -0.707107 0.000000 0.000000" size="0.008" rgba="0.2 0.5 1 1"/>
+      <site name="tof_right" pos="0.000 -0.200 0.030" quat="0.707107 0.707107 0.000000 -0.000000" size="0.008" rgba="0.2 0.5 1 1"/>
+      <site name="tof_up" pos="0.000 0.000 0.140" quat="1.000000 0.000000 0.000000 0.000000" size="0.008" rgba="0.2 0.5 1 1"/>
+      <site name="lidar_down" pos="-0.160 0.000 -0.060" quat="0.000000 1.000000 0.000000 0.000000" size="0.008" rgba="0.2 0.5 1 1"/>
+      <body name="prop_1" pos="0.4573 0.3229 0.0740">
+        <joint name="prop_1_spin" type="hinge" axis="0 0 1" damping="0.0005" armature="0.0005"/>
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00240 0.00240 0.00143"/>
+        <geom class="visual" mesh="prop_1__ReflectiveA06D23" material="ReflectiveA06D23"/>
+        <geom class="visual" mesh="prop_1__Reflective16203E" material="Reflective16203E"/>
+      </body>
+      <body name="prop_2" pos="-0.0242 0.5782 0.0874">
+        <joint name="prop_2_spin" type="hinge" axis="0 0 -1" damping="0.0005" armature="0.0005"/>
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00240 0.00240 0.00143"/>
+        <geom class="visual" mesh="prop_2__ReflectiveA06D23" material="ReflectiveA06D23"/>
+        <geom class="visual" mesh="prop_2__Reflective16203E" material="Reflective16203E"/>
+      </body>
+      <body name="prop_3" pos="-0.4937 0.2558 0.0812">
+        <joint name="prop_3_spin" type="hinge" axis="0 0 1" damping="0.0005" armature="0.0005"/>
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00240 0.00240 0.00143"/>
+        <geom class="visual" mesh="prop_3__ReflectiveA06D23" material="ReflectiveA06D23"/>
+        <geom class="visual" mesh="prop_3__Reflective16203E" material="Reflective16203E"/>
+      </body>
+      <body name="prop_4" pos="-0.4605 -0.3537 0.0783">
+        <joint name="prop_4_spin" type="hinge" axis="0 0 -1" damping="0.0005" armature="0.0005"/>
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00240 0.00240 0.00143"/>
+        <geom class="visual" mesh="prop_4__ReflectiveA06D23" material="ReflectiveA06D23"/>
+        <geom class="visual" mesh="prop_4__Reflective16203E" material="Reflective16203E"/>
+      </body>
+      <body name="prop_5" pos="0.0325 -0.5485 0.0834">
+        <joint name="prop_5_spin" type="hinge" axis="0 0 1" damping="0.0005" armature="0.0005"/>
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00240 0.00240 0.00143"/>
+        <geom class="visual" mesh="prop_5__ReflectiveA06D23" material="ReflectiveA06D23"/>
+        <geom class="visual" mesh="prop_5__Reflective16203E" material="Reflective16203E"/>
+      </body>
+      <body name="prop_6" pos="0.5055 -0.2727 0.0853">
+        <joint name="prop_6_spin" type="hinge" axis="0 0 -1" damping="0.0005" armature="0.0005"/>
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00240 0.00240 0.00143"/>
+        <geom class="visual" mesh="prop_6__ReflectiveA06D23" material="ReflectiveA06D23"/>
+        <geom class="visual" mesh="prop_6__Reflective16203E" material="Reflective16203E"/>
+      </body>
+      <body name="leg_l" pos="-0.0073 0.0769 -0.0471">
+        <joint name="leg_l" type="hinge" axis="-1 0 0" range="0 1.3090" damping="1" armature="0.02"/>
+        <inertial pos="0 0.220 -0.02" mass="0.33" diaginertia="0.012 0.004 0.012"/>
+        <geom class="visual" mesh="leg_l__Standard613233" material="Standard613233"/>
+        <geom class="visual" mesh="leg_l__Reflective16203E" material="Reflective16203E"/>
+        <geom name="leg_l_strut" class="collision" type="capsule" fromto="0 0.030 0 0 0.400 0.017" size="0.0125"/>
+        <geom name="leg_l_skid" class="collision" type="capsule" fromto="-0.160 0.410 0.017 0.130 0.410 0.017" size="0.0125"/>
+        <site name="foot_l" pos="-0.015 0.410 0.017" size="0.01"/>
+      </body>
+      <body name="leg_r" pos="0.0170 -0.0768 -0.0577">
+        <joint name="leg_r" type="hinge" axis="1 0 0" range="0 1.3090" damping="1" armature="0.02"/>
+        <inertial pos="0 -0.220 -0.02" mass="0.33" diaginertia="0.012 0.004 0.012"/>
+        <geom class="visual" mesh="leg_r__Standard613233" material="Standard613233"/>
+        <geom class="visual" mesh="leg_r__Reflective16203E" material="Reflective16203E"/>
+        <geom name="leg_r_strut" class="collision" type="capsule" fromto="0 -0.030 0 0 -0.400 -0.028" size="0.0125"/>
+        <geom name="leg_r_skid" class="collision" type="capsule" fromto="-0.120 -0.410 -0.028 0.170 -0.410 -0.028" size="0.0125"/>
+        <site name="foot_r" pos="0.025 -0.410 -0.028" size="0.01"/>
+      </body>
+      <body name="gimbal_roll" pos="-0.0144 0.0057 -0.1815">
+        <joint name="gimbal_roll" type="hinge" axis="1 0 0" range="-1.5708 1.0472" damping="0.02" armature="0.002"/>
+        <inertial pos="0.02 0 -0.05" mass="0.2" diaginertia="0.0012 0.0010 0.0008"/>
+        <geom class="visual" mesh="gimbal_roll__ReflectiveB1861A" material="ReflectiveB1861A"/>
+        <geom class="visual" mesh="gimbal_roll__Reflective65669E" material="Reflective65669E"/>
+        <geom class="visual" mesh="gimbal_roll__Reflective16203E" material="Reflective16203E"/>
+        <body name="gimbal_pitch" pos="0.0569 -0.0057 -0.0524">
+          <joint name="gimbal_pitch" type="hinge" axis="0 -1 0" range="-2.2689 0.7854" damping="0.02" armature="0.002"/>
+          <inertial pos="0.01 0 -0.01" mass="0.32" diaginertia="0.0011 0.0009 0.0010"/>
+          <geom class="visual" mesh="gimbal_pitch__ReflectiveE56077" material="ReflectiveE56077"/>
+          <geom class="visual" mesh="gimbal_pitch__ReflectiveABABAB" material="ReflectiveABABAB"/>
+          <geom class="visual" mesh="gimbal_pitch__Reflective7B5987" material="Reflective7B5987"/>
+          <geom class="visual" mesh="gimbal_pitch__Reflective16203E" material="Reflective16203E"/>
+          <geom class="visual" mesh="gimbal_pitch__ReflectiveB07EA4" material="ReflectiveB07EA4"/>
+          <geom name="camera_box" class="collision" type="box" pos="0.02 0 -0.02" size="0.065 0.055 0.06" contype="0" conaffinity="0"/>
+          <site name="camera" pos="0.0825 -0.0170 -0.0281" size="0.008" rgba="1 1 0.2 1"/>
+          <site name="imu_gimbal" pos="0 0 0" size="0.006"/>
+          <camera name="visual" pos="0.0825 0.0030 -0.0281" xyaxes="0 -1 0 0 0 1" fovy="42.4" resolution="1280 720"/>
+          <camera name="thermal" pos="0.0825 -0.0370 -0.0281" xyaxes="0 -1 0 0 0 1" fovy="37.0" resolution="640 512"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base_link" body2="leg_l"/>
+    <exclude body1="base_link" body2="leg_r"/>
+    <exclude body1="base_link" body2="gimbal_roll"/>
+    <exclude body1="base_link" body2="prop_1"/>
+    <exclude body1="base_link" body2="prop_2"/>
+    <exclude body1="base_link" body2="prop_3"/>
+    <exclude body1="base_link" body2="prop_4"/>
+    <exclude body1="base_link" body2="prop_5"/>
+    <exclude body1="base_link" body2="prop_6"/>
+  </contact>
+  <actuator>
+    <general name="rotor_1" site="thrust_1" gear="0 0 1 0 0 -0.0200" dyntype="filter" dynprm="0.08" ctrlrange="0 50"/>
+    <general name="rotor_2" site="thrust_2" gear="0 0 1 0 0 0.0200" dyntype="filter" dynprm="0.08" ctrlrange="0 50"/>
+    <general name="rotor_3" site="thrust_3" gear="0 0 1 0 0 -0.0200" dyntype="filter" dynprm="0.08" ctrlrange="0 50"/>
+    <general name="rotor_4" site="thrust_4" gear="0 0 1 0 0 0.0200" dyntype="filter" dynprm="0.08" ctrlrange="0 50"/>
+    <general name="rotor_5" site="thrust_5" gear="0 0 1 0 0 -0.0200" dyntype="filter" dynprm="0.08" ctrlrange="0 50"/>
+    <general name="rotor_6" site="thrust_6" gear="0 0 1 0 0 0.0200" dyntype="filter" dynprm="0.08" ctrlrange="0 50"/>
+    <position name="leg_l" joint="leg_l" kp="60" kv="3" ctrlrange="0 1.3090" forcerange="-25 25"/>
+    <position name="leg_r" joint="leg_r" kp="60" kv="3" ctrlrange="0 1.3090" forcerange="-25 25"/>
+    <position name="gimbal_roll" joint="gimbal_roll" kp="4" kv="0.12" ctrlrange="-0.2618 0.2618" forcerange="-1.5 1.5"/>
+    <position name="gimbal_pitch" joint="gimbal_pitch" kp="4" kv="0.12" ctrlrange="-1.5708 0.5236" forcerange="-1.5 1.5"/>
+  </actuator>
+  <sensor>
+    <gyro name="imu_gyro" site="fc"/>
+    <accelerometer name="imu_acc" site="fc"/>
+    <framequat name="imu_quat" objtype="site" objname="fc"/>
+    <framequat name="camera_quat" objtype="site" objname="camera"/>
+    <gyro name="gimbal_gyro" site="imu_gimbal"/>
+    <rangefinder name="tof_front" site="tof_front" cutoff="12"/>
+    <rangefinder name="tof_rear" site="tof_rear" cutoff="12"/>
+    <rangefinder name="tof_left" site="tof_left" cutoff="12"/>
+    <rangefinder name="tof_right" site="tof_right" cutoff="12"/>
+    <rangefinder name="tof_up" site="tof_up" cutoff="12"/>
+    <rangefinder name="lidar_down" site="lidar_down" cutoff="40"/>
+    <actuatorfrc name="rotor_1_thrust" actuator="rotor_1"/>
+    <actuatorfrc name="rotor_2_thrust" actuator="rotor_2"/>
+    <actuatorfrc name="rotor_3_thrust" actuator="rotor_3"/>
+    <actuatorfrc name="rotor_4_thrust" actuator="rotor_4"/>
+    <actuatorfrc name="rotor_5_thrust" actuator="rotor_5"/>
+    <actuatorfrc name="rotor_6_thrust" actuator="rotor_6"/>
+  </sensor>
+  <keyframe>
+    <key name="home" qpos="0 0 0.4750 1 0 0 0 0 0 0 0 0 0 1.3090 1.3090 0 0"/>
+  </keyframe>
+</mujoco>

@@ -10,6 +10,48 @@
     "cover": "c2",
     "cover_file": "assets/cover.svg",
     "readme": "README.md",
-    "blueprints": [],
-    "blocks": []
+    "blueprints": [
+        {
+            "name": "0 · Make the 3D models",
+            "file": "blueprints/0-make-the-3d-models.json",
+            "published_version": 1,
+            "nodes": 1
+        },
+        {
+            "name": "1 · Hold station in the wind",
+            "file": "blueprints/1-hold-station-in-the-wind.json",
+            "published_version": 1,
+            "nodes": 9
+        },
+        {
+            "name": "2 · Learn to see defects",
+            "file": "blueprints/2-learn-to-see-defects.json",
+            "published_version": 0,
+            "nodes": 8
+        },
+        {
+            "name": "3 · Inspect the turbine",
+            "file": "blueprints/3-inspect-the-turbine.json",
+            "published_version": 13,
+            "nodes": 12
+        },
+        {
+            "name": "Maintenance · Probe the marketplace models",
+            "file": "blueprints/maintenance-probe-the-marketplace-models.json",
+            "published_version": 1,
+            "nodes": 2
+        }
+    ],
+    "blocks": [
+        {
+            "id": "ws-wind-turbine-inspection-drone",
+            "version": 23,
+            "name": "Wind turbine inspection drone"
+        },
+        {
+            "id": "ws-turbine-and-drone-probe-scratch",
+            "version": 6,
+            "name": "Turbine and drone probe (scratch)"
+        }
+    ]
 }

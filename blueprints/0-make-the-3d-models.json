@@ -1,0 +1,35 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 205
+    },
+    "name": "0 · Make the 3D models",
+    "description": "Run once: the turbine (with the defects the inspection will find) and the drone, into the assets folder models.",
+    "published_version": 1,
+    "updated": "2026-12-09 05:54:19",
+    "graph": {
+        "nodes": [
+            {
+                "id": "make",
+                "type": "ws-wind-turbine-inspection-drone",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "mode": "Make the 3D models"
+                },
+                "title": "Make the turbine and the drone",
+                "keep": {
+                    "folder": "models",
+                    "ports": [
+                        "models"
+                    ]
+                }
+            }
+        ],
+        "edges": [],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

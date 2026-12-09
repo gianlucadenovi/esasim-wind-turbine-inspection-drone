@@ -1,0 +1,76 @@
+{
+ "format": "esasim.robot-profile/1",
+ "name": "Wind turbine (kinematic)",
+ "model": "wind_turbine_692872780.xml",
+ "kind": "fixed",
+ "source": {
+  "from": "wind_turbine.glb (supplied by the project owner)",
+  "license": "mesh CC BY 4.0",
+  "credit": "mesh: \"Wind Turbine\" by Sket_h (sketchfab.com/skettch), CC BY 4.0"
+ },
+ "base": "base_link",
+ "body": {
+  "torso": "base_link",
+  "legs": 0,
+  "feet": []
+ },
+ "joint_groups": {
+  "yaw": "yaw",
+  "rotor": "rotor",
+  "pitch": "pitch_1|pitch_2|pitch_3",
+  "all": "yaw|rotor|pitch_1|pitch_2|pitch_3"
+ },
+ "default_pose": {
+  "yaw": 0.0,
+  "rotor": 0.0,
+  "pitch_1": 0.0,
+  "pitch_2": 0.0,
+  "pitch_3": 0.0
+ },
+ "actuators": [
+  {
+   "group": "yaw",
+   "type": "position",
+   "kp": 50000000.0,
+   "kv": 20000000.0
+  },
+  {
+   "group": "rotor",
+   "type": "velocity",
+   "kv": 5000000.0,
+   "max_speed": 2.2
+  },
+  {
+   "group": "pitch",
+   "type": "position",
+   "kp": 20000000.0,
+   "kv": 2000000.0
+  }
+ ],
+ "control": {
+  "rate_hz": 20,
+  "modes": {
+   "yaw": "position",
+   "rotor": "velocity",
+   "pitch": "position"
+  },
+  "note": "A kinematic model: joints moved by servos, no aerodynamics. Contacts are off in the MJCF."
+ },
+ "sensors": [
+  {
+   "id": "encoders",
+   "type": "joint_encoders",
+   "name": "Yaw, rotor and pitch encoders",
+   "joints": "all",
+   "rate_hz": 20,
+   "outputs": [
+    "joint_pos",
+    "joint_vel"
+   ]
+  }
+ ],
+ "notes": [
+  "Tower base at the origin, z up; the rotor faces +x at yaw 0. Hub height 75.3 m, rotor diameter 67.6 m (as authored).",
+  "yaw: nacelle about the tower axis (+ anticlockwise from above); rotor: the hub about the rotor axis, + = clockwise seen from the front (upwind), the way the wind turns it; pitch_1..3: each blade about its own axis, -5 to 90 deg (90 = feathered)."
+ ]
+}

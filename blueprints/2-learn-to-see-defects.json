@@ -1,0 +1,191 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 207
+    },
+    "name": "2 · Learn to see defects",
+    "description": "Rendered inspection photos of many turbines with exact labels, then a YOLO detector, shown on turbines it never saw.",
+    "published_version": 0,
+    "updated": "2026-12-09 06:34:43",
+    "graph": {
+        "nodes": [
+            {
+                "id": "turbine_in",
+                "type": "project-assets",
+                "x": -380,
+                "y": -80,
+                "params": {
+                    "files": "assets/wind_turbine*"
+                },
+                "title": "The turbine (marketplace: Wind turbine, kinematic)"
+            },
+            {
+                "id": "terrain_in",
+                "type": "project-assets",
+                "x": -380,
+                "y": 80,
+                "params": {
+                    "files": "assets/models/terrain-*.glb, assets/textures/sky/sky_*.png"
+                },
+                "title": "The site: Northumberlandia, and its sky"
+            },
+            {
+                "id": "learn",
+                "type": "ws-wind-turbine-inspection-drone",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "mode": "Learn to see defects",
+                    "images": 1200,
+                    "turbines": 12,
+                    "epochs": 40,
+                    "imgsz": 960
+                },
+                "title": "Learn to see defects",
+                "keep": {
+                    "folder": "turbine-detector",
+                    "ports": [
+                        "detector"
+                    ]
+                }
+            },
+            {
+                "id": "tel",
+                "type": "telemetry",
+                "x": 380,
+                "y": 0,
+                "params": {
+                    "interval": 0.5,
+                    "channels": "photo,train,event",
+                    "keep": 200
+                },
+                "title": "Live"
+            },
+            {
+                "id": "photos",
+                "type": "image-view",
+                "x": 760,
+                "y": -160,
+                "params": {
+                    "size": "medium",
+                    "live": "on top"
+                },
+                "title": "Photos and their labels"
+            },
+            {
+                "id": "chart",
+                "type": "chart",
+                "x": 760,
+                "y": 60,
+                "params": {
+                    "kind": "line",
+                    "x": "epoch",
+                    "y": "precision,recall,mAP50",
+                    "channel": "train"
+                },
+                "title": "Detector: precision, recall, mAP50"
+            },
+            {
+                "id": "examples",
+                "type": "image-view",
+                "x": 760,
+                "y": 260,
+                "params": {
+                    "size": "large"
+                },
+                "title": "On turbines it never saw"
+            },
+            {
+                "id": "numbers",
+                "type": "metrics-view",
+                "x": 760,
+                "y": 420,
+                "params": [],
+                "title": "Numbers"
+            }
+        ],
+        "edges": [
+            {
+                "id": "turbine_in.files>learn.turbine",
+                "from": {
+                    "node": "turbine_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "turbine"
+                }
+            },
+            {
+                "id": "terrain_in.files>learn.terrain",
+                "from": {
+                    "node": "terrain_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "terrain"
+                }
+            },
+            {
+                "id": "learn.telemetry>tel.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "tel.stream>photos.images",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "photos",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tel.stream>chart.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "chart",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "learn.examples>examples.images",
+                "from": {
+                    "node": "learn",
+                    "port": "examples"
+                },
+                "to": {
+                    "node": "examples",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "learn.metrics>numbers.data",
+                "from": {
+                    "node": "learn",
+                    "port": "metrics"
+                },
+                "to": {
+                    "node": "numbers",
+                    "port": "data"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

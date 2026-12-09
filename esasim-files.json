@@ -1,0 +1,1026 @@
+{
+    "esasim": {
+        "kind": "files",
+        "version": 1
+    },
+    "release": null,
+    "datasets": [],
+    "assets": [
+        {
+            "path": "LICENSE_333380157",
+            "size": 1236,
+            "sha256": "0379de1f385ea08ef8e4a3bb894e4ef5117fc9cf3ad03434ede53b637c567611",
+            "zip": "assets/LICENSE_333380157",
+            "in": "repo"
+        },
+        {
+            "path": "LICENSE_692872780",
+            "size": 1213,
+            "sha256": "9cb41ddd5284a07da9de154f5c7860ec9b13df099f6ec9aaff4c06710a5ddd94",
+            "zip": "assets/LICENSE_692872780",
+            "in": "repo"
+        },
+        {
+            "path": "README_333380157.md",
+            "size": 4502,
+            "sha256": "bf8aaea726288974be31c9e34f2fe30151439079a4b8e81bb0c37844b1b92fba",
+            "zip": "assets/README_333380157.md",
+            "in": "repo"
+        },
+        {
+            "path": "README_692872780.md",
+            "size": 4126,
+            "sha256": "c096927ccf2a5b553497e5f03e1aa10037d41340c20d1c2d3ee95a3aaf62c245",
+            "zip": "assets/README_692872780.md",
+            "in": "repo"
+        },
+        {
+            "path": "cover_333380157.webp",
+            "size": 32576,
+            "sha256": "2d8fcbf1c2c92117f9a0cdbdf695b90f0ff03c1a9035fa9bf124ec9b3a328a22",
+            "zip": "assets/cover_333380157.webp",
+            "in": "repo"
+        },
+        {
+            "path": "cover_692872780.webp",
+            "size": 17850,
+            "sha256": "66744788b1e01592b678265c4c99a31a0ac29a1234ef8ba0a9ec4d6858c02ce2",
+            "zip": "assets/cover_692872780.webp",
+            "in": "repo"
+        },
+        {
+            "path": "demo_333380157.json",
+            "size": 107141,
+            "sha256": "3c6a2ea727de2d04b3408285772796cbad4b805c036c73411e826654e216bc27",
+            "zip": "assets/demo_333380157.json",
+            "in": "repo"
+        },
+        {
+            "path": "demo_692872780.json",
+            "size": 29993,
+            "sha256": "8a76a20a7cb23eaf680c54b72dd4d4c4518aeed718fe0a307d1ab4c7a483ae20",
+            "zip": "assets/demo_692872780.json",
+            "in": "repo"
+        },
+        {
+            "path": "flight_333380157.csv",
+            "size": 544036,
+            "sha256": "27d131633aa73c161e2be9871a957d120c56b928c7a800743edb4e0f3adf1752",
+            "zip": "assets/flight_333380157.csv",
+            "in": "repo"
+        },
+        {
+            "path": "flight_333380157.png",
+            "size": 97151,
+            "sha256": "f58113a961cbe7aa15f9bd49a73de0fddc396c9fb98593eb0ca1bcf71e1e7b79",
+            "zip": "assets/flight_333380157.png",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2.lab_333380157.json",
+            "size": 1726,
+            "sha256": "719721b912804da9e49f25175800ef293fc707d6713807dee49030fae328aa48",
+            "zip": "assets/hexa_xt2.lab_333380157.json",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2_333380157.preview.glb",
+            "size": 4945996,
+            "sha256": "b345453ab06b15bf66203f9c6469c27f557ff8cd0398415e4aa2a91faa9946c0",
+            "zip": "assets/hexa_xt2_333380157.preview.glb",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2_333380157.profile.json",
+            "size": 4595,
+            "sha256": "58ad363a8b3c44419777b6679e0b23e777b9488fcd4e6624a38feb69cde1736e",
+            "zip": "assets/hexa_xt2_333380157.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2_333380157.xml",
+            "size": 20454,
+            "sha256": "4d25359abb8b0776708666d4377cfa1fec04c91da8aa205c102fb0897f2b643d",
+            "zip": "assets/hexa_xt2_333380157.xml",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective000000_333380157.obj",
+            "size": 186080,
+            "sha256": "7973971c64fc298715769c614603d6a8292e86f99494b2601bb9373e02bc7fa2",
+            "zip": "assets/hexa_xt2__base_link__Reflective000000_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective16203E_333380157.obj",
+            "size": 2286827,
+            "sha256": "adc0160f8611d9fd3211fd008b5bec36851c0ba00f7fd958002b060304401fde",
+            "zip": "assets/hexa_xt2__base_link__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective3A3074_333380157.obj",
+            "size": 25270,
+            "sha256": "e84694cb6a4d000c0eff48215da1a79cc57c98b95faa84fe1d5f008b0dadf719",
+            "zip": "assets/hexa_xt2__base_link__Reflective3A3074_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective404041_333380157.obj",
+            "size": 210435,
+            "sha256": "65269201b74b4947f1c7b441890a664eda770368183baec3d70eb9b6e5e6a743",
+            "zip": "assets/hexa_xt2__base_link__Reflective404041_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective41A95C_333380157.obj",
+            "size": 19031,
+            "sha256": "a6a878ba8f81b1be07fa7ebd4bd334656416c880d9c96c8a63de4cc03afaa3ca",
+            "zip": "assets/hexa_xt2__base_link__Reflective41A95C_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective5B9DEC_333380157.obj",
+            "size": 386010,
+            "sha256": "531fa340a62b6482c237ef47db59513668d69fc7c67d041345c36983646f422a",
+            "zip": "assets/hexa_xt2__base_link__Reflective5B9DEC_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective65669E_333380157.obj",
+            "size": 2313620,
+            "sha256": "0c2a3347e03944a3e13ee4dcb985c4012211760f07f22197b227ebc9b1e6cf26",
+            "zip": "assets/hexa_xt2__base_link__Reflective65669E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective6C737D_333380157.obj",
+            "size": 31363,
+            "sha256": "9682b7a4cf62bf0f401fbc100224b27e501ad85464359e8108ceb2d2e2653fdf",
+            "zip": "assets/hexa_xt2__base_link__Reflective6C737D_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective7B5987_333380157.obj",
+            "size": 66797,
+            "sha256": "15a74a1743ce62f701d6f11302cdd72eafc998f0c71ba2d83eccc15369256454",
+            "zip": "assets/hexa_xt2__base_link__Reflective7B5987_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Reflective823990_333380157.obj",
+            "size": 17015,
+            "sha256": "892bb099ad1b120aa034bbcc6c9a8dddf43ef066f9efc6993df72fd1e48daef3",
+            "zip": "assets/hexa_xt2__base_link__Reflective823990_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__ReflectiveABABAB_333380157.obj",
+            "size": 78245,
+            "sha256": "bdff6559e73f3dfdb2b2359b958c96d38e0f77a3b8a4de3fa5c310bb18f9177d",
+            "zip": "assets/hexa_xt2__base_link__ReflectiveABABAB_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__ReflectiveB1861A_333380157.obj",
+            "size": 1006238,
+            "sha256": "ab0e6c90521ec0228687d66a00149c9516f61d36edfe91a08d8533f6f9ec2e38",
+            "zip": "assets/hexa_xt2__base_link__ReflectiveB1861A_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__ReflectiveB2B5CE_333380157.obj",
+            "size": 99814,
+            "sha256": "45a69a31125e294743d9b04b43b0e8cb12cc73f80daa0c6ef969477991651c9a",
+            "zip": "assets/hexa_xt2__base_link__ReflectiveB2B5CE_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__ReflectiveD75B43_333380157.obj",
+            "size": 1181516,
+            "sha256": "91916c79e620a5b402ab96decba189e498087ce4477859dcfcd0f4e504431884",
+            "zip": "assets/hexa_xt2__base_link__ReflectiveD75B43_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__ReflectiveDBEE11_333380157.obj",
+            "size": 1414,
+            "sha256": "e2688705056e9e111231288c0910b9125c13776460330272aa85414e617969cc",
+            "zip": "assets/hexa_xt2__base_link__ReflectiveDBEE11_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__ReflectiveE56077_333380157.obj",
+            "size": 51376,
+            "sha256": "745d58bee24245d99c5db19875be9dfebc729c308241a2f4deac2fdfe916e292",
+            "zip": "assets/hexa_xt2__base_link__ReflectiveE56077_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Standard131515_333380157.obj",
+            "size": 28990,
+            "sha256": "829c259e69561fd4bd28ad3a396d05457c1baf6732be71a3634d1137bc202a53",
+            "zip": "assets/hexa_xt2__base_link__Standard131515_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Standard596D68_333380157.obj",
+            "size": 482449,
+            "sha256": "f4b0fd58eba2bce7ecf8e1594c323f01b88b4aab23585f96b9dbbeac762108b8",
+            "zip": "assets/hexa_xt2__base_link__Standard596D68_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__base_link__Standard6E979B_333380157.obj",
+            "size": 682922,
+            "sha256": "a0b955c2f772ed9c7bb0028e99a8f3ebf6b58d6f668b152d8d022124832a44b2",
+            "zip": "assets/hexa_xt2__base_link__Standard6E979B_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__gimbal_pitch__Reflective16203E_333380157.obj",
+            "size": 125143,
+            "sha256": "4bd344831c2822afce1174de69bb5c8e5497de6cc14eace27a9bb02a03a018db",
+            "zip": "assets/hexa_xt2__gimbal_pitch__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__gimbal_pitch__Reflective7B5987_333380157.obj",
+            "size": 10111,
+            "sha256": "126666fd83cc41e0c0acd8a4737a28e2aa202ba8fd02c1b64ff2a38074a856ef",
+            "zip": "assets/hexa_xt2__gimbal_pitch__Reflective7B5987_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__gimbal_pitch__ReflectiveABABAB_333380157.obj",
+            "size": 77025,
+            "sha256": "1b0b07009bcb28417aebcc27934065515cff903598187a07148a0ca53ae595c4",
+            "zip": "assets/hexa_xt2__gimbal_pitch__ReflectiveABABAB_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__gimbal_pitch__ReflectiveB07EA4_333380157.obj",
+            "size": 688,
+            "sha256": "4475ec953ee38a89003848e50a922b9012aeecfc99810103ba7dbbfb9f59bf32",
+            "zip": "assets/hexa_xt2__gimbal_pitch__ReflectiveB07EA4_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__gimbal_pitch__ReflectiveE56077_333380157.obj",
+            "size": 80790,
+            "sha256": "caa0847c529c307bdac4ebc3e6f949a9310b2b3162efa360267f018f5a7cf17c",
+            "zip": "assets/hexa_xt2__gimbal_pitch__ReflectiveE56077_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__gimbal_roll__Reflective16203E_333380157.obj",
+            "size": 431614,
+            "sha256": "d86e6bc7049a8a145080c66b1047f7595913bfcaee68c72280a64878ba8e3fdd",
+            "zip": "assets/hexa_xt2__gimbal_roll__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__gimbal_roll__Reflective65669E_333380157.obj",
+            "size": 306386,
+            "sha256": "80ea5a2804720a2960f93961af4f6ef3d92c5e8d91b0d80391584eea056a126d",
+            "zip": "assets/hexa_xt2__gimbal_roll__Reflective65669E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__gimbal_roll__ReflectiveB1861A_333380157.obj",
+            "size": 51375,
+            "sha256": "76bd23ddcce8b359f3cecc264e509b07b74bc11d9b213e0002212cca936c127b",
+            "zip": "assets/hexa_xt2__gimbal_roll__ReflectiveB1861A_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__leg_l__Reflective16203E_333380157.obj",
+            "size": 168034,
+            "sha256": "2872b4571f2cab5f8019ba2a1e1a83bd19f27a167c4961f9b8c43ad961b0301e",
+            "zip": "assets/hexa_xt2__leg_l__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__leg_l__Standard613233_333380157.obj",
+            "size": 131703,
+            "sha256": "090c77599a93d20b011c9e4f2af23667e95367ace8acbc5f759182e9c23c2a81",
+            "zip": "assets/hexa_xt2__leg_l__Standard613233_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__leg_r__Reflective16203E_333380157.obj",
+            "size": 170149,
+            "sha256": "6c8e58285397f81ffeebb88d49d192b02d7b1a9d4a05d37c466f61512fd78f47",
+            "zip": "assets/hexa_xt2__leg_r__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__leg_r__Standard613233_333380157.obj",
+            "size": 132666,
+            "sha256": "b8fe5e6cb794be52e08e5daaa82bdeb608c47c89efdefc0f4345ec99f5e4df84",
+            "zip": "assets/hexa_xt2__leg_r__Standard613233_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_1__Reflective16203E_333380157.obj",
+            "size": 135019,
+            "sha256": "4566f336ef8ba969ad1b03a014c6fbc82b53e1eb674e8de36c407048c79459d2",
+            "zip": "assets/hexa_xt2__prop_1__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_1__ReflectiveA06D23_333380157.obj",
+            "size": 107825,
+            "sha256": "3013e6bf180885f35c7f8a3ad91bb54c8f85db5da7ded3f19013883074829c58",
+            "zip": "assets/hexa_xt2__prop_1__ReflectiveA06D23_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_2__Reflective16203E_333380157.obj",
+            "size": 134918,
+            "sha256": "b3e0c49e5a9bc2bd9fcd0d27e654277b51804d7f70baf2eb97e9b56325ed7b1a",
+            "zip": "assets/hexa_xt2__prop_2__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_2__ReflectiveA06D23_333380157.obj",
+            "size": 107843,
+            "sha256": "fca2d038c7dca692eace3e37d0e37466096217750ced5f45964800eeb9f72416",
+            "zip": "assets/hexa_xt2__prop_2__ReflectiveA06D23_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_3__Reflective16203E_333380157.obj",
+            "size": 135001,
+            "sha256": "61f67c1cd4efa21d30e7d67c2979ccf983508854b7bb23a5fb447e75abe43b05",
+            "zip": "assets/hexa_xt2__prop_3__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_3__ReflectiveA06D23_333380157.obj",
+            "size": 107794,
+            "sha256": "02756534b20dc871a76ebd734f242416cf254471daa0bc4d49ecfcae1bd3d128",
+            "zip": "assets/hexa_xt2__prop_3__ReflectiveA06D23_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_4__Reflective16203E_333380157.obj",
+            "size": 135022,
+            "sha256": "72ec216dde7d21f81217d0d17d6f94fafd8652faa93a69e69b65a74620f76bfc",
+            "zip": "assets/hexa_xt2__prop_4__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_4__ReflectiveA06D23_333380157.obj",
+            "size": 107913,
+            "sha256": "7cfe86795c4144eb78ec84d09ccccf5d756a38578225c004dee65924750a4f8d",
+            "zip": "assets/hexa_xt2__prop_4__ReflectiveA06D23_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_5__Reflective16203E_333380157.obj",
+            "size": 135161,
+            "sha256": "629a3787ed0f8e5099411b6b3edf8aaf8ac0ae5f693514e00a71a181d15cedcd",
+            "zip": "assets/hexa_xt2__prop_5__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_5__ReflectiveA06D23_333380157.obj",
+            "size": 107978,
+            "sha256": "16b30a59ebccda1bf5820a440f3a3b2dfae4001c592b55c67cb0c8aec4738569",
+            "zip": "assets/hexa_xt2__prop_5__ReflectiveA06D23_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_6__Reflective16203E_333380157.obj",
+            "size": 135040,
+            "sha256": "64c87d9b4c7e9d73c101c4e47913e21db60519dd63ae33fb9c5fdc2032261ca5",
+            "zip": "assets/hexa_xt2__prop_6__Reflective16203E_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "hexa_xt2__prop_6__ReflectiveA06D23_333380157.obj",
+            "size": 107975,
+            "sha256": "013b154fba67cf566df2148c2b29a0ceed53170d5d81dbbb0479a6f1210c382b",
+            "zip": "assets/hexa_xt2__prop_6__ReflectiveA06D23_333380157.obj",
+            "in": "repo"
+        },
+        {
+            "path": "models/drone.glb",
+            "size": 45196,
+            "sha256": "86e068fa92a0db0a4c930da373c70516223f07b85c7fc89d76d16807ba366e34",
+            "zip": "assets/models/drone.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/terrain-far.glb",
+            "size": 1237760,
+            "sha256": "e3cf9338b001901300f19fd2d451e8bee051bf67f92392cfb0392ceab27976b5",
+            "zip": "assets/models/terrain-far.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/terrain-near.glb",
+            "size": 2997972,
+            "sha256": "973480ad078e2b9c1061c42422f45e3e90ecface8ebcdb682ba5bb054aa577b2",
+            "zip": "assets/models/terrain-near.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/turbine.glb",
+            "size": 3770564,
+            "sha256": "0d78efe57ed62529b385966b0a2b23bde36049423e0026c30581448886e939c2",
+            "zip": "assets/models/turbine.glb",
+            "in": "repo"
+        },
+        {
+            "path": "report_333380157.json",
+            "size": 597,
+            "sha256": "dc92ede00a5a3ef29020994e1960e21825d2be8ac177266b5fa45be6b7012f28",
+            "zip": "assets/report_333380157.json",
+            "in": "repo"
+        },
+        {
+            "path": "result_333380157.json",
+            "size": 597,
+            "sha256": "dc92ede00a5a3ef29020994e1960e21825d2be8ac177266b5fa45be6b7012f28",
+            "zip": "assets/result_333380157.json",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/camera.js",
+            "size": 4325,
+            "sha256": "6d48258e76a0795fdf413fb5280f5f1452f9218bd2c96e73f1905ae8707346d8",
+            "zip": "assets/scenes/camera.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/camera.scene.json",
+            "size": 2363,
+            "sha256": "084f894dd5a0ded46f33167a2592919b5d0338753533fb3c219d480689b152e5",
+            "zip": "assets/scenes/camera.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/forces.js",
+            "size": 4222,
+            "sha256": "891f67b9b03e0d76d80e11b40b63988e274ae1306209553ec04e5e27ed224276",
+            "zip": "assets/scenes/forces.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/ground.js",
+            "size": 14523,
+            "sha256": "b3ca7859e618fc78c08bb75bfc7c84a9b2e619de55691cb9a9ec25176582c0ca",
+            "zip": "assets/scenes/ground.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/inspection.js",
+            "size": 7009,
+            "sha256": "52d5e1c1fcd6881242a9f361ac4f3ac6669cc5052776df262ce0d33307ec5437",
+            "zip": "assets/scenes/inspection.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/inspection.scene.json",
+            "size": 4441,
+            "sha256": "6203d1c79f2b0566381aacdf01bf4adb47aa6673be850311288edfaefe274b18",
+            "zip": "assets/scenes/inspection.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/look.js",
+            "size": 19743,
+            "sha256": "23b04f403c81bb951e51e98bc71f9cef753ecdef69e6af08d14fc87a07d07319",
+            "zip": "assets/scenes/look.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/main.js",
+            "size": 6340,
+            "sha256": "6002d930c527d38c76b260efb022e717110d6b95575792dad69ae5aa0175eeb7",
+            "zip": "assets/scenes/main.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/main.scene.json",
+            "size": 2796,
+            "sha256": "1633f563ab10bb850e546780f20c2c0e00096c11fbb83a98cdafe707eba7daa3",
+            "zip": "assets/scenes/main.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/nature.js",
+            "size": 21310,
+            "sha256": "d179ba4462e7c1d70195135ae16c9581bf05376b44dddb52e6f928a76fb16173",
+            "zip": "assets/scenes/nature.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/structure.js",
+            "size": 5639,
+            "sha256": "3bdaa99aa781d28d55da0baf5e02a1c6967d8566fbfa0c4a1e1728e306f1800d",
+            "zip": "assets/scenes/structure.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/structure.scene.json",
+            "size": 2881,
+            "sha256": "39175d1b1f96cb020998626d8d8f14c851db797e71ac228f004b7124e214854b",
+            "zip": "assets/scenes/structure.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "textures/ground-bumps.png",
+            "size": 136097,
+            "sha256": "aff5949f1e80d0df96dfb1e737a8e92f23cf8c76f465b455ba3afd107cb9494c",
+            "zip": "assets/textures/ground-bumps.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/ground-height-1k.png",
+            "size": 1421718,
+            "sha256": "bf12f939c26c4b54fd9403152ab7ee9c86a6246302aa158dfbe9b2e118224f1f",
+            "zip": "assets/textures/ground-height-1k.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/ground-height-far.png",
+            "size": 774110,
+            "sha256": "9169bd0e8c52f283dae8fbb222456e2c567c61e05b1a48c4d0f7743b6dd9f923",
+            "zip": "assets/textures/ground-height-far.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/ground-normals.png",
+            "size": 2176223,
+            "sha256": "6f4abca6e783e00c37d5c468002bacca476310b829e19ef642cb03daaf0c759e",
+            "zip": "assets/textures/ground-normals.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/shore.png",
+            "size": 30417,
+            "sha256": "f151a30b67d32be9984b69b0fb16abff08b2e0109c5e8aca8d8d4f0ff3b1951b",
+            "zip": "assets/textures/shore.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/sky/sky_back.png",
+            "size": 342507,
+            "sha256": "ca81ef29940cd9a4667dc94aeff8d4c1a02f13af85066dcf2fc0ebb5eafcf1bd",
+            "zip": "assets/textures/sky/sky_back.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/sky/sky_down.png",
+            "size": 31342,
+            "sha256": "549a6f5c24fab640ea7170162fb0e66e0765ed9eda83704307435ed67d8af7b4",
+            "zip": "assets/textures/sky/sky_down.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/sky/sky_front.png",
+            "size": 368613,
+            "sha256": "43d51036bdd5d0ffb9b415a054d122bf198409f7b138be65d9a1780e7bd81bdc",
+            "zip": "assets/textures/sky/sky_front.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/sky/sky_left.png",
+            "size": 370229,
+            "sha256": "e0960f557de4d56de2eaf72fe328eef8c89cf9032259001fb186adc9034bcdfa",
+            "zip": "assets/textures/sky/sky_left.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/sky/sky_right.png",
+            "size": 352226,
+            "sha256": "81f0116e5ddaee0aea4b9fbb1cf7353d43521658f5ec6768036db12421233841",
+            "zip": "assets/textures/sky/sky_right.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/sky/sky_up.png",
+            "size": 575344,
+            "sha256": "2098c80453234a43df5ee910b9d7af8e4d5123dc1e0b12410b36332be27b1dd0",
+            "zip": "assets/textures/sky/sky_up.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/sunset-sky.jpg",
+            "size": 642460,
+            "sha256": "f6afe10723fdca92ce47f9cd497b983dd0c013bd81660e559561a0fd26ccf84a",
+            "zip": "assets/textures/sunset-sky.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/terrain-detail.jpg",
+            "size": 334643,
+            "sha256": "86b79eaaa151f625ca9dbbaad408db0656c50b4d7b530100b47ce58ec0357354",
+            "zip": "assets/textures/terrain-detail.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/water-normals.png",
+            "size": 421927,
+            "sha256": "e4c89efa066f23d94705ffdffa1948d13feb4fce795979ce36a579772989b91a",
+            "zip": "assets/textures/water-normals.png",
+            "in": "repo"
+        },
+        {
+            "path": "turbine-policy/hold-policy.pt",
+            "size": 628744,
+            "sha256": "cceeefe36dccdc197f7e152186da9a5d31c8563af48989f4452897863f5c034f",
+            "zip": "assets/turbine-policy/hold-policy.pt",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine.lab_692872780.json",
+            "size": 1760,
+            "sha256": "205b7d253740f6e2b816a49ade434829e567397141df8e8506afddad9f3ad4fb",
+            "zip": "assets/wind_turbine.lab_692872780.json",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine_692872780.preview.glb",
+            "size": 5921348,
+            "sha256": "f0b9ac82e3199a9b459747de59282c4258e8a6b30de3b24836c8bafe9dbd636d",
+            "zip": "assets/wind_turbine_692872780.preview.glb",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine_692872780.profile.json",
+            "size": 1782,
+            "sha256": "54dca40537ab28ea3ab3c8a65058cab472aca143f608e11b4b133f50ad75a040",
+            "zip": "assets/wind_turbine_692872780.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine_692872780.xml",
+            "size": 12831,
+            "sha256": "37675d7854b434bb3d563dd267872137f16a8e9f4ec54374c517c838b0fc9402",
+            "zip": "assets/wind_turbine_692872780.xml",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__base_link__access_door_692872780.obj",
+            "size": 23158,
+            "sha256": "6aecc99e94f299288fb495900e55dea4caff189d2a4266c5a54bb5cf3acf13be",
+            "zip": "assets/wind_turbine__base_link__access_door_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__base_link__access_fittings_692872780.obj",
+            "size": 21616,
+            "sha256": "fea921f08c00c16d79405ed555636ee50113fc795d52845284857a9d27696875",
+            "zip": "assets/wind_turbine__base_link__access_fittings_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__base_link__access_grating_692872780.obj",
+            "size": 18168,
+            "sha256": "027a16308a85e544ba198c09ca0676c490840e47cf01696663f96b13f20da64f",
+            "zip": "assets/wind_turbine__base_link__access_grating_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__base_link__access_steel_692872780.obj",
+            "size": 338821,
+            "sha256": "155fb6304918796044ff6f2821a1ad51670962f87223448268cde5f5e6872e55",
+            "zip": "assets/wind_turbine__base_link__access_steel_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__base_link__band_692872780.obj",
+            "size": 15929,
+            "sha256": "f824ef2ff387db48d194858214bcd870cfe866a6a56291935474580d8bf89510",
+            "zip": "assets/wind_turbine__base_link__band_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__base_link__wind_trub_692872780.obj",
+            "size": 113444,
+            "sha256": "f8a0aad9d208474006e21cf95fc3b05683764ca6f2e5208c66e4f458b94843c9",
+            "zip": "assets/wind_turbine__base_link__wind_trub_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__blade_1__band_692872780.obj",
+            "size": 65321,
+            "sha256": "5c04853509cfdd278ee1a84c2a5129bf1049111e5e67ebc5006bd668bdbf9b7b",
+            "zip": "assets/wind_turbine__blade_1__band_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__blade_1__wind_trub_692872780.obj",
+            "size": 606747,
+            "sha256": "5771862455fc38d150cfa652cc07afb56376edba47198afcf2e3532421cd8160",
+            "zip": "assets/wind_turbine__blade_1__wind_trub_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__blade_2__band_692872780.obj",
+            "size": 67676,
+            "sha256": "33de180631e9bdec661f8102ec8c5393125247f67adce06446fa7cf47c55993a",
+            "zip": "assets/wind_turbine__blade_2__band_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__blade_2__wind_trub_692872780.obj",
+            "size": 614751,
+            "sha256": "7232b25db9481e8faf40857b711d1becc729a54a58d286d3974de1db67fb98d8",
+            "zip": "assets/wind_turbine__blade_2__wind_trub_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__blade_3__band_692872780.obj",
+            "size": 67613,
+            "sha256": "9da131d32a08bc0f61f0eb4269b0c9b83a01754f28bbb0f211241414406212b1",
+            "zip": "assets/wind_turbine__blade_3__band_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__blade_3__wind_trub_692872780.obj",
+            "size": 619543,
+            "sha256": "963ceb2bfb9057a2cfd29671ad21713a84ec85bb5d94ae9c5f9fdd59c5e09ed4",
+            "zip": "assets/wind_turbine__blade_3__wind_trub_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__hub__shaft_692872780.obj",
+            "size": 146387,
+            "sha256": "d9328a8c4ab3b10b14062c668aa0b936ce1bac2c750192d624a69f3d46c3fcfb",
+            "zip": "assets/wind_turbine__hub__shaft_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__hub__wind_trub_692872780.obj",
+            "size": 782693,
+            "sha256": "ed8264e8106614837b21d7b06fdb2e93bf17c957052aa6c99e58d581dac2a512",
+            "zip": "assets/wind_turbine__hub__wind_trub_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_door_692872780.obj",
+            "size": 3030,
+            "sha256": "d9f13817c9e1fe928a29760b8dc57d01c001be68ad99400adb4c087d71b85781",
+            "zip": "assets/wind_turbine__nacelle__detail_door_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_fittings_692872780.obj",
+            "size": 34179,
+            "sha256": "69deece35bbc6f918db2e6be12efa0ade73839d37df3d5f6047694ad79adae60",
+            "zip": "assets/wind_turbine__nacelle__detail_fittings_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_hatch_692872780.obj",
+            "size": 2982,
+            "sha256": "46f68c2256c345bd6377b102ec0b21ad9aabd39f12035fd152b810ca173dce28",
+            "zip": "assets/wind_turbine__nacelle__detail_hatch_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_housing_692872780.obj",
+            "size": 20180,
+            "sha256": "14964f75df2e5f0e0dc07ed849fb95c14473318b3ace395d95da25d1be826d4c",
+            "zip": "assets/wind_turbine__nacelle__detail_housing_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_steel_692872780.obj",
+            "size": 620236,
+            "sha256": "1cbc2e20735328ca74679531a766254081555f4c5e3e99279b400c0968d5b589",
+            "zip": "assets/wind_turbine__nacelle__detail_steel_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_streak_1_0_692872780.obj",
+            "size": 332,
+            "sha256": "2c90763f8a75ba1aea74e44ba25e933c5caf45d70723eee1e98fef788b521795",
+            "zip": "assets/wind_turbine__nacelle__detail_streak_1_0_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_streak_2_0_692872780.obj",
+            "size": 330,
+            "sha256": "feb455a5fb2e4bb531fd5c249aaadf85bd3f46fceb4ae486747a53792db80b93",
+            "zip": "assets/wind_turbine__nacelle__detail_streak_2_0_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_streak_3_2_692872780.obj",
+            "size": 328,
+            "sha256": "c208d86eec51edf60b1b382eebaeaac06a15c602d34f5cf951dae259af8d8fb1",
+            "zip": "assets/wind_turbine__nacelle__detail_streak_3_2_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__detail_streak_3_3_692872780.obj",
+            "size": 328,
+            "sha256": "e7526decc14adc834a14d76593daf9cf767ab069c1560b61c4dced2dad39029e",
+            "zip": "assets/wind_turbine__nacelle__detail_streak_3_3_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__nacelle__wind_trub_692872780.obj",
+            "size": 4350309,
+            "sha256": "f640bfb300cf86eaa0a43289fb9f252ba123aa935732907439b0fa501601ba24",
+            "zip": "assets/wind_turbine__nacelle__wind_trub_692872780.obj",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_door_color_692872780.png",
+            "size": 688335,
+            "sha256": "11aacd16330b7c773c8eb5f93b4e29907bc26bc43758c045f0fd4663a29bf49a",
+            "zip": "assets/wind_turbine__tex_door_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_door_normal_692872780.png",
+            "size": 1181947,
+            "sha256": "33550a4ad492b23e2e2a29b61effbc9a549a389ab35df34d9c21c3743ea2c630",
+            "zip": "assets/wind_turbine__tex_door_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_door_orm_692872780.png",
+            "size": 368022,
+            "sha256": "39654c5b516e02bc8bfe3fddd82e655d251e9fd95c953d33b2b523d65c0254f6",
+            "zip": "assets/wind_turbine__tex_door_orm_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_galv_color_692872780.png",
+            "size": 687441,
+            "sha256": "f8d204b7261892125d0ca26df7df01409db26c8387c5eb0a6e3dcee4ad37fe72",
+            "zip": "assets/wind_turbine__tex_galv_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_galv_normal_692872780.png",
+            "size": 541939,
+            "sha256": "a358ef1d6a2ca799f0d6bb8924afa229738e66a645b906a12ea3e37f393f5832",
+            "zip": "assets/wind_turbine__tex_galv_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_galv_orm_692872780.png",
+            "size": 49389,
+            "sha256": "23d519251e13f5f2715947c655a26639c9d8cf372f26160ad9d47a97ba423f0f",
+            "zip": "assets/wind_turbine__tex_galv_orm_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_grating_color_692872780.png",
+            "size": 185371,
+            "sha256": "4cce82c7412bb4aa9d40e7b2616f913815a4cda91f621d78a66393e84269577c",
+            "zip": "assets/wind_turbine__tex_grating_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_grating_normal_692872780.png",
+            "size": 2714,
+            "sha256": "d550d9d21d62b12cf0b1a0a2f8b7e2be51d2b4963d4e0465a21d592af8135d09",
+            "zip": "assets/wind_turbine__tex_grating_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_grating_orm_692872780.png",
+            "size": 1491,
+            "sha256": "49eb9a41945c5b9c41e01c59cdd64617d9f905d53f84c4d0b60add82781c0e6b",
+            "zip": "assets/wind_turbine__tex_grating_orm_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_paint_color_692872780.png",
+            "size": 726512,
+            "sha256": "db845be19af369ddab768272279e8ad0c1e887a5df04d36e0558a59816ff1427",
+            "zip": "assets/wind_turbine__tex_paint_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_paint_normal_692872780.png",
+            "size": 996567,
+            "sha256": "3f1d2c9426cbf313fc56963839e7720288d271f88db373d4344605ba6be3b4fb",
+            "zip": "assets/wind_turbine__tex_paint_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_paint_orm_692872780.png",
+            "size": 348973,
+            "sha256": "7eae0709aa631a4c0de5c57b0cd4380c73b4e3d1bebe77763a34fee644f302eb",
+            "zip": "assets/wind_turbine__tex_paint_orm_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_resin_color_692872780.png",
+            "size": 373637,
+            "sha256": "db72f58f6cf3aa23fd53877c79f15df436fe22f8fdc2b12a6084e91b50a56d17",
+            "zip": "assets/wind_turbine__tex_resin_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_resin_normal_692872780.png",
+            "size": 441036,
+            "sha256": "086fc4bf0f9abbd1592e7f4d02b2b0f104c49bb44a0c1ad55f79c4226e784568",
+            "zip": "assets/wind_turbine__tex_resin_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_resin_orm_692872780.png",
+            "size": 274496,
+            "sha256": "541985bc5f7e174ad24905d9c59cd1c9d7366c05341104c55aced13425c62754",
+            "zip": "assets/wind_turbine__tex_resin_orm_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_1_color_692872780.png",
+            "size": 89477,
+            "sha256": "49a3531120e82fa49a0096f20af76f94677e93334962b02dab331f288738311b",
+            "zip": "assets/wind_turbine__tex_streak_1_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_1_normal_692872780.png",
+            "size": 3483,
+            "sha256": "860e565a92ee8439d06a7896ee483b5f18a0749e0275f1b83282548714e8a563",
+            "zip": "assets/wind_turbine__tex_streak_1_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_1_orm_692872780.png",
+            "size": 758,
+            "sha256": "490f97600b448c00182720da47bb8ba041dc66141933247bbfb72622465770f4",
+            "zip": "assets/wind_turbine__tex_streak_1_orm_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_2_color_692872780.png",
+            "size": 90143,
+            "sha256": "05d8c7b58f730be33ddc41bcadc7fefe6043029876819bf2294ad6f3d8a50689",
+            "zip": "assets/wind_turbine__tex_streak_2_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_2_normal_692872780.png",
+            "size": 4536,
+            "sha256": "9263bbcd788b1ba5c004a861fa1ec28ec0c37ed7241a41244dfb97f1fc7765e4",
+            "zip": "assets/wind_turbine__tex_streak_2_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_2_orm_692872780.png",
+            "size": 758,
+            "sha256": "490f97600b448c00182720da47bb8ba041dc66141933247bbfb72622465770f4",
+            "zip": "assets/wind_turbine__tex_streak_2_orm_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_3_color_692872780.png",
+            "size": 83312,
+            "sha256": "e6eec13e4ad099cfa4965c555ce1267a5abb2a5a8f861f0df05d6a59f288186a",
+            "zip": "assets/wind_turbine__tex_streak_3_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_3_normal_692872780.png",
+            "size": 3309,
+            "sha256": "40d34e49d765164f3ac1f19308ee645c9af91405d2b5c5db546305794064d49b",
+            "zip": "assets/wind_turbine__tex_streak_3_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_streak_3_orm_692872780.png",
+            "size": 758,
+            "sha256": "490f97600b448c00182720da47bb8ba041dc66141933247bbfb72622465770f4",
+            "zip": "assets/wind_turbine__tex_streak_3_orm_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_tower_color_692872780.png",
+            "size": 1464536,
+            "sha256": "fe4b095d8eed93017b71c75c19301d57b8ddf1edbcafeaf97a320ab1148e2987",
+            "zip": "assets/wind_turbine__tex_tower_color_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_tower_normal_692872780.png",
+            "size": 2373529,
+            "sha256": "006a14116865bd46823e9d5a791701b57d27ee6562f02e486f99b2a6bd606d05",
+            "zip": "assets/wind_turbine__tex_tower_normal_692872780.png",
+            "in": "repo"
+        },
+        {
+            "path": "wind_turbine__tex_tower_orm_692872780.png",
+            "size": 672833,
+            "sha256": "4a6c31ac4e44c21bb197a421de3d8a29e3351e19c194d8c3aaabe118a1ff2033",
+            "zip": "assets/wind_turbine__tex_tower_orm_692872780.png",
+            "in": "repo"
+        }
+    ],
+    "saved": "2026-12-09T08:09:52+00:00"
+}

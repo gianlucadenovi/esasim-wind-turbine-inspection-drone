@@ -1,0 +1,188 @@
+{
+ "format": "esasim.scene/2",
+ "title": "The drone's camera",
+ "units": "m",
+ "up": "z",
+ "renderer": {
+  "far": 9000
+ },
+ "scripts": [
+  "scenes/look.js",
+  "scenes/ground.js",
+  "scenes/nature.js",
+  "scenes/camera.js"
+ ],
+ "data": {
+  "smooth": 0.25,
+  "delay": 2.0
+ },
+ "environment": {
+  "sky": "sunset",
+  "ground": {
+   "type": "none"
+  }
+ },
+ "lights": [
+  {
+   "type": "sun",
+   "intensity": 2.6,
+   "color": "#ffb27a",
+   "shadows": true
+  }
+ ],
+ "models": [
+  {
+   "id": "terrain_far",
+   "model": "models/terrain-far.glb",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "terrain_near",
+   "model": "models/terrain-near.glb",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "turbine",
+   "model": "wind_turbine_692872780.preview.glb",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "turbine_2",
+   "model": "wind_turbine_692872780.preview.glb",
+   "position": [
+    -249.0,
+    -25.5,
+    22.58
+   ],
+   "rotation": [
+    0,
+    0,
+    180
+   ],
+   "parts": {
+    "hub": {
+     "rotation": [
+      {
+       "expr": "@t * -84"
+      },
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "drone",
+   "model": "hexa_xt2_333380157.preview.glb",
+   "position": "@drone.pos",
+   "rotation": "@drone.quat",
+   "parts": {
+    "base_link": {
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    "prop_1": {
+     "rotation": [
+      0,
+      0,
+      "@drone.p1"
+     ]
+    },
+    "prop_2": {
+     "rotation": [
+      0,
+      0,
+      "@drone.p2"
+     ]
+    },
+    "prop_3": {
+     "rotation": [
+      0,
+      0,
+      "@drone.p3"
+     ]
+    },
+    "prop_4": {
+     "rotation": [
+      0,
+      0,
+      "@drone.p4"
+     ]
+    },
+    "prop_5": {
+     "rotation": [
+      0,
+      0,
+      "@drone.p5"
+     ]
+    },
+    "prop_6": {
+     "rotation": [
+      0,
+      0,
+      "@drone.p6"
+     ]
+    },
+    "leg_l": {
+     "rotation": [
+      "@drone.gear_l",
+      0,
+      0
+     ]
+    },
+    "leg_r": {
+     "rotation": [
+      "@drone.gear_r",
+      0,
+      0
+     ]
+    },
+    "gimbal_pitch": {
+     "rotation": [
+      0,
+      "@drone.tilt",
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "cameras": [
+  {
+   "id": "xt2",
+   "type": "fixed",
+   "position": [
+    -20,
+    -20,
+    10
+   ],
+   "look_at": [
+    0,
+    0,
+    40
+   ],
+   "fov": 30
+  }
+ ],
+ "start": "xt2"
+}

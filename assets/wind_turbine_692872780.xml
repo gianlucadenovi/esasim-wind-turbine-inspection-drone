@@ -1,0 +1,144 @@
+<mujoco model="wind_turbine">
+  <!-- Wind turbine, kinematic model. Mesh: "Wind Turbine" by Sket_h (sketchfab.com/skettch), CC BY 4.0; split into its moving parts, not reshaped, at its authored size (hub height 75.3 m, rotor 67.6 m). -->
+  <compiler angle="radian" meshdir="." autolimits="true"/>
+  <option timestep="0.005" gravity="0 0 -9.81"><flag contact="disable"/></option>
+  <default>
+    <mesh inertia="shell"/>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="collision"><geom group="3" contype="1" conaffinity="1" mass="0"/></default>
+  </default>
+  <asset>
+    <texture name="tower_color" type="2d" file="wind_turbine__tex_tower_color_692872780.png" colorspace="sRGB"/>
+    <texture name="tower_normal" type="2d" file="wind_turbine__tex_tower_normal_692872780.png"/>
+    <texture name="tower_orm" type="2d" file="wind_turbine__tex_tower_orm_692872780.png"/>
+    <texture name="galv_color" type="2d" file="wind_turbine__tex_galv_color_692872780.png" colorspace="sRGB"/>
+    <texture name="galv_normal" type="2d" file="wind_turbine__tex_galv_normal_692872780.png"/>
+    <texture name="galv_orm" type="2d" file="wind_turbine__tex_galv_orm_692872780.png"/>
+    <texture name="door_color" type="2d" file="wind_turbine__tex_door_color_692872780.png" colorspace="sRGB"/>
+    <texture name="door_normal" type="2d" file="wind_turbine__tex_door_normal_692872780.png"/>
+    <texture name="door_orm" type="2d" file="wind_turbine__tex_door_orm_692872780.png"/>
+    <texture name="grating_color" type="2d" file="wind_turbine__tex_grating_color_692872780.png" colorspace="sRGB"/>
+    <texture name="grating_normal" type="2d" file="wind_turbine__tex_grating_normal_692872780.png"/>
+    <texture name="grating_orm" type="2d" file="wind_turbine__tex_grating_orm_692872780.png"/>
+    <texture name="paint_color" type="2d" file="wind_turbine__tex_paint_color_692872780.png" colorspace="sRGB"/>
+    <texture name="paint_normal" type="2d" file="wind_turbine__tex_paint_normal_692872780.png"/>
+    <texture name="paint_orm" type="2d" file="wind_turbine__tex_paint_orm_692872780.png"/>
+    <texture name="streak_1_color" type="2d" file="wind_turbine__tex_streak_1_color_692872780.png" colorspace="sRGB"/>
+    <texture name="streak_1_normal" type="2d" file="wind_turbine__tex_streak_1_normal_692872780.png"/>
+    <texture name="streak_1_orm" type="2d" file="wind_turbine__tex_streak_1_orm_692872780.png"/>
+    <texture name="streak_2_color" type="2d" file="wind_turbine__tex_streak_2_color_692872780.png" colorspace="sRGB"/>
+    <texture name="streak_2_normal" type="2d" file="wind_turbine__tex_streak_2_normal_692872780.png"/>
+    <texture name="streak_2_orm" type="2d" file="wind_turbine__tex_streak_2_orm_692872780.png"/>
+    <texture name="streak_3_color" type="2d" file="wind_turbine__tex_streak_3_color_692872780.png" colorspace="sRGB"/>
+    <texture name="streak_3_normal" type="2d" file="wind_turbine__tex_streak_3_normal_692872780.png"/>
+    <texture name="streak_3_orm" type="2d" file="wind_turbine__tex_streak_3_orm_692872780.png"/>
+    <texture name="resin_color" type="2d" file="wind_turbine__tex_resin_color_692872780.png" colorspace="sRGB"/>
+    <texture name="resin_normal" type="2d" file="wind_turbine__tex_resin_normal_692872780.png"/>
+    <texture name="resin_orm" type="2d" file="wind_turbine__tex_resin_orm_692872780.png"/>
+    <mesh name="base_link__band" file="wind_turbine__base_link__band_692872780.obj"/>
+    <mesh name="base_link__wind_trub" file="wind_turbine__base_link__wind_trub_692872780.obj"/>
+    <mesh name="base_link__access_steel" file="wind_turbine__base_link__access_steel_692872780.obj"/>
+    <mesh name="base_link__access_door" file="wind_turbine__base_link__access_door_692872780.obj"/>
+    <mesh name="base_link__access_fittings" file="wind_turbine__base_link__access_fittings_692872780.obj"/>
+    <mesh name="base_link__access_grating" file="wind_turbine__base_link__access_grating_692872780.obj"/>
+    <mesh name="nacelle__wind_trub" file="wind_turbine__nacelle__wind_trub_692872780.obj"/>
+    <mesh name="nacelle__detail_steel" file="wind_turbine__nacelle__detail_steel_692872780.obj"/>
+    <mesh name="nacelle__detail_door" file="wind_turbine__nacelle__detail_door_692872780.obj"/>
+    <mesh name="nacelle__detail_fittings" file="wind_turbine__nacelle__detail_fittings_692872780.obj"/>
+    <mesh name="nacelle__detail_hatch" file="wind_turbine__nacelle__detail_hatch_692872780.obj"/>
+    <mesh name="nacelle__detail_streak_1_0" file="wind_turbine__nacelle__detail_streak_1_0_692872780.obj"/>
+    <mesh name="nacelle__detail_streak_2_0" file="wind_turbine__nacelle__detail_streak_2_0_692872780.obj"/>
+    <mesh name="nacelle__detail_streak_3_2" file="wind_turbine__nacelle__detail_streak_3_2_692872780.obj"/>
+    <mesh name="nacelle__detail_streak_3_3" file="wind_turbine__nacelle__detail_streak_3_3_692872780.obj"/>
+    <mesh name="nacelle__detail_housing" file="wind_turbine__nacelle__detail_housing_692872780.obj"/>
+    <mesh name="hub__wind_trub" file="wind_turbine__hub__wind_trub_692872780.obj"/>
+    <mesh name="hub__shaft" file="wind_turbine__hub__shaft_692872780.obj"/>
+    <mesh name="blade_1__band" file="wind_turbine__blade_1__band_692872780.obj"/>
+    <mesh name="blade_1__wind_trub" file="wind_turbine__blade_1__wind_trub_692872780.obj"/>
+    <mesh name="blade_2__band" file="wind_turbine__blade_2__band_692872780.obj"/>
+    <mesh name="blade_2__wind_trub" file="wind_turbine__blade_2__wind_trub_692872780.obj"/>
+    <mesh name="blade_3__band" file="wind_turbine__blade_3__band_692872780.obj"/>
+    <mesh name="blade_3__wind_trub" file="wind_turbine__blade_3__wind_trub_692872780.obj"/>
+    <material name="m_tower" rgba="1 1 1 1" specular="0.4" shininess="0.5" texuniform="false"><layer texture="tower_color" role="rgb"/><layer texture="tower_normal" role="normal"/><layer texture="tower_orm" role="orm"/></material>
+    <material name="m_galv" rgba="1 1 1 1" specular="0.4" shininess="0.5" texuniform="false"><layer texture="galv_color" role="rgb"/><layer texture="galv_normal" role="normal"/><layer texture="galv_orm" role="orm"/></material>
+    <material name="m_door" rgba="1 1 1 1" specular="0.4" shininess="0.5" texuniform="false"><layer texture="door_color" role="rgb"/><layer texture="door_normal" role="normal"/><layer texture="door_orm" role="orm"/></material>
+    <material name="black_metal" rgba="0.2478 0.2478 0.2478 1" specular="0.3" shininess="0.4"/>
+    <material name="m_grating" rgba="1 1 1 0.999" specular="0.4" shininess="0.5" texuniform="false"><layer texture="grating_color" role="rgb"/><layer texture="grating_normal" role="normal"/><layer texture="grating_orm" role="orm"/></material>
+    <material name="m_paint" rgba="1 1 1 1" specular="0.4" shininess="0.5" texuniform="false"><layer texture="paint_color" role="rgb"/><layer texture="paint_normal" role="normal"/><layer texture="paint_orm" role="orm"/></material>
+    <material name="m_streak_1" rgba="1 1 1 0.999" specular="0.4" shininess="0.5" texuniform="false"><layer texture="streak_1_color" role="rgb"/><layer texture="streak_1_normal" role="normal"/><layer texture="streak_1_orm" role="orm"/></material>
+    <material name="m_streak_2" rgba="1 1 1 0.999" specular="0.4" shininess="0.5" texuniform="false"><layer texture="streak_2_color" role="rgb"/><layer texture="streak_2_normal" role="normal"/><layer texture="streak_2_orm" role="orm"/></material>
+    <material name="m_streak_3" rgba="1 1 1 0.999" specular="0.4" shininess="0.5" texuniform="false"><layer texture="streak_3_color" role="rgb"/><layer texture="streak_3_normal" role="normal"/><layer texture="streak_3_orm" role="orm"/></material>
+    <material name="m_resin" rgba="1 1 1 1" specular="0.4" shininess="0.5" texuniform="false"><layer texture="resin_color" role="rgb"/><layer texture="resin_normal" role="normal"/><layer texture="resin_orm" role="orm"/></material>
+  </asset>
+  <worldbody>
+    <light name="sun" pos="0 0 150" dir="0 0 -1" directional="true"/>
+    <body name="base_link">
+      <geom class="visual" mesh="base_link__band" material="m_tower"/>
+      <geom class="visual" mesh="base_link__wind_trub" material="m_tower"/>
+      <geom class="visual" mesh="base_link__access_steel" material="m_galv"/>
+      <geom class="visual" mesh="base_link__access_door" material="m_door"/>
+      <geom class="visual" mesh="base_link__access_fittings" material="black_metal"/>
+      <geom class="visual" mesh="base_link__access_grating" material="m_grating"/>
+      <geom name="tower" class="collision" type="cylinder" fromto="0 0 0 0 0 74.2" size="1.37"/>
+      <body name="nacelle" pos="0 0 0">
+        <joint name="yaw" type="hinge" axis="0 0 1" damping="2e6" armature="1e6"/>
+        <inertial pos="-1.5 0 75.5" mass="50000" diaginertia="1.5e5 4e5 4e5"/>
+        <geom class="visual" mesh="nacelle__wind_trub" material="m_paint"/>
+        <geom class="visual" mesh="nacelle__detail_steel" material="m_galv"/>
+        <geom class="visual" mesh="nacelle__detail_door" material="m_door"/>
+        <geom class="visual" mesh="nacelle__detail_fittings" material="black_metal"/>
+        <geom class="visual" mesh="nacelle__detail_hatch" material="m_paint"/>
+        <geom class="visual" mesh="nacelle__detail_streak_1_0" material="m_streak_1"/>
+        <geom class="visual" mesh="nacelle__detail_streak_2_0" material="m_streak_2"/>
+        <geom class="visual" mesh="nacelle__detail_streak_3_2" material="m_streak_3"/>
+        <geom class="visual" mesh="nacelle__detail_streak_3_3" material="m_streak_3"/>
+        <geom class="visual" mesh="nacelle__detail_housing" material="m_paint"/>
+        <geom name="nacelle_box" class="collision" type="box" pos="-2.9 0 75.5" size="4.2 1.8 1.7" contype="0"/>
+        <body name="hub" pos="4.0090 0.0049 75.2610">
+          <joint name="rotor" type="hinge" axis="-1.00000 0.00003 0.00005" damping="1e4" armature="1e6"/>
+          <inertial pos="0.8 0 0" mass="15000" diaginertia="2e4 2e4 2e4"/>
+          <geom class="visual" mesh="hub__wind_trub" material="m_paint"/>
+          <geom class="visual" mesh="hub__shaft" material="m_galv"/>
+          <body name="blade_1">
+            <joint name="pitch_1" type="hinge" axis="0.00004 0.98992 0.14160" range="-0.0873 1.5708" damping="2e4" armature="1e4"/>
+            <inertial pos="0.500 10.889 1.558" mass="6500" diaginertia="2e6 2e6 5e3" quat="0.75551 -0.65514 0.00002 0.00000"/>
+            <geom class="visual" mesh="blade_1__band" material="m_resin"/>
+            <geom class="visual" mesh="blade_1__wind_trub" material="m_resin"/>
+            <geom name="blade_1" class="collision" type="capsule" fromto="0.500 1.980 0.283 0.501 32.668 4.673" size="0.6" contype="0"/>
+          </body>
+          <body name="blade_2">
+            <joint name="pitch_2" type="hinge" axis="0.00002 -0.61827 0.78596" range="-0.0873 1.5708" damping="2e4" armature="1e4"/>
+            <inertial pos="0.500 -6.801 8.646" mass="6500" diaginertia="2e6 2e6 5e3" quat="0.94498 0.32714 0.00001 -0.00000"/>
+            <geom class="visual" mesh="blade_2__band" material="m_resin"/>
+            <geom class="visual" mesh="blade_2__wind_trub" material="m_resin"/>
+            <geom name="blade_2" class="collision" type="capsule" fromto="0.500 -1.237 1.572 0.501 -20.403 25.937" size="0.6" contype="0"/>
+          </body>
+          <body name="blade_3">
+            <joint name="pitch_3" type="hinge" axis="-0.00006 -0.37326 -0.92773" range="-0.0873 1.5708" damping="2e4" armature="1e4"/>
+            <inertial pos="0.499 -4.106 -10.205" mass="6500" diaginertia="2e6 2e6 5e3" quat="0.19009 0.98177 -0.00016 0.00000"/>
+            <geom class="visual" mesh="blade_3__band" material="m_resin"/>
+            <geom class="visual" mesh="blade_3__wind_trub" material="m_resin"/>
+            <geom name="blade_3" class="collision" type="capsule" fromto="0.500 -0.747 -1.855 0.498 -12.317 -30.615" size="0.6" contype="0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="yaw" joint="yaw" kp="5e7" kv="2e7" ctrlrange="-6.2832 6.2832"/>
+    <velocity name="rotor" joint="rotor" kv="5e6" ctrlrange="-2.2 2.2"/>
+    <position name="pitch_1" joint="pitch_1" kp="2e7" kv="2e6" ctrlrange="-0.0873 1.5708"/>
+    <position name="pitch_2" joint="pitch_2" kp="2e7" kv="2e6" ctrlrange="-0.0873 1.5708"/>
+    <position name="pitch_3" joint="pitch_3" kp="2e7" kv="2e6" ctrlrange="-0.0873 1.5708"/>
+  </actuator>
+  <sensor>
+    <jointpos name="yaw_angle" joint="yaw"/>
+    <jointvel name="rotor_speed" joint="rotor"/>
+    <jointpos name="pitch_1_angle" joint="pitch_1"/>
+    <jointpos name="pitch_2_angle" joint="pitch_2"/>
+    <jointpos name="pitch_3_angle" joint="pitch_3"/>
+  </sensor>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

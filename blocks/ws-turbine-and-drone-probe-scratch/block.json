@@ -1,0 +1,47 @@
+{
+    "id": "ws-turbine-and-drone-probe-scratch",
+    "version": "1",
+    "name": "Turbine and drone probe (scratch)",
+    "category": "My blocks",
+    "icon": "box",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Scratch: tests the inspection modules on the marketplace turbine (surfaces, defects, renders, plan) and reads the GLBs.",
+    "help": "",
+    "inputs": [
+        {
+            "id": "in",
+            "label": "Files",
+            "type": "files",
+            "many": true
+        }
+    ],
+    "outputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files"
+        },
+        {
+            "id": "result",
+            "label": "Result",
+            "type": "metrics",
+            "formats": [
+                "json"
+            ]
+        }
+    ],
+    "params": [],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "mujoco>=3.2",
+        "numpy",
+        "pillow",
+        "scipy"
+    ],
+    "esasim": {
+        "version": 6
+    }
+}

@@ -1,0 +1,5052 @@
+{
+  "format": "esasim.demo/1",
+  "title": "Hexacopter with Zenmuse XT2 \u00b7 take-off, survey, landing",
+  "units": "deg",
+  "loop": true,
+  "ease": "smooth",
+  "camera": {
+    "position": [
+      6.5,
+      -6.0,
+      4.0
+    ],
+    "look_at": [
+      2.0,
+      0.0,
+      1.98
+    ],
+    "fov": 40
+  },
+  "note": "From this block's MuJoCo flight with its parts in the loop: the gear lifts above 1 m and comes down on the landing command; the gimbal holds the camera level in roll and at its tilt while the body pitches and turns. Rotors shown turning slowly.",
+  "keyframes": [
+    {
+      "t": 0.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.095,
+        "leg_r": 75.024,
+        "gimbal_roll": 3.161,
+        "gimbal_pitch": -0.597,
+        "prop_1_spin": 2.6,
+        "prop_2_spin": -2.6,
+        "prop_3_spin": 2.6,
+        "prop_4_spin": -2.6,
+        "prop_5_spin": 2.6,
+        "prop_6_spin": -2.6
+      },
+      "pos": [
+        -0.0001,
+        0.0398,
+        0.1149
+      ],
+      "quat": [
+        -0.04312,
+        9e-05,
+        0.00095,
+        0.99907
+      ],
+      "label": "On the ground"
+    },
+    {
+      "t": 0.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.095,
+        "leg_r": 75.024,
+        "gimbal_roll": 3.161,
+        "gimbal_pitch": -0.597,
+        "prop_1_spin": 2.6,
+        "prop_2_spin": -2.6,
+        "prop_3_spin": 2.6,
+        "prop_4_spin": -2.6,
+        "prop_5_spin": 2.6,
+        "prop_6_spin": -2.6
+      },
+      "pos": [
+        -0.0001,
+        0.0398,
+        0.1149
+      ],
+      "quat": [
+        -0.04312,
+        9e-05,
+        0.00095,
+        0.99907
+      ]
+    },
+    {
+      "t": 0.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.043,
+        "leg_r": 75.028,
+        "gimbal_roll": 6.105,
+        "gimbal_pitch": -0.336,
+        "prop_1_spin": 14.6,
+        "prop_2_spin": -14.6,
+        "prop_3_spin": 14.6,
+        "prop_4_spin": -14.6,
+        "prop_5_spin": 14.6,
+        "prop_6_spin": -14.6
+      },
+      "pos": [
+        -0.0,
+        0.0276,
+        0.1116
+      ],
+      "quat": [
+        -0.02892,
+        -0.00012,
+        0.00162,
+        0.99958
+      ]
+    },
+    {
+      "t": 0.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.068,
+        "leg_r": 75.016,
+        "gimbal_roll": 3.854,
+        "gimbal_pitch": -0.385,
+        "prop_1_spin": 37.2,
+        "prop_2_spin": -37.2,
+        "prop_3_spin": 37.2,
+        "prop_4_spin": -37.2,
+        "prop_5_spin": 37.2,
+        "prop_6_spin": -37.2
+      },
+      "pos": [
+        -0.0002,
+        0.0323,
+        0.1127
+      ],
+      "quat": [
+        -0.03451,
+        2e-05,
+        0.00273,
+        0.9994
+      ]
+    },
+    {
+      "t": 0.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.014,
+        "leg_r": 74.886,
+        "gimbal_roll": 3.976,
+        "gimbal_pitch": -0.314,
+        "prop_1_spin": 70.6,
+        "prop_2_spin": -70.6,
+        "prop_3_spin": 70.6,
+        "prop_4_spin": -70.6,
+        "prop_5_spin": 70.6,
+        "prop_6_spin": -70.6
+      },
+      "pos": [
+        -0.0002,
+        0.0296,
+        0.1117
+      ],
+      "quat": [
+        -0.03102,
+        -0.00011,
+        0.0032,
+        0.99951
+      ]
+    },
+    {
+      "t": 1.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 74.997,
+        "leg_r": 74.709,
+        "gimbal_roll": 4.144,
+        "gimbal_pitch": -0.264,
+        "prop_1_spin": 114.9,
+        "prop_2_spin": -114.9,
+        "prop_3_spin": 114.9,
+        "prop_4_spin": -114.9,
+        "prop_5_spin": 114.9,
+        "prop_6_spin": -114.9
+      },
+      "pos": [
+        -0.0002,
+        0.0298,
+        0.1115
+      ],
+      "quat": [
+        -0.0306,
+        -0.00012,
+        0.00341,
+        0.99953
+      ]
+    },
+    {
+      "t": 1.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 74.954,
+        "leg_r": 74.589,
+        "gimbal_roll": 4.087,
+        "gimbal_pitch": -0.236,
+        "prop_1_spin": 169.9,
+        "prop_2_spin": -169.9,
+        "prop_3_spin": 169.9,
+        "prop_4_spin": -169.9,
+        "prop_5_spin": 169.9,
+        "prop_6_spin": -169.9
+      },
+      "pos": [
+        -0.0002,
+        0.03,
+        0.1114
+      ],
+      "quat": [
+        -0.03041,
+        -0.00012,
+        0.00357,
+        0.99953
+      ]
+    },
+    {
+      "t": 1.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 74.922,
+        "leg_r": 74.49,
+        "gimbal_roll": 4.037,
+        "gimbal_pitch": -0.228,
+        "prop_1_spin": 235.7,
+        "prop_2_spin": -235.7,
+        "prop_3_spin": 235.7,
+        "prop_4_spin": -235.7,
+        "prop_5_spin": 235.7,
+        "prop_6_spin": -235.7
+      },
+      "pos": [
+        -0.0002,
+        0.0303,
+        0.1113
+      ],
+      "quat": [
+        -0.03025,
+        -0.00012,
+        0.0037,
+        0.99954
+      ]
+    },
+    {
+      "t": 1.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 74.908,
+        "leg_r": 74.407,
+        "gimbal_roll": 3.99,
+        "gimbal_pitch": -0.216,
+        "prop_1_spin": 312.3,
+        "prop_2_spin": -312.3,
+        "prop_3_spin": 312.3,
+        "prop_4_spin": -312.3,
+        "prop_5_spin": 312.3,
+        "prop_6_spin": -312.3
+      },
+      "pos": [
+        -0.0002,
+        0.0305,
+        0.1113
+      ],
+      "quat": [
+        -0.03009,
+        -0.00011,
+        0.00379,
+        0.99954
+      ]
+    },
+    {
+      "t": 1.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 74.908,
+        "leg_r": 74.341,
+        "gimbal_roll": 3.952,
+        "gimbal_pitch": -0.2,
+        "prop_1_spin": 399.8,
+        "prop_2_spin": -399.8,
+        "prop_3_spin": 399.8,
+        "prop_4_spin": -399.8,
+        "prop_5_spin": 399.8,
+        "prop_6_spin": -399.8
+      },
+      "pos": [
+        -0.0002,
+        0.0308,
+        0.1112
+      ],
+      "quat": [
+        -0.02994,
+        -0.0001,
+        0.00385,
+        0.99954
+      ]
+    },
+    {
+      "t": 2.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 74.926,
+        "leg_r": 74.341,
+        "gimbal_roll": 3.899,
+        "gimbal_pitch": -0.186,
+        "prop_1_spin": 498.0,
+        "prop_2_spin": -498.0,
+        "prop_3_spin": 498.0,
+        "prop_4_spin": -498.0,
+        "prop_5_spin": 498.0,
+        "prop_6_spin": -498.0
+      },
+      "pos": [
+        -0.0002,
+        0.0313,
+        0.1113
+      ],
+      "quat": [
+        -0.02992,
+        -0.0001,
+        0.00383,
+        0.99955
+      ]
+    },
+    {
+      "t": 2.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.008,
+        "leg_r": 74.047,
+        "gimbal_roll": 3.308,
+        "gimbal_pitch": -0.182,
+        "prop_1_spin": 619.3,
+        "prop_2_spin": -616.3,
+        "prop_3_spin": 619.0,
+        "prop_4_spin": -605.5,
+        "prop_5_spin": 609.2,
+        "prop_6_spin": -605.9
+      },
+      "pos": [
+        -0.0003,
+        0.0363,
+        0.1119
+      ],
+      "quat": [
+        -0.02675,
+        -9e-05,
+        0.00335,
+        0.99964
+      ],
+      "label": "Lift off"
+    },
+    {
+      "t": 2.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.008,
+        "leg_r": 74.33,
+        "gimbal_roll": 1.683,
+        "gimbal_pitch": -0.183,
+        "prop_1_spin": 742.8,
+        "prop_2_spin": -745.0,
+        "prop_3_spin": 742.6,
+        "prop_4_spin": -722.6,
+        "prop_5_spin": 721.9,
+        "prop_6_spin": -723.2
+      },
+      "pos": [
+        -0.0005,
+        0.0514,
+        0.118
+      ],
+      "quat": [
+        -0.01122,
+        -2e-05,
+        0.00222,
+        0.99993
+      ]
+    },
+    {
+      "t": 2.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.005,
+        "leg_r": 75.012,
+        "gimbal_roll": -0.944,
+        "gimbal_pitch": -0.179,
+        "prop_1_spin": 862.0,
+        "prop_2_spin": -869.7,
+        "prop_3_spin": 862.4,
+        "prop_4_spin": -846.4,
+        "prop_5_spin": 840.2,
+        "prop_6_spin": -846.2
+      },
+      "pos": [
+        -0.0007,
+        0.071,
+        0.1302
+      ],
+      "quat": [
+        0.01532,
+        7e-05,
+        0.00171,
+        0.99988
+      ]
+    },
+    {
+      "t": 2.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.005,
+        "leg_r": 75.009,
+        "gimbal_roll": -1.525,
+        "gimbal_pitch": -0.166,
+        "prop_1_spin": 983.8,
+        "prop_2_spin": -990.7,
+        "prop_3_spin": 985.2,
+        "prop_4_spin": -971.8,
+        "prop_5_spin": 966.3,
+        "prop_6_spin": -970.7
+      },
+      "pos": [
+        -0.0008,
+        0.0812,
+        0.1503
+      ],
+      "quat": [
+        0.01683,
+        0.00021,
+        0.00174,
+        0.99986
+      ]
+    },
+    {
+      "t": 3.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.008,
+        "leg_r": 75.006,
+        "gimbal_roll": -0.01,
+        "gimbal_pitch": -0.167,
+        "prop_1_spin": 1110.8,
+        "prop_2_spin": -1118.1,
+        "prop_3_spin": 1112.6,
+        "prop_4_spin": -1096.4,
+        "prop_5_spin": 1090.5,
+        "prop_6_spin": -1094.8
+      },
+      "pos": [
+        -0.0007,
+        0.0793,
+        0.1856
+      ],
+      "quat": [
+        0.00376,
+        0.00017,
+        0.0017,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.006,
+        "gimbal_roll": 0.29,
+        "gimbal_pitch": -0.174,
+        "prop_1_spin": 1237.9,
+        "prop_2_spin": -1248.1,
+        "prop_3_spin": 1240.1,
+        "prop_4_spin": -1222.2,
+        "prop_5_spin": 1213.7,
+        "prop_6_spin": -1220.3
+      },
+      "pos": [
+        -0.0006,
+        0.0726,
+        0.241
+      ],
+      "quat": [
+        0.00459,
+        2e-05,
+        0.00162,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.006,
+        "leg_r": 75.008,
+        "gimbal_roll": -0.017,
+        "gimbal_pitch": -0.185,
+        "prop_1_spin": 1365.0,
+        "prop_2_spin": -1375.7,
+        "prop_3_spin": 1367.9,
+        "prop_4_spin": -1349.6,
+        "prop_5_spin": 1340.6,
+        "prop_6_spin": -1347.0
+      },
+      "pos": [
+        -0.0003,
+        0.0619,
+        0.3188
+      ],
+      "quat": [
+        0.00712,
+        -0.00014,
+        0.00166,
+        0.99997
+      ]
+    },
+    {
+      "t": 3.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.441,
+        "gimbal_pitch": -0.183,
+        "prop_1_spin": 1492.4,
+        "prop_2_spin": -1503.8,
+        "prop_3_spin": 1495.9,
+        "prop_4_spin": -1476.7,
+        "prop_5_spin": 1467.1,
+        "prop_6_spin": -1473.5
+      },
+      "pos": [
+        -0.0002,
+        0.0463,
+        0.4199
+      ],
+      "quat": [
+        0.00167,
+        -0.00018,
+        0.00171,
+        1.0
+      ]
+    },
+    {
+      "t": 3.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.006,
+        "gimbal_roll": 0.88,
+        "gimbal_pitch": -0.173,
+        "prop_1_spin": 1620.2,
+        "prop_2_spin": -1633.0,
+        "prop_3_spin": 1624.2,
+        "prop_4_spin": -1603.0,
+        "prop_5_spin": 1592.2,
+        "prop_6_spin": -1599.4
+      },
+      "pos": [
+        -0.0002,
+        0.0291,
+        0.5438
+      ],
+      "quat": [
+        -0.00197,
+        -0.00017,
+        0.00175,
+        1.0
+      ]
+    },
+    {
+      "t": 4.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.813,
+        "gimbal_pitch": -0.17,
+        "prop_1_spin": 1747.0,
+        "prop_2_spin": -1761.1,
+        "prop_3_spin": 1751.7,
+        "prop_4_spin": -1729.2,
+        "prop_5_spin": 1717.3,
+        "prop_6_spin": -1725.0
+      },
+      "pos": [
+        -0.0004,
+        0.0131,
+        0.6892
+      ],
+      "quat": [
+        -0.00143,
+        -0.00022,
+        0.0018,
+        1.0
+      ]
+    },
+    {
+      "t": 4.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.782,
+        "gimbal_pitch": -0.164,
+        "prop_1_spin": 1872.9,
+        "prop_2_spin": -1887.7,
+        "prop_3_spin": 1878.2,
+        "prop_4_spin": -1854.5,
+        "prop_5_spin": 1842.0,
+        "prop_6_spin": -1849.7
+      },
+      "pos": [
+        -0.0008,
+        -0.0015,
+        0.8532
+      ],
+      "quat": [
+        -0.00224,
+        -0.00018,
+        0.00186,
+        1.0
+      ]
+    },
+    {
+      "t": 4.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.888,
+        "gimbal_pitch": -0.144,
+        "prop_1_spin": 1998.2,
+        "prop_2_spin": -2014.4,
+        "prop_3_spin": 2003.9,
+        "prop_4_spin": -1979.2,
+        "prop_5_spin": 1965.4,
+        "prop_6_spin": -1973.9
+      },
+      "pos": [
+        -0.0013,
+        -0.0142,
+        1.0329
+      ],
+      "quat": [
+        -0.00394,
+        -0.00012,
+        0.00194,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 74.495,
+        "leg_r": 74.493,
+        "gimbal_roll": 0.848,
+        "gimbal_pitch": -0.143,
+        "prop_1_spin": 2122.8,
+        "prop_2_spin": -2139.6,
+        "prop_3_spin": 2129.1,
+        "prop_4_spin": -2102.4,
+        "prop_5_spin": 2088.2,
+        "prop_6_spin": -2096.6
+      },
+      "pos": [
+        -0.0019,
+        -0.0239,
+        1.2252
+      ],
+      "quat": [
+        -0.00393,
+        -0.00014,
+        0.00201,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 71.703,
+        "leg_r": 71.706,
+        "gimbal_roll": 0.71,
+        "gimbal_pitch": -0.134,
+        "prop_1_spin": 2245.8,
+        "prop_2_spin": -2263.6,
+        "prop_3_spin": 2252.6,
+        "prop_4_spin": -2224.8,
+        "prop_5_spin": 2209.7,
+        "prop_6_spin": -2218.4
+      },
+      "pos": [
+        -0.0026,
+        -0.0304,
+        1.4264
+      ],
+      "quat": [
+        -0.00333,
+        -4e-05,
+        0.00207,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 68.741,
+        "leg_r": 68.741,
+        "gimbal_roll": 0.641,
+        "gimbal_pitch": -0.123,
+        "prop_1_spin": 2367.5,
+        "prop_2_spin": -2386.1,
+        "prop_3_spin": 2374.9,
+        "prop_4_spin": -2345.7,
+        "prop_5_spin": 2329.9,
+        "prop_6_spin": -2338.8
+      },
+      "pos": [
+        -0.0033,
+        -0.0342,
+        1.6316
+      ],
+      "quat": [
+        -0.00321,
+        8e-05,
+        0.00213,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 65.774,
+        "leg_r": 65.773,
+        "gimbal_roll": 0.565,
+        "gimbal_pitch": -0.117,
+        "prop_1_spin": 2487.8,
+        "prop_2_spin": -2507.5,
+        "prop_3_spin": 2495.7,
+        "prop_4_spin": -2465.3,
+        "prop_5_spin": 2448.5,
+        "prop_6_spin": -2457.9
+      },
+      "pos": [
+        -0.004,
+        -0.0355,
+        1.8368
+      ],
+      "quat": [
+        -0.00275,
+        0.00013,
+        0.0022,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 62.805,
+        "leg_r": 62.805,
+        "gimbal_roll": 0.458,
+        "gimbal_pitch": -0.121,
+        "prop_1_spin": 2606.8,
+        "prop_2_spin": -2627.2,
+        "prop_3_spin": 2615.3,
+        "prop_4_spin": -2583.4,
+        "prop_5_spin": 2566.0,
+        "prop_6_spin": -2575.4
+      },
+      "pos": [
+        -0.0046,
+        -0.0347,
+        2.0372
+      ],
+      "quat": [
+        -0.00184,
+        0.00015,
+        0.00225,
+        1.0
+      ]
+    },
+    {
+      "t": 5.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 59.834,
+        "leg_r": 59.835,
+        "gimbal_roll": 0.368,
+        "gimbal_pitch": -0.108,
+        "prop_1_spin": 2724.4,
+        "prop_2_spin": -2745.8,
+        "prop_3_spin": 2733.3,
+        "prop_4_spin": -2700.4,
+        "prop_5_spin": 2682.1,
+        "prop_6_spin": -2692.0
+      },
+      "pos": [
+        -0.0051,
+        -0.0325,
+        2.229
+      ],
+      "quat": [
+        -0.00114,
+        0.00022,
+        0.00229,
+        1.0
+      ]
+    },
+    {
+      "t": 5.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 56.862,
+        "leg_r": 56.861,
+        "gimbal_roll": 0.318,
+        "gimbal_pitch": -0.116,
+        "prop_1_spin": 2840.4,
+        "prop_2_spin": -2862.9,
+        "prop_3_spin": 2849.8,
+        "prop_4_spin": -2815.9,
+        "prop_5_spin": 2796.6,
+        "prop_6_spin": -2807.0
+      },
+      "pos": [
+        -0.0054,
+        -0.0295,
+        2.4074
+      ],
+      "quat": [
+        -0.00059,
+        0.00015,
+        0.00235,
+        1.0
+      ]
+    },
+    {
+      "t": 6.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 53.888,
+        "leg_r": 53.888,
+        "gimbal_roll": 0.27,
+        "gimbal_pitch": -0.116,
+        "prop_1_spin": 2955.0,
+        "prop_2_spin": -2978.4,
+        "prop_3_spin": 2965.0,
+        "prop_4_spin": -2929.8,
+        "prop_5_spin": 2909.8,
+        "prop_6_spin": -2920.4
+      },
+      "pos": [
+        -0.0057,
+        -0.026,
+        2.568
+      ],
+      "quat": [
+        6e-05,
+        0.00011,
+        0.00245,
+        1.0
+      ],
+      "label": "Gear up, at 3 m"
+    },
+    {
+      "t": 6.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 50.912,
+        "leg_r": 50.912,
+        "gimbal_roll": 0.244,
+        "gimbal_pitch": -29.915,
+        "prop_1_spin": 3068.2,
+        "prop_2_spin": -3092.3,
+        "prop_3_spin": 3079.0,
+        "prop_4_spin": -3042.2,
+        "prop_5_spin": 3021.7,
+        "prop_6_spin": -3032.1
+      },
+      "pos": [
+        -0.0058,
+        -0.0225,
+        2.7063
+      ],
+      "quat": [
+        0.0006,
+        -0.00018,
+        0.00249,
+        1.0
+      ]
+    },
+    {
+      "t": 6.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 47.938,
+        "leg_r": 47.939,
+        "gimbal_roll": 0.225,
+        "gimbal_pitch": -29.822,
+        "prop_1_spin": 3181.1,
+        "prop_2_spin": -3206.0,
+        "prop_3_spin": 3192.2,
+        "prop_4_spin": -3154.4,
+        "prop_5_spin": 3133.1,
+        "prop_6_spin": -3143.9
+      },
+      "pos": [
+        -0.0062,
+        -0.0195,
+        2.8192
+      ],
+      "quat": [
+        0.00091,
+        0.0002,
+        0.00252,
+        1.0
+      ]
+    },
+    {
+      "t": 6.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 44.967,
+        "leg_r": 44.966,
+        "gimbal_roll": 0.244,
+        "gimbal_pitch": -29.869,
+        "prop_1_spin": 3294.3,
+        "prop_2_spin": -3320.4,
+        "prop_3_spin": 3306.1,
+        "prop_4_spin": -3267.3,
+        "prop_5_spin": 3244.9,
+        "prop_6_spin": -3256.2
+      },
+      "pos": [
+        -0.0066,
+        -0.0172,
+        2.9079
+      ],
+      "quat": [
+        0.00106,
+        -0.00031,
+        0.00258,
+        1.0
+      ]
+    },
+    {
+      "t": 6.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 41.994,
+        "leg_r": 41.994,
+        "gimbal_roll": 0.26,
+        "gimbal_pitch": -29.872,
+        "prop_1_spin": 3408.4,
+        "prop_2_spin": -3435.6,
+        "prop_3_spin": 3420.9,
+        "prop_4_spin": -3381.0,
+        "prop_5_spin": 3357.7,
+        "prop_6_spin": -3369.1
+      },
+      "pos": [
+        -0.0071,
+        -0.0156,
+        2.9748
+      ],
+      "quat": [
+        0.00122,
+        -0.00028,
+        0.00269,
+        1.0
+      ]
+    },
+    {
+      "t": 7.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 39.022,
+        "leg_r": 39.023,
+        "gimbal_roll": 0.284,
+        "gimbal_pitch": -29.834,
+        "prop_1_spin": 3523.7,
+        "prop_2_spin": -3551.6,
+        "prop_3_spin": 3536.9,
+        "prop_4_spin": -3495.5,
+        "prop_5_spin": 3471.6,
+        "prop_6_spin": -3483.1
+      },
+      "pos": [
+        -0.0078,
+        -0.0149,
+        3.0232
+      ],
+      "quat": [
+        0.00118,
+        -4e-05,
+        0.00275,
+        1.0
+      ]
+    },
+    {
+      "t": 7.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 36.051,
+        "leg_r": 36.051,
+        "gimbal_roll": 0.331,
+        "gimbal_pitch": -29.839,
+        "prop_1_spin": 3639.9,
+        "prop_2_spin": -3669.2,
+        "prop_3_spin": 3653.7,
+        "prop_4_spin": -3611.5,
+        "prop_5_spin": 3586.4,
+        "prop_6_spin": -3598.5
+      },
+      "pos": [
+        -0.0086,
+        -0.0151,
+        3.0568
+      ],
+      "quat": [
+        0.00096,
+        -4e-05,
+        0.00284,
+        1.0
+      ]
+    },
+    {
+      "t": 7.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 33.077,
+        "leg_r": 33.078,
+        "gimbal_roll": 0.362,
+        "gimbal_pitch": -29.839,
+        "prop_1_spin": 3757.4,
+        "prop_2_spin": -3787.6,
+        "prop_3_spin": 3771.9,
+        "prop_4_spin": -3728.4,
+        "prop_5_spin": 3702.5,
+        "prop_6_spin": -3714.6
+      },
+      "pos": [
+        -0.0093,
+        -0.0161,
+        3.0795
+      ],
+      "quat": [
+        0.00077,
+        0.00014,
+        0.00296,
+        1.0
+      ]
+    },
+    {
+      "t": 7.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 30.102,
+        "leg_r": 30.102,
+        "gimbal_roll": 0.398,
+        "gimbal_pitch": -29.821,
+        "prop_1_spin": 3875.8,
+        "prop_2_spin": -3906.6,
+        "prop_3_spin": 3890.9,
+        "prop_4_spin": -3845.9,
+        "prop_5_spin": 3819.4,
+        "prop_6_spin": -3831.6
+      },
+      "pos": [
+        -0.01,
+        -0.0176,
+        3.0943
+      ],
+      "quat": [
+        0.00049,
+        0.00036,
+        0.00301,
+        1.0
+      ]
+    },
+    {
+      "t": 7.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 27.125,
+        "leg_r": 27.125,
+        "gimbal_roll": 0.429,
+        "gimbal_pitch": -29.834,
+        "prop_1_spin": 3994.7,
+        "prop_2_spin": -4026.7,
+        "prop_3_spin": 4010.4,
+        "prop_4_spin": -3964.4,
+        "prop_5_spin": 3936.8,
+        "prop_6_spin": -3949.4
+      },
+      "pos": [
+        -0.0104,
+        -0.0195,
+        3.1036
+      ],
+      "quat": [
+        0.00016,
+        0.00028,
+        0.00308,
+        1.0
+      ]
+    },
+    {
+      "t": 8.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 24.146,
+        "leg_r": 24.146,
+        "gimbal_roll": 0.457,
+        "gimbal_pitch": -29.855,
+        "prop_1_spin": 4114.2,
+        "prop_2_spin": -4147.1,
+        "prop_3_spin": 4130.6,
+        "prop_4_spin": -4083.1,
+        "prop_5_spin": 4054.8,
+        "prop_6_spin": -4067.5
+      },
+      "pos": [
+        -0.0106,
+        -0.0215,
+        3.1093
+      ],
+      "quat": [
+        -0.0001,
+        0.00029,
+        0.00315,
+        0.99999
+      ]
+    },
+    {
+      "t": 8.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 21.164,
+        "leg_r": 21.163,
+        "gimbal_roll": 0.468,
+        "gimbal_pitch": -29.848,
+        "prop_1_spin": 4233.9,
+        "prop_2_spin": -4267.7,
+        "prop_3_spin": 4251.0,
+        "prop_4_spin": -4202.2,
+        "prop_5_spin": 4173.0,
+        "prop_6_spin": -4185.8
+      },
+      "pos": [
+        -0.0105,
+        -0.0234,
+        3.1127
+      ],
+      "quat": [
+        -0.0002,
+        0.00053,
+        0.00319,
+        0.99999
+      ],
+      "label": "Camera -30 deg, held steady"
+    },
+    {
+      "t": 8.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 18.18,
+        "leg_r": 18.181,
+        "gimbal_roll": 0.464,
+        "gimbal_pitch": -29.772,
+        "prop_1_spin": 4353.4,
+        "prop_2_spin": -4388.9,
+        "prop_3_spin": 4371.6,
+        "prop_4_spin": -4321.9,
+        "prop_5_spin": 4291.2,
+        "prop_6_spin": -4304.6
+      },
+      "pos": [
+        -0.0099,
+        -0.0252,
+        3.1146
+      ],
+      "quat": [
+        -0.00029,
+        0.00173,
+        0.00326,
+        0.99999
+      ]
+    },
+    {
+      "t": 8.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 15.193,
+        "leg_r": 15.193,
+        "gimbal_roll": 0.47,
+        "gimbal_pitch": -29.481,
+        "prop_1_spin": 4472.9,
+        "prop_2_spin": -4509.6,
+        "prop_3_spin": 4492.2,
+        "prop_4_spin": -4441.2,
+        "prop_5_spin": 4409.5,
+        "prop_6_spin": -4422.8
+      },
+      "pos": [
+        -0.0078,
+        -0.0268,
+        3.1149
+      ],
+      "quat": [
+        -0.0005,
+        0.00527,
+        0.00336,
+        0.99998
+      ]
+    },
+    {
+      "t": 8.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 12.209,
+        "leg_r": 12.208,
+        "gimbal_roll": 0.47,
+        "gimbal_pitch": -29.07,
+        "prop_1_spin": 4593.3,
+        "prop_2_spin": -4630.6,
+        "prop_3_spin": 4613.4,
+        "prop_4_spin": -4560.7,
+        "prop_5_spin": 4528.4,
+        "prop_6_spin": -4541.5
+      },
+      "pos": [
+        -0.0014,
+        -0.0279,
+        3.1141
+      ],
+      "quat": [
+        -0.00057,
+        0.01022,
+        0.00342,
+        0.99994
+      ]
+    },
+    {
+      "t": 9.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 9.219,
+        "leg_r": 9.219,
+        "gimbal_roll": 0.447,
+        "gimbal_pitch": -28.692,
+        "prop_1_spin": 4713.6,
+        "prop_2_spin": -4752.1,
+        "prop_3_spin": 4734.3,
+        "prop_4_spin": -4680.6,
+        "prop_5_spin": 4647.2,
+        "prop_6_spin": -4660.7
+      },
+      "pos": [
+        0.013,
+        -0.0286,
+        3.1134
+      ],
+      "quat": [
+        -0.00051,
+        0.01537,
+        0.00345,
+        0.99988
+      ]
+    },
+    {
+      "t": 9.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 6.227,
+        "leg_r": 6.227,
+        "gimbal_roll": 0.435,
+        "gimbal_pitch": -28.389,
+        "prop_1_spin": 4834.0,
+        "prop_2_spin": -4873.4,
+        "prop_3_spin": 4855.2,
+        "prop_4_spin": -4800.2,
+        "prop_5_spin": 4766.0,
+        "prop_6_spin": -4779.8
+      },
+      "pos": [
+        0.0394,
+        -0.0289,
+        3.1127
+      ],
+      "quat": [
+        -0.00055,
+        0.02038,
+        0.0035,
+        0.99979
+      ]
+    },
+    {
+      "t": 9.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 3.234,
+        "leg_r": 3.233,
+        "gimbal_roll": 0.43,
+        "gimbal_pitch": -28.19,
+        "prop_1_spin": 4954.0,
+        "prop_2_spin": -4994.7,
+        "prop_3_spin": 4975.8,
+        "prop_4_spin": -4919.8,
+        "prop_5_spin": 4884.4,
+        "prop_6_spin": -4898.9
+      },
+      "pos": [
+        0.0816,
+        -0.0287,
+        3.1113
+      ],
+      "quat": [
+        -0.00044,
+        0.02484,
+        0.00356,
+        0.99969
+      ]
+    },
+    {
+      "t": 9.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.84,
+        "leg_r": 0.84,
+        "gimbal_roll": 0.396,
+        "gimbal_pitch": -28.129,
+        "prop_1_spin": 5074.2,
+        "prop_2_spin": -5116.2,
+        "prop_3_spin": 5096.4,
+        "prop_4_spin": -5039.5,
+        "prop_5_spin": 5003.0,
+        "prop_6_spin": -5018.2
+      },
+      "pos": [
+        0.1431,
+        -0.028,
+        3.1094
+      ],
+      "quat": [
+        -0.00012,
+        0.02819,
+        0.00368,
+        0.9996
+      ]
+    },
+    {
+      "t": 9.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.682,
+        "leg_r": 0.683,
+        "gimbal_roll": 0.381,
+        "gimbal_pitch": -28.226,
+        "prop_1_spin": 5194.7,
+        "prop_2_spin": -5237.3,
+        "prop_3_spin": 5217.3,
+        "prop_4_spin": -5159.0,
+        "prop_5_spin": 5122.0,
+        "prop_6_spin": -5137.3
+      },
+      "pos": [
+        0.2263,
+        -0.0272,
+        3.1073
+      ],
+      "quat": [
+        5e-05,
+        0.03,
+        0.0038,
+        0.99954
+      ]
+    },
+    {
+      "t": 10.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.376,
+        "gimbal_pitch": -28.449,
+        "prop_1_spin": 5315.3,
+        "prop_2_spin": -5358.6,
+        "prop_3_spin": 5338.3,
+        "prop_4_spin": -5278.5,
+        "prop_5_spin": 5240.9,
+        "prop_6_spin": -5256.4
+      },
+      "pos": [
+        0.3323,
+        -0.0264,
+        3.1047
+      ],
+      "quat": [
+        0.00015,
+        0.03042,
+        0.00388,
+        0.99953
+      ]
+    },
+    {
+      "t": 10.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.372,
+        "gimbal_pitch": -28.76,
+        "prop_1_spin": 5436.0,
+        "prop_2_spin": -5480.1,
+        "prop_3_spin": 5459.4,
+        "prop_4_spin": -5398.3,
+        "prop_5_spin": 5360.1,
+        "prop_6_spin": -5375.9
+      },
+      "pos": [
+        0.4613,
+        -0.0256,
+        3.1021
+      ],
+      "quat": [
+        0.0003,
+        0.02947,
+        0.00395,
+        0.99956
+      ]
+    },
+    {
+      "t": 10.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.368,
+        "gimbal_pitch": -29.157,
+        "prop_1_spin": 5556.3,
+        "prop_2_spin": -5601.8,
+        "prop_3_spin": 5580.3,
+        "prop_4_spin": -5518.4,
+        "prop_5_spin": 5478.8,
+        "prop_6_spin": -5495.4
+      },
+      "pos": [
+        0.6122,
+        -0.0249,
+        3.0995
+      ],
+      "quat": [
+        0.0004,
+        0.02722,
+        0.00401,
+        0.99962
+      ]
+    },
+    {
+      "t": 10.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.376,
+        "gimbal_pitch": -29.57,
+        "prop_1_spin": 5676.8,
+        "prop_2_spin": -5723.3,
+        "prop_3_spin": 5701.4,
+        "prop_4_spin": -5638.3,
+        "prop_5_spin": 5597.9,
+        "prop_6_spin": -5614.7
+      },
+      "pos": [
+        0.7828,
+        -0.0244,
+        3.0972
+      ],
+      "quat": [
+        0.00037,
+        0.02407,
+        0.00412,
+        0.9997
+      ]
+    },
+    {
+      "t": 10.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.683,
+        "leg_r": 0.682,
+        "gimbal_roll": 0.385,
+        "gimbal_pitch": -29.975,
+        "prop_1_spin": 5797.9,
+        "prop_2_spin": -5845.0,
+        "prop_3_spin": 5823.1,
+        "prop_4_spin": -5758.3,
+        "prop_5_spin": 5717.4,
+        "prop_6_spin": -5734.1
+      },
+      "pos": [
+        0.9705,
+        -0.0242,
+        3.0958
+      ],
+      "quat": [
+        0.00041,
+        0.02025,
+        0.00416,
+        0.99979
+      ]
+    },
+    {
+      "t": 11.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.682,
+        "gimbal_roll": 0.389,
+        "gimbal_pitch": -30.359,
+        "prop_1_spin": 5918.5,
+        "prop_2_spin": -5966.9,
+        "prop_3_spin": 5944.4,
+        "prop_4_spin": -5878.6,
+        "prop_5_spin": 5836.6,
+        "prop_6_spin": -5853.7
+      },
+      "pos": [
+        1.1717,
+        -0.0243,
+        3.096
+      ],
+      "quat": [
+        0.00044,
+        0.01596,
+        0.00417,
+        0.99986
+      ]
+    },
+    {
+      "t": 11.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.404,
+        "gimbal_pitch": -30.689,
+        "prop_1_spin": 6038.7,
+        "prop_2_spin": -6088.6,
+        "prop_3_spin": 6065.3,
+        "prop_4_spin": -5998.8,
+        "prop_5_spin": 5955.3,
+        "prop_6_spin": -5973.1
+      },
+      "pos": [
+        1.383,
+        -0.0247,
+        3.0973
+      ],
+      "quat": [
+        0.00037,
+        0.0114,
+        0.00422,
+        0.99993
+      ]
+    },
+    {
+      "t": 11.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.678,
+        "gimbal_roll": 0.422,
+        "gimbal_pitch": -30.966,
+        "prop_1_spin": 6158.9,
+        "prop_2_spin": -6209.7,
+        "prop_3_spin": 6186.4,
+        "prop_4_spin": -6118.3,
+        "prop_5_spin": 6074.0,
+        "prop_6_spin": -6091.9
+      },
+      "pos": [
+        1.6005,
+        -0.0253,
+        3.0986
+      ],
+      "quat": [
+        0.00024,
+        0.00679,
+        0.00429,
+        0.99997
+      ]
+    },
+    {
+      "t": 11.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.436,
+        "gimbal_pitch": -31.166,
+        "prop_1_spin": 6279.1,
+        "prop_2_spin": -6331.3,
+        "prop_3_spin": 6307.4,
+        "prop_4_spin": -6238.4,
+        "prop_5_spin": 6192.8,
+        "prop_6_spin": -6211.1
+      },
+      "pos": [
+        1.8205,
+        -0.0261,
+        3.0998
+      ],
+      "quat": [
+        0.0002,
+        0.00248,
+        0.00435,
+        0.99999
+      ]
+    },
+    {
+      "t": 11.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.447,
+        "gimbal_pitch": -31.303,
+        "prop_1_spin": 6399.4,
+        "prop_2_spin": -6452.9,
+        "prop_3_spin": 6428.6,
+        "prop_4_spin": -6358.4,
+        "prop_5_spin": 6311.8,
+        "prop_6_spin": -6330.3
+      },
+      "pos": [
+        2.0395,
+        -0.0271,
+        3.1017
+      ],
+      "quat": [
+        0.00015,
+        -0.00163,
+        0.00441,
+        0.99999
+      ]
+    },
+    {
+      "t": 12.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.458,
+        "gimbal_pitch": -31.399,
+        "prop_1_spin": 6519.6,
+        "prop_2_spin": -6574.2,
+        "prop_3_spin": 6549.7,
+        "prop_4_spin": -6478.2,
+        "prop_5_spin": 6430.6,
+        "prop_6_spin": -6449.3
+      },
+      "pos": [
+        2.2545,
+        -0.0282,
+        3.1041
+      ],
+      "quat": [
+        4e-05,
+        -0.00558,
+        0.00446,
+        0.99997
+      ]
+    },
+    {
+      "t": 12.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.466,
+        "gimbal_pitch": -31.446,
+        "prop_1_spin": 6639.7,
+        "prop_2_spin": -6695.5,
+        "prop_3_spin": 6670.6,
+        "prop_4_spin": -6598.0,
+        "prop_5_spin": 6549.2,
+        "prop_6_spin": -6568.2
+      },
+      "pos": [
+        2.4624,
+        -0.0294,
+        3.1063
+      ],
+      "quat": [
+        -0.0001,
+        -0.0092,
+        0.00449,
+        0.99995
+      ]
+    },
+    {
+      "t": 12.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.678,
+        "leg_r": 0.678,
+        "gimbal_roll": 0.477,
+        "gimbal_pitch": -31.47,
+        "prop_1_spin": 6759.6,
+        "prop_2_spin": -6816.7,
+        "prop_3_spin": 6791.3,
+        "prop_4_spin": -6717.7,
+        "prop_5_spin": 6667.7,
+        "prop_6_spin": -6687.1
+      },
+      "pos": [
+        2.6607,
+        -0.0306,
+        3.1079
+      ],
+      "quat": [
+        -0.00027,
+        -0.0126,
+        0.00453,
+        0.99991
+      ]
+    },
+    {
+      "t": 12.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.678,
+        "gimbal_roll": 0.48,
+        "gimbal_pitch": -31.481,
+        "prop_1_spin": 6879.7,
+        "prop_2_spin": -6938.0,
+        "prop_3_spin": 6912.2,
+        "prop_4_spin": -6837.4,
+        "prop_5_spin": 6786.3,
+        "prop_6_spin": -6806.0
+      },
+      "pos": [
+        2.847,
+        -0.0317,
+        3.109
+      ],
+      "quat": [
+        -0.00032,
+        -0.01581,
+        0.00459,
+        0.99986
+      ]
+    },
+    {
+      "t": 12.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.475,
+        "gimbal_pitch": -31.48,
+        "prop_1_spin": 6999.8,
+        "prop_2_spin": -7059.6,
+        "prop_3_spin": 7033.1,
+        "prop_4_spin": -6957.4,
+        "prop_5_spin": 6905.0,
+        "prop_6_spin": -6925.3
+      },
+      "pos": [
+        3.0189,
+        -0.0325,
+        3.1098
+      ],
+      "quat": [
+        -0.00036,
+        -0.019,
+        0.00468,
+        0.99981
+      ]
+    },
+    {
+      "t": 13.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.473,
+        "gimbal_pitch": -31.502,
+        "prop_1_spin": 7120.4,
+        "prop_2_spin": -7180.7,
+        "prop_3_spin": 7154.3,
+        "prop_4_spin": -7077.0,
+        "prop_5_spin": 7024.1,
+        "prop_6_spin": -7044.2
+      },
+      "pos": [
+        3.1742,
+        -0.0332,
+        3.1108
+      ],
+      "quat": [
+        -0.00039,
+        -0.0223,
+        0.00475,
+        0.99974
+      ]
+    },
+    {
+      "t": 13.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.464,
+        "gimbal_pitch": -31.53,
+        "prop_1_spin": 7240.6,
+        "prop_2_spin": -7302.2,
+        "prop_3_spin": 7275.4,
+        "prop_4_spin": -7196.9,
+        "prop_5_spin": 7143.0,
+        "prop_6_spin": -7163.4
+      },
+      "pos": [
+        3.3108,
+        -0.0336,
+        3.1114
+      ],
+      "quat": [
+        -0.00044,
+        -0.02559,
+        0.00476,
+        0.99966
+      ]
+    },
+    {
+      "t": 13.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.463,
+        "gimbal_pitch": -31.478,
+        "prop_1_spin": 7360.8,
+        "prop_2_spin": -7423.7,
+        "prop_3_spin": 7396.7,
+        "prop_4_spin": -7317.0,
+        "prop_5_spin": 7261.8,
+        "prop_6_spin": -7282.3
+      },
+      "pos": [
+        3.4264,
+        -0.0338,
+        3.112
+      ],
+      "quat": [
+        -0.00053,
+        -0.02776,
+        0.0048,
+        0.9996
+      ]
+    },
+    {
+      "t": 13.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.451,
+        "gimbal_pitch": -31.185,
+        "prop_1_spin": 7481.0,
+        "prop_2_spin": -7545.3,
+        "prop_3_spin": 7518.1,
+        "prop_4_spin": -7437.2,
+        "prop_5_spin": 7380.7,
+        "prop_6_spin": -7401.3
+      },
+      "pos": [
+        3.5198,
+        -0.0337,
+        3.1126
+      ],
+      "quat": [
+        -0.00047,
+        -0.02724,
+        0.00484,
+        0.99962
+      ]
+    },
+    {
+      "t": 13.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.434,
+        "gimbal_pitch": -30.709,
+        "prop_1_spin": 7601.2,
+        "prop_2_spin": -7666.8,
+        "prop_3_spin": 7639.2,
+        "prop_4_spin": -7557.2,
+        "prop_5_spin": 7499.5,
+        "prop_6_spin": -7520.4
+      },
+      "pos": [
+        3.5916,
+        -0.0334,
+        3.1132
+      ],
+      "quat": [
+        -0.00038,
+        -0.02474,
+        0.0049,
+        0.99968
+      ]
+    },
+    {
+      "t": 14.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.423,
+        "gimbal_pitch": -30.215,
+        "prop_1_spin": 7721.4,
+        "prop_2_spin": -7788.1,
+        "prop_3_spin": 7760.3,
+        "prop_4_spin": -7676.9,
+        "prop_5_spin": 7618.4,
+        "prop_6_spin": -7639.3
+      },
+      "pos": [
+        3.6437,
+        -0.0328,
+        3.1134
+      ],
+      "quat": [
+        -0.00036,
+        -0.02134,
+        0.00498,
+        0.99976
+      ]
+    },
+    {
+      "t": 14.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.415,
+        "gimbal_pitch": -29.718,
+        "prop_1_spin": 7841.9,
+        "prop_2_spin": -7909.7,
+        "prop_3_spin": 7881.6,
+        "prop_4_spin": -7797.0,
+        "prop_5_spin": 7737.4,
+        "prop_6_spin": -7758.5
+      },
+      "pos": [
+        3.6791,
+        -0.032,
+        3.1138
+      ],
+      "quat": [
+        -0.00033,
+        -0.01697,
+        0.00505,
+        0.99984
+      ]
+    },
+    {
+      "t": 14.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.402,
+        "gimbal_pitch": -29.24,
+        "prop_1_spin": 7962.2,
+        "prop_2_spin": -8031.0,
+        "prop_3_spin": 8002.5,
+        "prop_4_spin": -7916.7,
+        "prop_5_spin": 7856.2,
+        "prop_6_spin": -7877.6
+      },
+      "pos": [
+        3.7011,
+        -0.0311,
+        3.1145
+      ],
+      "quat": [
+        -0.00021,
+        -0.01205,
+        0.00514,
+        0.99991
+      ]
+    },
+    {
+      "t": 14.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.386,
+        "gimbal_pitch": -28.866,
+        "prop_1_spin": 8082.5,
+        "prop_2_spin": -8152.3,
+        "prop_3_spin": 8123.4,
+        "prop_4_spin": -8036.4,
+        "prop_5_spin": 7975.0,
+        "prop_6_spin": -7996.7
+      },
+      "pos": [
+        3.7137,
+        -0.03,
+        3.1151
+      ],
+      "quat": [
+        -9e-05,
+        -0.00731,
+        0.0052,
+        0.99996
+      ]
+    },
+    {
+      "t": 14.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.382,
+        "gimbal_pitch": -28.605,
+        "prop_1_spin": 8203.1,
+        "prop_2_spin": -8273.7,
+        "prop_3_spin": 8244.6,
+        "prop_4_spin": -8156.1,
+        "prop_5_spin": 8094.1,
+        "prop_6_spin": -8115.9
+      },
+      "pos": [
+        3.7205,
+        -0.0289,
+        3.1159
+      ],
+      "quat": [
+        -6e-05,
+        -0.00312,
+        0.00527,
+        0.99998
+      ]
+    },
+    {
+      "t": 15.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.378,
+        "gimbal_pitch": -28.47,
+        "prop_1_spin": 8323.4,
+        "prop_2_spin": -8395.2,
+        "prop_3_spin": 8365.4,
+        "prop_4_spin": -8275.9,
+        "prop_5_spin": 8212.8,
+        "prop_6_spin": -8235.2
+      },
+      "pos": [
+        3.7247,
+        -0.0277,
+        3.1175
+      ],
+      "quat": [
+        0.0001,
+        0.00031,
+        0.00533,
+        0.99999
+      ]
+    },
+    {
+      "t": 15.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.677,
+        "leg_r": 0.677,
+        "gimbal_roll": 0.364,
+        "gimbal_pitch": -28.452,
+        "prop_1_spin": 8443.4,
+        "prop_2_spin": -8516.2,
+        "prop_3_spin": 8485.8,
+        "prop_4_spin": -8395.2,
+        "prop_5_spin": 8331.2,
+        "prop_6_spin": -8354.1
+      },
+      "pos": [
+        3.7291,
+        -0.0267,
+        3.1184
+      ],
+      "quat": [
+        0.00029,
+        0.00281,
+        0.00545,
+        0.99998
+      ]
+    },
+    {
+      "t": 15.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.678,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.366,
+        "gimbal_pitch": -28.541,
+        "prop_1_spin": 8563.5,
+        "prop_2_spin": -8637.1,
+        "prop_3_spin": 8606.5,
+        "prop_4_spin": -8514.5,
+        "prop_5_spin": 8449.8,
+        "prop_6_spin": -8472.9
+      },
+      "pos": [
+        3.7356,
+        -0.0258,
+        3.1183
+      ],
+      "quat": [
+        0.00034,
+        0.00437,
+        0.00555,
+        0.99997
+      ]
+    },
+    {
+      "t": 15.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.375,
+        "gimbal_pitch": -28.713,
+        "prop_1_spin": 8683.8,
+        "prop_2_spin": -8758.1,
+        "prop_3_spin": 8727.3,
+        "prop_4_spin": -8633.8,
+        "prop_5_spin": 8568.6,
+        "prop_6_spin": -8591.8
+      },
+      "pos": [
+        3.7455,
+        -0.0252,
+        3.1173
+      ],
+      "quat": [
+        0.00037,
+        0.00501,
+        0.00562,
+        0.99997
+      ]
+    },
+    {
+      "t": 15.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.38,
+        "gimbal_pitch": -28.947,
+        "prop_1_spin": 8804.5,
+        "prop_2_spin": -8879.6,
+        "prop_3_spin": 8848.4,
+        "prop_4_spin": -8753.6,
+        "prop_5_spin": 8687.7,
+        "prop_6_spin": -8711.0
+      },
+      "pos": [
+        3.7592,
+        -0.0249,
+        3.1166
+      ],
+      "quat": [
+        0.00041,
+        0.00482,
+        0.00564,
+        0.99997
+      ]
+    },
+    {
+      "t": 16.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.39,
+        "gimbal_pitch": -29.194,
+        "prop_1_spin": 8924.6,
+        "prop_2_spin": -9001.1,
+        "prop_3_spin": 8969.1,
+        "prop_4_spin": -8873.5,
+        "prop_5_spin": 8806.3,
+        "prop_6_spin": -8830.4
+      },
+      "pos": [
+        3.7767,
+        -0.0248,
+        3.1163
+      ],
+      "quat": [
+        0.00036,
+        0.00403,
+        0.00571,
+        0.99998
+      ]
+    },
+    {
+      "t": 16.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.409,
+        "gimbal_pitch": -29.462,
+        "prop_1_spin": 9044.8,
+        "prop_2_spin": -9122.5,
+        "prop_3_spin": 9089.8,
+        "prop_4_spin": -8993.2,
+        "prop_5_spin": 8924.9,
+        "prop_6_spin": -8949.6
+      },
+      "pos": [
+        3.7972,
+        -0.025,
+        3.1162
+      ],
+      "quat": [
+        0.0003,
+        0.00261,
+        0.00586,
+        0.99998
+      ]
+    },
+    {
+      "t": 16.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.411,
+        "gimbal_pitch": -29.801,
+        "prop_1_spin": 9165.5,
+        "prop_2_spin": -9243.4,
+        "prop_3_spin": 9210.8,
+        "prop_4_spin": -9112.3,
+        "prop_5_spin": 9043.9,
+        "prop_6_spin": -9068.5
+      },
+      "pos": [
+        3.8196,
+        -0.0255,
+        3.1157
+      ],
+      "quat": [
+        0.00034,
+        -0.00014,
+        0.00595,
+        0.99998
+      ]
+    },
+    {
+      "t": 16.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.422,
+        "gimbal_pitch": -30.31,
+        "prop_1_spin": 9286.0,
+        "prop_2_spin": -9364.7,
+        "prop_3_spin": 9331.5,
+        "prop_4_spin": -9231.9,
+        "prop_5_spin": 9162.8,
+        "prop_6_spin": -9187.8
+      },
+      "pos": [
+        3.8417,
+        -0.0262,
+        3.1151
+      ],
+      "quat": [
+        0.00024,
+        -0.00525,
+        0.006,
+        0.99997
+      ]
+    },
+    {
+      "t": 16.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.443,
+        "gimbal_pitch": -30.892,
+        "prop_1_spin": 9406.5,
+        "prop_2_spin": -9486.0,
+        "prop_3_spin": 9452.6,
+        "prop_4_spin": -9351.5,
+        "prop_5_spin": 9281.8,
+        "prop_6_spin": -9306.9
+      },
+      "pos": [
+        3.8596,
+        -0.0271,
+        3.1149
+      ],
+      "quat": [
+        2e-05,
+        -0.01156,
+        0.00604,
+        0.99991
+      ]
+    },
+    {
+      "t": 17.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.458,
+        "gimbal_pitch": -31.381,
+        "prop_1_spin": 9526.6,
+        "prop_2_spin": -9607.5,
+        "prop_3_spin": 9573.5,
+        "prop_4_spin": -9471.4,
+        "prop_5_spin": 9400.4,
+        "prop_6_spin": -9426.0
+      },
+      "pos": [
+        3.8684,
+        -0.0281,
+        3.1147
+      ],
+      "quat": [
+        -5e-05,
+        -0.01787,
+        0.00606,
+        0.99982
+      ]
+    },
+    {
+      "t": 17.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.682,
+        "gimbal_roll": 0.456,
+        "gimbal_pitch": -31.756,
+        "prop_1_spin": 9647.3,
+        "prop_2_spin": -9729.0,
+        "prop_3_spin": 9694.9,
+        "prop_4_spin": -9591.4,
+        "prop_5_spin": 9519.6,
+        "prop_6_spin": -9545.3
+      },
+      "pos": [
+        3.8631,
+        -0.0291,
+        3.1147
+      ],
+      "quat": [
+        -3e-05,
+        -0.02391,
+        0.00613,
+        0.9997
+      ]
+    },
+    {
+      "t": 17.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.461,
+        "gimbal_pitch": -31.976,
+        "prop_1_spin": 9767.7,
+        "prop_2_spin": -9850.6,
+        "prop_3_spin": 9816.2,
+        "prop_4_spin": -9711.5,
+        "prop_5_spin": 9638.7,
+        "prop_6_spin": -9664.5
+      },
+      "pos": [
+        3.8392,
+        -0.0302,
+        3.1154
+      ],
+      "quat": [
+        -0.00023,
+        -0.02891,
+        0.00615,
+        0.99956
+      ]
+    },
+    {
+      "t": 17.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.483,
+        "gimbal_pitch": -31.991,
+        "prop_1_spin": 9887.8,
+        "prop_2_spin": -9972.2,
+        "prop_3_spin": 9937.3,
+        "prop_4_spin": -9831.6,
+        "prop_5_spin": 9757.4,
+        "prop_6_spin": -9783.6
+      },
+      "pos": [
+        3.7927,
+        -0.0313,
+        3.1163
+      ],
+      "quat": [
+        -0.00048,
+        -0.03224,
+        0.00623,
+        0.99946
+      ]
+    },
+    {
+      "t": 17.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.476,
+        "gimbal_pitch": -31.836,
+        "prop_1_spin": 10008.0,
+        "prop_2_spin": -10093.6,
+        "prop_3_spin": 10058.6,
+        "prop_4_spin": -9951.5,
+        "prop_5_spin": 9876.3,
+        "prop_6_spin": -9902.5
+      },
+      "pos": [
+        3.7213,
+        -0.0322,
+        3.1166
+      ],
+      "quat": [
+        -0.00047,
+        -0.03391,
+        0.00631,
+        0.9994
+      ]
+    },
+    {
+      "t": 18.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.468,
+        "gimbal_pitch": -31.539,
+        "prop_1_spin": 10128.3,
+        "prop_2_spin": -10215.2,
+        "prop_3_spin": 10179.8,
+        "prop_4_spin": -10071.7,
+        "prop_5_spin": 9995.2,
+        "prop_6_spin": -10021.7
+      },
+      "pos": [
+        3.6238,
+        -0.0328,
+        3.1166
+      ],
+      "quat": [
+        -0.00052,
+        -0.03395,
+        0.00645,
+        0.9994
+      ]
+    },
+    {
+      "t": 18.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.468,
+        "gimbal_pitch": -31.135,
+        "prop_1_spin": 10249.0,
+        "prop_2_spin": -10336.1,
+        "prop_3_spin": 10301.4,
+        "prop_4_spin": -10191.1,
+        "prop_5_spin": 10114.5,
+        "prop_6_spin": -10140.3
+      },
+      "pos": [
+        3.5005,
+        -0.0332,
+        3.1162
+      ],
+      "quat": [
+        -0.00062,
+        -0.03239,
+        0.00651,
+        0.99945
+      ]
+    },
+    {
+      "t": 18.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.461,
+        "gimbal_pitch": -30.666,
+        "prop_1_spin": 10369.4,
+        "prop_2_spin": -10457.8,
+        "prop_3_spin": 10422.7,
+        "prop_4_spin": -10311.3,
+        "prop_5_spin": 10233.6,
+        "prop_6_spin": -10259.6
+      },
+      "pos": [
+        3.353,
+        -0.0333,
+        3.1158
+      ],
+      "quat": [
+        -0.00062,
+        -0.02944,
+        0.00649,
+        0.99955
+      ]
+    },
+    {
+      "t": 18.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.443,
+        "gimbal_pitch": -30.175,
+        "prop_1_spin": 10489.7,
+        "prop_2_spin": -10579.4,
+        "prop_3_spin": 10543.7,
+        "prop_4_spin": -10431.2,
+        "prop_5_spin": 10352.3,
+        "prop_6_spin": -10378.8
+      },
+      "pos": [
+        3.1839,
+        -0.033,
+        3.1157
+      ],
+      "quat": [
+        -0.00049,
+        -0.02545,
+        0.00652,
+        0.99965
+      ]
+    },
+    {
+      "t": 18.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.422,
+        "gimbal_pitch": -29.714,
+        "prop_1_spin": 10610.1,
+        "prop_2_spin": -10701.1,
+        "prop_3_spin": 10664.8,
+        "prop_4_spin": -10551.3,
+        "prop_5_spin": 10471.3,
+        "prop_6_spin": -10498.2
+      },
+      "pos": [
+        2.9968,
+        -0.0325,
+        3.1156
+      ],
+      "quat": [
+        -0.00036,
+        -0.02085,
+        0.00663,
+        0.99976
+      ]
+    },
+    {
+      "t": 19.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.412,
+        "gimbal_pitch": -29.302,
+        "prop_1_spin": 10730.7,
+        "prop_2_spin": -10822.2,
+        "prop_3_spin": 10786.0,
+        "prop_4_spin": -10670.9,
+        "prop_5_spin": 10590.4,
+        "prop_6_spin": -10617.2
+      },
+      "pos": [
+        2.7956,
+        -0.0317,
+        3.1159
+      ],
+      "quat": [
+        -0.00032,
+        -0.01588,
+        0.00671,
+        0.99985
+      ]
+    },
+    {
+      "t": 19.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.403,
+        "gimbal_pitch": -28.965,
+        "prop_1_spin": 10851.3,
+        "prop_2_spin": -10943.5,
+        "prop_3_spin": 10907.1,
+        "prop_4_spin": -10790.4,
+        "prop_5_spin": 10709.4,
+        "prop_6_spin": -10736.3
+      },
+      "pos": [
+        2.5844,
+        -0.0308,
+        3.1164
+      ],
+      "quat": [
+        -0.00025,
+        -0.01087,
+        0.00677,
+        0.99992
+      ]
+    },
+    {
+      "t": 19.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.389,
+        "gimbal_pitch": -28.708,
+        "prop_1_spin": 10971.6,
+        "prop_2_spin": -11064.8,
+        "prop_3_spin": 11027.9,
+        "prop_4_spin": -10910.0,
+        "prop_5_spin": 10828.2,
+        "prop_6_spin": -10855.4
+      },
+      "pos": [
+        2.3675,
+        -0.0297,
+        3.1169
+      ],
+      "quat": [
+        -9e-05,
+        -0.00603,
+        0.00683,
+        0.99996
+      ]
+    },
+    {
+      "t": 19.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.372,
+        "gimbal_pitch": -28.534,
+        "prop_1_spin": 11092.1,
+        "prop_2_spin": -11186.0,
+        "prop_3_spin": 11148.9,
+        "prop_4_spin": -11029.6,
+        "prop_5_spin": 10947.1,
+        "prop_6_spin": -10974.5
+      },
+      "pos": [
+        2.1486,
+        -0.0285,
+        3.1176
+      ],
+      "quat": [
+        -0.0,
+        -0.00149,
+        0.00689,
+        0.99998
+      ]
+    },
+    {
+      "t": 19.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.374,
+        "gimbal_pitch": -28.417,
+        "prop_1_spin": 11212.6,
+        "prop_2_spin": -11307.1,
+        "prop_3_spin": 11269.8,
+        "prop_4_spin": -11149.0,
+        "prop_5_spin": 11066.0,
+        "prop_6_spin": -11093.5
+      },
+      "pos": [
+        1.9314,
+        -0.0273,
+        3.1181
+      ],
+      "quat": [
+        7e-05,
+        0.00267,
+        0.00693,
+        0.99997
+      ]
+    },
+    {
+      "t": 20.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.678,
+        "leg_r": 0.678,
+        "gimbal_roll": 0.356,
+        "gimbal_pitch": -28.382,
+        "prop_1_spin": 11332.9,
+        "prop_2_spin": -11428.1,
+        "prop_3_spin": 11390.5,
+        "prop_4_spin": -11268.3,
+        "prop_5_spin": 11184.7,
+        "prop_6_spin": -11212.4
+      },
+      "pos": [
+        1.7189,
+        -0.0261,
+        3.1185
+      ],
+      "quat": [
+        0.00032,
+        0.00628,
+        0.00694,
+        0.99996
+      ]
+    },
+    {
+      "t": 20.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.677,
+        "leg_r": 0.678,
+        "gimbal_roll": 0.354,
+        "gimbal_pitch": -28.381,
+        "prop_1_spin": 11452.9,
+        "prop_2_spin": -11549.2,
+        "prop_3_spin": 11511.1,
+        "prop_4_spin": -11387.8,
+        "prop_5_spin": 11303.2,
+        "prop_6_spin": -11331.3
+      },
+      "pos": [
+        1.514,
+        -0.025,
+        3.1181
+      ],
+      "quat": [
+        0.0004,
+        0.00972,
+        0.00699,
+        0.99993
+      ]
+    },
+    {
+      "t": 20.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.367,
+        "gimbal_pitch": -28.386,
+        "prop_1_spin": 11573.0,
+        "prop_2_spin": -11670.4,
+        "prop_3_spin": 11631.7,
+        "prop_4_spin": -11507.2,
+        "prop_5_spin": 11421.8,
+        "prop_6_spin": -11450.4
+      },
+      "pos": [
+        1.3191,
+        -0.0242,
+        3.1167
+      ],
+      "quat": [
+        0.00038,
+        0.01295,
+        0.00707,
+        0.99989
+      ]
+    },
+    {
+      "t": 20.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.368,
+        "gimbal_pitch": -28.417,
+        "prop_1_spin": 11693.6,
+        "prop_2_spin": -11791.5,
+        "prop_3_spin": 11752.8,
+        "prop_4_spin": -11626.7,
+        "prop_5_spin": 11540.8,
+        "prop_6_spin": -11569.3
+      },
+      "pos": [
+        1.1364,
+        -0.0236,
+        3.1151
+      ],
+      "quat": [
+        0.00051,
+        0.01597,
+        0.00715,
+        0.99985
+      ]
+    },
+    {
+      "t": 20.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.368,
+        "gimbal_pitch": -28.433,
+        "prop_1_spin": 11813.8,
+        "prop_2_spin": -11912.7,
+        "prop_3_spin": 11873.7,
+        "prop_4_spin": -11746.3,
+        "prop_5_spin": 11659.6,
+        "prop_6_spin": -11688.3
+      },
+      "pos": [
+        0.9681,
+        -0.0233,
+        3.1132
+      ],
+      "quat": [
+        0.00057,
+        0.01907,
+        0.0072,
+        0.99979
+      ]
+    },
+    {
+      "t": 21.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.382,
+        "gimbal_pitch": -28.432,
+        "prop_1_spin": 11934.0,
+        "prop_2_spin": -12034.3,
+        "prop_3_spin": 11994.4,
+        "prop_4_spin": -11866.2,
+        "prop_5_spin": 11778.2,
+        "prop_6_spin": -11807.6
+      },
+      "pos": [
+        0.8163,
+        -0.0233,
+        3.1108
+      ],
+      "quat": [
+        0.00044,
+        0.02217,
+        0.00728,
+        0.99973
+      ],
+      "label": "Turning 90 deg"
+    },
+    {
+      "t": 21.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.399,
+        "gimbal_pitch": -28.426,
+        "prop_1_spin": 12052.6,
+        "prop_2_spin": -12157.7,
+        "prop_3_spin": 12113.6,
+        "prop_4_spin": -11987.9,
+        "prop_5_spin": 11895.2,
+        "prop_6_spin": -11928.7
+      },
+      "pos": [
+        0.6831,
+        -0.0235,
+        3.1084
+      ],
+      "quat": [
+        0.00038,
+        0.02517,
+        0.00755,
+        0.99965
+      ]
+    },
+    {
+      "t": 21.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.394,
+        "gimbal_pitch": -28.495,
+        "prop_1_spin": 12159.6,
+        "prop_2_spin": -12294.0,
+        "prop_3_spin": 12221.1,
+        "prop_4_spin": -12121.6,
+        "prop_5_spin": 11999.6,
+        "prop_6_spin": -12061.9
+      },
+      "pos": [
+        0.5705,
+        -0.0238,
+        3.1063
+      ],
+      "quat": [
+        0.00044,
+        0.02719,
+        0.01024,
+        0.99958
+      ]
+    },
+    {
+      "t": 21.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.383,
+        "gimbal_pitch": -28.774,
+        "prop_1_spin": 12256.8,
+        "prop_2_spin": -12440.7,
+        "prop_3_spin": 12319.0,
+        "prop_4_spin": -12265.0,
+        "prop_5_spin": 12093.9,
+        "prop_6_spin": -12204.7
+      },
+      "pos": [
+        0.4797,
+        -0.0243,
+        3.1049
+      ],
+      "quat": [
+        0.00058,
+        0.02674,
+        0.01962,
+        0.99945
+      ]
+    },
+    {
+      "t": 21.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.373,
+        "gimbal_pitch": -29.236,
+        "prop_1_spin": 12352.7,
+        "prop_2_spin": -12588.5,
+        "prop_3_spin": 12415.8,
+        "prop_4_spin": -12409.5,
+        "prop_5_spin": 12186.7,
+        "prop_6_spin": -12348.3
+      },
+      "pos": [
+        0.4102,
+        -0.0248,
+        3.1038
+      ],
+      "quat": [
+        0.00097,
+        0.02416,
+        0.0374,
+        0.99901
+      ]
+    },
+    {
+      "t": 22.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.378,
+        "gimbal_pitch": -29.731,
+        "prop_1_spin": 12450.0,
+        "prop_2_spin": -12734.5,
+        "prop_3_spin": 12514.2,
+        "prop_4_spin": -12552.4,
+        "prop_5_spin": 12281.3,
+        "prop_6_spin": -12490.3
+      },
+      "pos": [
+        0.3599,
+        -0.0255,
+        3.1029
+      ],
+      "quat": [
+        0.00142,
+        0.02064,
+        0.06328,
+        0.99778
+      ]
+    },
+    {
+      "t": 22.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.682,
+        "gimbal_roll": 0.438,
+        "gimbal_pitch": -30.201,
+        "prop_1_spin": 12549.3,
+        "prop_2_spin": -12878.4,
+        "prop_3_spin": 12614.4,
+        "prop_4_spin": -12693.6,
+        "prop_5_spin": 12377.8,
+        "prop_6_spin": -12630.4
+      },
+      "pos": [
+        0.3258,
+        -0.0262,
+        3.1024
+      ],
+      "quat": [
+        0.00158,
+        0.01638,
+        0.09661,
+        0.99519
+      ]
+    },
+    {
+      "t": 22.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.57,
+        "gimbal_pitch": -30.63,
+        "prop_1_spin": 12651.2,
+        "prop_2_spin": -13019.4,
+        "prop_3_spin": 12717.4,
+        "prop_4_spin": -12831.9,
+        "prop_5_spin": 12477.3,
+        "prop_6_spin": -12767.8
+      },
+      "pos": [
+        0.3048,
+        -0.0269,
+        3.1023
+      ],
+      "quat": [
+        0.00138,
+        0.01155,
+        0.13649,
+        0.99057
+      ]
+    },
+    {
+      "t": 22.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.678,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.732,
+        "gimbal_pitch": -30.956,
+        "prop_1_spin": 12755.8,
+        "prop_2_spin": -13157.3,
+        "prop_3_spin": 12823.2,
+        "prop_4_spin": -12967.5,
+        "prop_5_spin": 12579.7,
+        "prop_6_spin": -12902.1
+      },
+      "pos": [
+        0.293,
+        -0.0275,
+        3.1026
+      ],
+      "quat": [
+        0.00093,
+        0.00695,
+        0.18175,
+        0.98332
+      ]
+    },
+    {
+      "t": 22.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.921,
+        "gimbal_pitch": -31.124,
+        "prop_1_spin": 12863.8,
+        "prop_2_spin": -13292.0,
+        "prop_3_spin": 12932.3,
+        "prop_4_spin": -13099.9,
+        "prop_5_spin": 12685.6,
+        "prop_6_spin": -13033.5
+      },
+      "pos": [
+        0.2868,
+        -0.0278,
+        3.1034
+      ],
+      "quat": [
+        8e-05,
+        0.00304,
+        0.23113,
+        0.97292
+      ]
+    },
+    {
+      "t": 23.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 1.095,
+        "gimbal_pitch": -31.163,
+        "prop_1_spin": 12974.6,
+        "prop_2_spin": -13423.6,
+        "prop_3_spin": 13044.2,
+        "prop_4_spin": -13229.4,
+        "prop_5_spin": 12794.6,
+        "prop_6_spin": -13161.9
+      },
+      "pos": [
+        0.283,
+        -0.0276,
+        3.1049
+      ],
+      "quat": [
+        -0.00094,
+        -0.00015,
+        0.28322,
+        0.95905
+      ]
+    },
+    {
+      "t": 23.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.678,
+        "gimbal_roll": 1.214,
+        "gimbal_pitch": -31.081,
+        "prop_1_spin": 13088.6,
+        "prop_2_spin": -13551.7,
+        "prop_3_spin": 13159.2,
+        "prop_4_spin": -13355.5,
+        "prop_5_spin": 12906.7,
+        "prop_6_spin": -13287.0
+      },
+      "pos": [
+        0.279,
+        -0.0267,
+        3.107
+      ],
+      "quat": [
+        -0.0019,
+        -0.00241,
+        0.33675,
+        0.94159
+      ]
+    },
+    {
+      "t": 23.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.678,
+        "leg_r": 0.677,
+        "gimbal_roll": 1.247,
+        "gimbal_pitch": -30.912,
+        "prop_1_spin": 13205.8,
+        "prop_2_spin": -13675.8,
+        "prop_3_spin": 13277.3,
+        "prop_4_spin": -13477.8,
+        "prop_5_spin": 13022.2,
+        "prop_6_spin": -13408.5
+      },
+      "pos": [
+        0.2728,
+        -0.0251,
+        3.1088
+      ],
+      "quat": [
+        -0.00267,
+        -0.0037,
+        0.39028,
+        0.92069
+      ]
+    },
+    {
+      "t": 23.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.677,
+        "gimbal_roll": 1.206,
+        "gimbal_pitch": -30.709,
+        "prop_1_spin": 13326.3,
+        "prop_2_spin": -13796.7,
+        "prop_3_spin": 13398.6,
+        "prop_4_spin": -13597.0,
+        "prop_5_spin": 13141.2,
+        "prop_6_spin": -13526.9
+      },
+      "pos": [
+        0.2633,
+        -0.0227,
+        3.11
+      ],
+      "quat": [
+        -0.00316,
+        -0.00414,
+        0.44253,
+        0.89674
+      ]
+    },
+    {
+      "t": 23.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.676,
+        "gimbal_roll": 1.083,
+        "gimbal_pitch": -30.497,
+        "prop_1_spin": 13450.2,
+        "prop_2_spin": -13913.9,
+        "prop_3_spin": 13523.1,
+        "prop_4_spin": -13712.7,
+        "prop_5_spin": 13263.7,
+        "prop_6_spin": -13642.0
+      },
+      "pos": [
+        0.2499,
+        -0.0195,
+        3.1107
+      ],
+      "quat": [
+        -0.0031,
+        -0.00383,
+        0.49232,
+        0.8704
+      ]
+    },
+    {
+      "t": 24.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.678,
+        "gimbal_roll": 0.888,
+        "gimbal_pitch": -30.322,
+        "prop_1_spin": 13577.5,
+        "prop_2_spin": -14027.6,
+        "prop_3_spin": 13650.9,
+        "prop_4_spin": -13825.1,
+        "prop_5_spin": 13389.8,
+        "prop_6_spin": -13753.9
+      },
+      "pos": [
+        0.2328,
+        -0.0156,
+        3.1107
+      ],
+      "quat": [
+        -0.0025,
+        -0.00306,
+        0.53864,
+        0.84253
+      ]
+    },
+    {
+      "t": 24.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.683,
+        "gimbal_pitch": -30.208,
+        "prop_1_spin": 13708.7,
+        "prop_2_spin": -14137.5,
+        "prop_3_spin": 13782.5,
+        "prop_4_spin": -13934.1,
+        "prop_5_spin": 13520.1,
+        "prop_6_spin": -13862.5
+      },
+      "pos": [
+        0.2127,
+        -0.0114,
+        3.1108
+      ],
+      "quat": [
+        -0.0017,
+        -0.00219,
+        0.58053,
+        0.81423
+      ]
+    },
+    {
+      "t": 24.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.492,
+        "gimbal_pitch": -30.131,
+        "prop_1_spin": 13843.7,
+        "prop_2_spin": -14243.7,
+        "prop_3_spin": 13917.8,
+        "prop_4_spin": -14039.6,
+        "prop_5_spin": 13654.4,
+        "prop_6_spin": -13967.6
+      },
+      "pos": [
+        0.1905,
+        -0.007,
+        3.1114
+      ],
+      "quat": [
+        -0.00075,
+        -0.00115,
+        0.61725,
+        0.78677
+      ]
+    },
+    {
+      "t": 24.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.315,
+        "gimbal_pitch": -30.091,
+        "prop_1_spin": 13981.9,
+        "prop_2_spin": -14346.2,
+        "prop_3_spin": 14056.3,
+        "prop_4_spin": -14141.5,
+        "prop_5_spin": 13792.1,
+        "prop_6_spin": -14069.3
+      },
+      "pos": [
+        0.1672,
+        -0.0028,
+        3.1126
+      ],
+      "quat": [
+        0.0004,
+        -6e-05,
+        0.6482,
+        0.76147
+      ]
+    },
+    {
+      "t": 24.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.678,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.176,
+        "gimbal_pitch": -30.092,
+        "prop_1_spin": 14123.5,
+        "prop_2_spin": -14444.5,
+        "prop_3_spin": 14198.1,
+        "prop_4_spin": -14239.6,
+        "prop_5_spin": 13933.5,
+        "prop_6_spin": -14167.3
+      },
+      "pos": [
+        0.1442,
+        0.0012,
+        3.1137
+      ],
+      "quat": [
+        0.00158,
+        0.00077,
+        0.67293,
+        0.7397
+      ]
+    },
+    {
+      "t": 25.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.677,
+        "leg_r": 0.678,
+        "gimbal_roll": 0.092,
+        "gimbal_pitch": -30.098,
+        "prop_1_spin": 14268.6,
+        "prop_2_spin": -14539.0,
+        "prop_3_spin": 14343.3,
+        "prop_4_spin": -14334.1,
+        "prop_5_spin": 14078.7,
+        "prop_6_spin": -14261.6
+      },
+      "pos": [
+        0.1224,
+        0.0046,
+        3.1143
+      ],
+      "quat": [
+        0.00253,
+        0.00143,
+        0.69102,
+        0.72283
+      ]
+    },
+    {
+      "t": 25.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.055,
+        "gimbal_pitch": -30.096,
+        "prop_1_spin": 14415.4,
+        "prop_2_spin": -14631.9,
+        "prop_3_spin": 14490.2,
+        "prop_4_spin": -14427.1,
+        "prop_5_spin": 14225.6,
+        "prop_6_spin": -14354.5
+      },
+      "pos": [
+        0.1028,
+        0.0075,
+        3.1142
+      ],
+      "quat": [
+        0.00319,
+        0.00199,
+        0.70212,
+        0.71205
+      ]
+    },
+    {
+      "t": 25.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.052,
+        "gimbal_pitch": -30.08,
+        "prop_1_spin": 14552.6,
+        "prop_2_spin": -14735.4,
+        "prop_3_spin": 14627.7,
+        "prop_4_spin": -14530.1,
+        "prop_5_spin": 14362.3,
+        "prop_6_spin": -14457.3
+      },
+      "pos": [
+        0.086,
+        0.0096,
+        3.1142
+      ],
+      "quat": [
+        0.00356,
+        0.00233,
+        0.70745,
+        0.70675
+      ]
+    },
+    {
+      "t": 25.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.097,
+        "gimbal_pitch": -30.069,
+        "prop_1_spin": 14678.8,
+        "prop_2_spin": -14850.2,
+        "prop_3_spin": 14754.5,
+        "prop_4_spin": -14643.8,
+        "prop_5_spin": 14487.5,
+        "prop_6_spin": -14570.4
+      },
+      "pos": [
+        0.0724,
+        0.0111,
+        3.1143
+      ],
+      "quat": [
+        0.00366,
+        0.00238,
+        0.71006,
+        0.70413
+      ]
+    },
+    {
+      "t": 25.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.678,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.164,
+        "gimbal_pitch": -30.062,
+        "prop_1_spin": 14802.5,
+        "prop_2_spin": -14967.6,
+        "prop_3_spin": 14878.8,
+        "prop_4_spin": -14759.9,
+        "prop_5_spin": 14609.9,
+        "prop_6_spin": -14685.8
+      },
+      "pos": [
+        0.0622,
+        0.0118,
+        3.1141
+      ],
+      "quat": [
+        0.00346,
+        0.00235,
+        0.71159,
+        0.70258
+      ]
+    },
+    {
+      "t": 26.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.243,
+        "gimbal_pitch": -30.022,
+        "prop_1_spin": 14925.0,
+        "prop_2_spin": -15086.6,
+        "prop_3_spin": 15001.9,
+        "prop_4_spin": -14877.5,
+        "prop_5_spin": 14731.2,
+        "prop_6_spin": -14802.9
+      },
+      "pos": [
+        0.0551,
+        0.012,
+        3.1138
+      ],
+      "quat": [
+        0.00288,
+        0.00226,
+        0.7124,
+        0.70176
+      ]
+    },
+    {
+      "t": 26.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.681,
+        "leg_r": 0.681,
+        "gimbal_roll": 0.34,
+        "gimbal_pitch": -30.005,
+        "prop_1_spin": 15046.4,
+        "prop_2_spin": -15207.1,
+        "prop_3_spin": 15123.9,
+        "prop_4_spin": -14996.4,
+        "prop_5_spin": 14851.1,
+        "prop_6_spin": -14921.2
+      },
+      "pos": [
+        0.0509,
+        0.0119,
+        3.114
+      ],
+      "quat": [
+        0.00234,
+        0.00184,
+        0.71284,
+        0.70132
+      ]
+    },
+    {
+      "t": 26.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.678,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.422,
+        "gimbal_pitch": -29.999,
+        "prop_1_spin": 15167.3,
+        "prop_2_spin": -15327.5,
+        "prop_3_spin": 15245.5,
+        "prop_4_spin": -15115.3,
+        "prop_5_spin": 14970.6,
+        "prop_6_spin": -15039.4
+      },
+      "pos": [
+        0.0491,
+        0.0115,
+        3.1143
+      ],
+      "quat": [
+        0.00175,
+        0.00142,
+        0.71311,
+        0.70105
+      ]
+    },
+    {
+      "t": 26.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.679,
+        "leg_r": 0.679,
+        "gimbal_roll": 0.494,
+        "gimbal_pitch": -29.975,
+        "prop_1_spin": 15287.9,
+        "prop_2_spin": -15448.4,
+        "prop_3_spin": 15366.7,
+        "prop_4_spin": -15234.6,
+        "prop_5_spin": 15089.7,
+        "prop_6_spin": -15158.1
+      },
+      "pos": [
+        0.0489,
+        0.0109,
+        3.1144
+      ],
+      "quat": [
+        0.00106,
+        0.00101,
+        0.71324,
+        0.70092
+      ]
+    },
+    {
+      "t": 26.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.559,
+        "gimbal_pitch": -29.97,
+        "prop_1_spin": 15408.2,
+        "prop_2_spin": -15569.8,
+        "prop_3_spin": 15487.7,
+        "prop_4_spin": -15354.4,
+        "prop_5_spin": 15208.5,
+        "prop_6_spin": -15277.3
+      },
+      "pos": [
+        0.05,
+        0.0103,
+        3.1146
+      ],
+      "quat": [
+        0.00048,
+        0.00045,
+        0.71335,
+        0.70081
+      ]
+    },
+    {
+      "t": 27.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 0.68,
+        "leg_r": 0.68,
+        "gimbal_roll": 0.599,
+        "gimbal_pitch": -29.976,
+        "prop_1_spin": 15528.7,
+        "prop_2_spin": -15691.1,
+        "prop_3_spin": 15608.9,
+        "prop_4_spin": -15474.0,
+        "prop_5_spin": 15327.6,
+        "prop_6_spin": -15396.2
+      },
+      "pos": [
+        0.0515,
+        0.0097,
+        3.1151
+      ],
+      "quat": [
+        -4e-05,
+        2e-05,
+        0.71344,
+        0.70072
+      ]
+    },
+    {
+      "t": 27.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 2.784,
+        "leg_r": 2.784,
+        "gimbal_roll": 0.609,
+        "gimbal_pitch": -0.301,
+        "prop_1_spin": 15649.1,
+        "prop_2_spin": -15812.3,
+        "prop_3_spin": 15729.6,
+        "prop_4_spin": -15593.5,
+        "prop_5_spin": 15446.3,
+        "prop_6_spin": -15515.4
+      },
+      "pos": [
+        0.0531,
+        0.0092,
+        3.1163
+      ],
+      "quat": [
+        -0.00061,
+        -0.00011,
+        0.71351,
+        0.70065
+      ],
+      "label": "Landing: gear down"
+    },
+    {
+      "t": 27.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 5.76,
+        "leg_r": 5.759,
+        "gimbal_roll": 0.617,
+        "gimbal_pitch": -0.288,
+        "prop_1_spin": 15768.9,
+        "prop_2_spin": -15933.2,
+        "prop_3_spin": 15850.2,
+        "prop_4_spin": -15712.8,
+        "prop_5_spin": 15564.6,
+        "prop_6_spin": -15633.8
+      },
+      "pos": [
+        0.0542,
+        0.0091,
+        3.1169
+      ],
+      "quat": [
+        -0.00064,
+        -0.00058,
+        0.71358,
+        0.70058
+      ]
+    },
+    {
+      "t": 27.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 8.748,
+        "leg_r": 8.748,
+        "gimbal_roll": 0.597,
+        "gimbal_pitch": -0.23,
+        "prop_1_spin": 15888.2,
+        "prop_2_spin": -16053.0,
+        "prop_3_spin": 15970.1,
+        "prop_4_spin": -15831.0,
+        "prop_5_spin": 15682.4,
+        "prop_6_spin": -15751.5
+      },
+      "pos": [
+        0.0547,
+        0.0091,
+        3.1149
+      ],
+      "quat": [
+        -0.00121,
+        -0.00022,
+        0.71363,
+        0.70052
+      ]
+    },
+    {
+      "t": 27.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 11.736,
+        "leg_r": 11.736,
+        "gimbal_roll": 0.566,
+        "gimbal_pitch": -0.234,
+        "prop_1_spin": 16006.7,
+        "prop_2_spin": -16172.7,
+        "prop_3_spin": 16088.9,
+        "prop_4_spin": -15948.9,
+        "prop_5_spin": 15799.2,
+        "prop_6_spin": -15869.1
+      },
+      "pos": [
+        0.0544,
+        0.0096,
+        3.1079
+      ],
+      "quat": [
+        -0.00113,
+        -0.00037,
+        0.71368,
+        0.70048
+      ]
+    },
+    {
+      "t": 28.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 14.722,
+        "leg_r": 14.721,
+        "gimbal_roll": 0.529,
+        "gimbal_pitch": -0.296,
+        "prop_1_spin": 16124.5,
+        "prop_2_spin": -16291.6,
+        "prop_3_spin": 16207.3,
+        "prop_4_spin": -16066.1,
+        "prop_5_spin": 15915.5,
+        "prop_6_spin": -15985.8
+      },
+      "pos": [
+        0.0533,
+        0.0104,
+        3.094
+      ],
+      "quat": [
+        -0.00074,
+        -0.00064,
+        0.71376,
+        0.70039
+      ]
+    },
+    {
+      "t": 28.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 17.709,
+        "leg_r": 17.709,
+        "gimbal_roll": 0.49,
+        "gimbal_pitch": -0.298,
+        "prop_1_spin": 16242.3,
+        "prop_2_spin": -16410.1,
+        "prop_3_spin": 16325.7,
+        "prop_4_spin": -16183.0,
+        "prop_5_spin": 16031.9,
+        "prop_6_spin": -16102.1
+      },
+      "pos": [
+        0.0515,
+        0.0114,
+        3.0718
+      ],
+      "quat": [
+        -0.00068,
+        -0.00047,
+        0.71383,
+        0.70032
+      ]
+    },
+    {
+      "t": 28.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 20.693,
+        "leg_r": 20.693,
+        "gimbal_roll": 0.453,
+        "gimbal_pitch": -0.295,
+        "prop_1_spin": 16360.0,
+        "prop_2_spin": -16528.1,
+        "prop_3_spin": 16443.8,
+        "prop_4_spin": -16299.4,
+        "prop_5_spin": 16147.9,
+        "prop_6_spin": -16218.1
+      },
+      "pos": [
+        0.049,
+        0.0124,
+        3.0405
+      ],
+      "quat": [
+        -0.00049,
+        -0.00033,
+        0.71385,
+        0.7003
+      ]
+    },
+    {
+      "t": 28.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 23.677,
+        "leg_r": 23.677,
+        "gimbal_roll": 0.411,
+        "gimbal_pitch": -0.313,
+        "prop_1_spin": 16477.2,
+        "prop_2_spin": -16646.5,
+        "prop_3_spin": 16561.5,
+        "prop_4_spin": -16416.2,
+        "prop_5_spin": 16263.6,
+        "prop_6_spin": -16334.3
+      },
+      "pos": [
+        0.0462,
+        0.0136,
+        2.9996
+      ],
+      "quat": [
+        -8e-05,
+        -0.00027,
+        0.71384,
+        0.70031
+      ]
+    },
+    {
+      "t": 28.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 26.659,
+        "leg_r": 26.659,
+        "gimbal_roll": 0.384,
+        "gimbal_pitch": -0.325,
+        "prop_1_spin": 16594.1,
+        "prop_2_spin": -16764.7,
+        "prop_3_spin": 16679.1,
+        "prop_4_spin": -16532.8,
+        "prop_5_spin": 16379.1,
+        "prop_6_spin": -16450.4
+      },
+      "pos": [
+        0.0431,
+        0.0146,
+        2.9487
+      ],
+      "quat": [
+        0.00018,
+        -0.00019,
+        0.71389,
+        0.70025
+      ]
+    },
+    {
+      "t": 29.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 29.641,
+        "leg_r": 29.641,
+        "gimbal_roll": 0.363,
+        "gimbal_pitch": -0.324,
+        "prop_1_spin": 16711.5,
+        "prop_2_spin": -16882.9,
+        "prop_3_spin": 16796.9,
+        "prop_4_spin": -16649.4,
+        "prop_5_spin": 16495.0,
+        "prop_6_spin": -16566.4
+      },
+      "pos": [
+        0.04,
+        0.0154,
+        2.8878
+      ],
+      "quat": [
+        0.0003,
+        2e-05,
+        0.71394,
+        0.7002
+      ]
+    },
+    {
+      "t": 29.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 32.619,
+        "leg_r": 32.619,
+        "gimbal_roll": 0.346,
+        "gimbal_pitch": -0.309,
+        "prop_1_spin": 16828.6,
+        "prop_2_spin": -17000.7,
+        "prop_3_spin": 16914.6,
+        "prop_4_spin": -16765.6,
+        "prop_5_spin": 16610.6,
+        "prop_6_spin": -16682.2
+      },
+      "pos": [
+        0.0371,
+        0.0161,
+        2.8167
+      ],
+      "quat": [
+        0.0004,
+        0.00016,
+        0.71397,
+        0.70018
+      ]
+    },
+    {
+      "t": 29.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 35.599,
+        "leg_r": 35.599,
+        "gimbal_roll": 0.348,
+        "gimbal_pitch": -0.313,
+        "prop_1_spin": 16945.7,
+        "prop_2_spin": -17119.2,
+        "prop_3_spin": 17032.2,
+        "prop_4_spin": -16882.5,
+        "prop_5_spin": 16726.2,
+        "prop_6_spin": -16798.5
+      },
+      "pos": [
+        0.0345,
+        0.0167,
+        2.7358
+      ],
+      "quat": [
+        0.00054,
+        0.00022,
+        0.71401,
+        0.70013
+      ]
+    },
+    {
+      "t": 29.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 38.577,
+        "leg_r": 38.577,
+        "gimbal_roll": 0.343,
+        "gimbal_pitch": -0.312,
+        "prop_1_spin": 17063.4,
+        "prop_2_spin": -17237.6,
+        "prop_3_spin": 17150.4,
+        "prop_4_spin": -16999.2,
+        "prop_5_spin": 16842.4,
+        "prop_6_spin": -16914.8
+      },
+      "pos": [
+        0.0323,
+        0.017,
+        2.6458
+      ],
+      "quat": [
+        0.00063,
+        0.00032,
+        0.71408,
+        0.70007
+      ]
+    },
+    {
+      "t": 29.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 41.553,
+        "leg_r": 41.553,
+        "gimbal_roll": 0.354,
+        "gimbal_pitch": -0.306,
+        "prop_1_spin": 17181.2,
+        "prop_2_spin": -17356.5,
+        "prop_3_spin": 17268.7,
+        "prop_4_spin": -17116.5,
+        "prop_5_spin": 16958.7,
+        "prop_6_spin": -17031.6
+      },
+      "pos": [
+        0.0306,
+        0.0173,
+        2.548
+      ],
+      "quat": [
+        0.00057,
+        0.00033,
+        0.71412,
+        0.70002
+      ]
+    },
+    {
+      "t": 30.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 44.529,
+        "leg_r": 44.529,
+        "gimbal_roll": 0.368,
+        "gimbal_pitch": -0.304,
+        "prop_1_spin": 17299.2,
+        "prop_2_spin": -17475.6,
+        "prop_3_spin": 17387.4,
+        "prop_4_spin": -17234.0,
+        "prop_5_spin": 17075.3,
+        "prop_6_spin": -17148.5
+      },
+      "pos": [
+        0.0294,
+        0.0174,
+        2.4431
+      ],
+      "quat": [
+        0.00051,
+        0.00036,
+        0.7142,
+        0.69994
+      ]
+    },
+    {
+      "t": 30.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 47.502,
+        "leg_r": 47.502,
+        "gimbal_roll": 0.379,
+        "gimbal_pitch": -0.295,
+        "prop_1_spin": 17417.7,
+        "prop_2_spin": -17594.5,
+        "prop_3_spin": 17506.3,
+        "prop_4_spin": -17351.3,
+        "prop_5_spin": 17192.2,
+        "prop_6_spin": -17265.3
+      },
+      "pos": [
+        0.0287,
+        0.0174,
+        2.3319
+      ],
+      "quat": [
+        0.00041,
+        0.00037,
+        0.71425,
+        0.69989
+      ]
+    },
+    {
+      "t": 30.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 50.475,
+        "leg_r": 50.476,
+        "gimbal_roll": 0.395,
+        "gimbal_pitch": -0.295,
+        "prop_1_spin": 17536.1,
+        "prop_2_spin": -17714.0,
+        "prop_3_spin": 17625.3,
+        "prop_4_spin": -17469.1,
+        "prop_5_spin": 17309.1,
+        "prop_6_spin": -17382.6
+      },
+      "pos": [
+        0.0285,
+        0.0174,
+        2.2149
+      ],
+      "quat": [
+        0.00033,
+        0.00023,
+        0.71426,
+        0.69988
+      ]
+    },
+    {
+      "t": 30.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 53.448,
+        "leg_r": 53.448,
+        "gimbal_roll": 0.414,
+        "gimbal_pitch": -0.303,
+        "prop_1_spin": 17654.9,
+        "prop_2_spin": -17834.0,
+        "prop_3_spin": 17744.6,
+        "prop_4_spin": -17587.5,
+        "prop_5_spin": 17426.4,
+        "prop_6_spin": -17500.4
+      },
+      "pos": [
+        0.0285,
+        0.0173,
+        2.0933
+      ],
+      "quat": [
+        0.00021,
+        0.0001,
+        0.7143,
+        0.69984
+      ]
+    },
+    {
+      "t": 30.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 56.418,
+        "leg_r": 56.418,
+        "gimbal_roll": 0.424,
+        "gimbal_pitch": -0.292,
+        "prop_1_spin": 17773.6,
+        "prop_2_spin": -17954.0,
+        "prop_3_spin": 17863.9,
+        "prop_4_spin": -17705.9,
+        "prop_5_spin": 17543.6,
+        "prop_6_spin": -17618.3
+      },
+      "pos": [
+        0.0287,
+        0.0173,
+        1.9679
+      ],
+      "quat": [
+        6e-05,
+        9e-05,
+        0.71438,
+        0.69976
+      ]
+    },
+    {
+      "t": 31.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 59.388,
+        "leg_r": 59.388,
+        "gimbal_roll": 0.432,
+        "gimbal_pitch": -0.295,
+        "prop_1_spin": 17893.2,
+        "prop_2_spin": -18073.6,
+        "prop_3_spin": 17984.0,
+        "prop_4_spin": -17823.8,
+        "prop_5_spin": 17661.6,
+        "prop_6_spin": -17735.8
+      },
+      "pos": [
+        0.029,
+        0.0172,
+        1.8393
+      ],
+      "quat": [
+        -0.0,
+        9e-05,
+        0.71442,
+        0.69971
+      ]
+    },
+    {
+      "t": 31.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 62.357,
+        "leg_r": 62.357,
+        "gimbal_roll": 0.428,
+        "gimbal_pitch": -0.293,
+        "prop_1_spin": 18012.1,
+        "prop_2_spin": -18194.1,
+        "prop_3_spin": 18103.5,
+        "prop_4_spin": -17942.7,
+        "prop_5_spin": 17779.0,
+        "prop_6_spin": -17854.1
+      },
+      "pos": [
+        0.0293,
+        0.0171,
+        1.7078
+      ],
+      "quat": [
+        -4e-05,
+        0.0001,
+        0.71445,
+        0.69969
+      ]
+    },
+    {
+      "t": 31.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 65.326,
+        "leg_r": 65.326,
+        "gimbal_roll": 0.435,
+        "gimbal_pitch": -0.298,
+        "prop_1_spin": 18131.7,
+        "prop_2_spin": -18314.7,
+        "prop_3_spin": 18223.6,
+        "prop_4_spin": -18061.6,
+        "prop_5_spin": 17897.1,
+        "prop_6_spin": -17972.5
+      },
+      "pos": [
+        0.0296,
+        0.0172,
+        1.5742
+      ],
+      "quat": [
+        -0.00011,
+        2e-05,
+        0.71452,
+        0.69961
+      ]
+    },
+    {
+      "t": 31.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 68.294,
+        "leg_r": 68.294,
+        "gimbal_roll": 0.438,
+        "gimbal_pitch": -0.302,
+        "prop_1_spin": 18251.9,
+        "prop_2_spin": -18435.7,
+        "prop_3_spin": 18344.3,
+        "prop_4_spin": -18180.9,
+        "prop_5_spin": 18015.7,
+        "prop_6_spin": -18091.3
+      },
+      "pos": [
+        0.03,
+        0.0173,
+        1.4399
+      ],
+      "quat": [
+        -0.00019,
+        -5e-05,
+        0.71458,
+        0.69955
+      ]
+    },
+    {
+      "t": 31.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 71.261,
+        "leg_r": 71.26,
+        "gimbal_roll": 0.439,
+        "gimbal_pitch": -0.302,
+        "prop_1_spin": 18372.5,
+        "prop_2_spin": -18557.1,
+        "prop_3_spin": 18465.4,
+        "prop_4_spin": -18300.7,
+        "prop_5_spin": 18134.7,
+        "prop_6_spin": -18210.5
+      },
+      "pos": [
+        0.0301,
+        0.0175,
+        1.3067
+      ],
+      "quat": [
+        -0.00023,
+        -0.00011,
+        0.71463,
+        0.6995
+      ]
+    },
+    {
+      "t": 32.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 74.227,
+        "leg_r": 74.226,
+        "gimbal_roll": 0.436,
+        "gimbal_pitch": -0.31,
+        "prop_1_spin": 18493.1,
+        "prop_2_spin": -18678.7,
+        "prop_3_spin": 18586.6,
+        "prop_4_spin": -18420.6,
+        "prop_5_spin": 18253.8,
+        "prop_6_spin": -18329.9
+      },
+      "pos": [
+        0.0301,
+        0.0177,
+        1.175
+      ],
+      "quat": [
+        -0.00019,
+        -0.00015,
+        0.71468,
+        0.69945
+      ]
+    },
+    {
+      "t": 32.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.008,
+        "leg_r": 75.008,
+        "gimbal_roll": 0.423,
+        "gimbal_pitch": -0.319,
+        "prop_1_spin": 18614.0,
+        "prop_2_spin": -18800.7,
+        "prop_3_spin": 18708.0,
+        "prop_4_spin": -18540.9,
+        "prop_5_spin": 18373.2,
+        "prop_6_spin": -18449.7
+      },
+      "pos": [
+        0.0299,
+        0.018,
+        1.0457
+      ],
+      "quat": [
+        -9e-05,
+        -9e-05,
+        0.71475,
+        0.69938
+      ]
+    },
+    {
+      "t": 32.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.41,
+        "gimbal_pitch": -0.323,
+        "prop_1_spin": 18735.4,
+        "prop_2_spin": -18922.9,
+        "prop_3_spin": 18829.9,
+        "prop_4_spin": -18661.4,
+        "prop_5_spin": 18493.0,
+        "prop_6_spin": -18569.7
+      },
+      "pos": [
+        0.0296,
+        0.0183,
+        0.9201
+      ],
+      "quat": [
+        -8e-05,
+        -3e-05,
+        0.71484,
+        0.69928
+      ]
+    },
+    {
+      "t": 32.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.418,
+        "gimbal_pitch": -0.317,
+        "prop_1_spin": 18857.1,
+        "prop_2_spin": -19044.7,
+        "prop_3_spin": 18952.2,
+        "prop_4_spin": -18781.6,
+        "prop_5_spin": 18613.2,
+        "prop_6_spin": -18689.4
+      },
+      "pos": [
+        0.0293,
+        0.0186,
+        0.7984
+      ],
+      "quat": [
+        -0.00016,
+        -6e-05,
+        0.71486,
+        0.69926
+      ]
+    },
+    {
+      "t": 32.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.409,
+        "gimbal_pitch": -0.323,
+        "prop_1_spin": 18978.4,
+        "prop_2_spin": -19167.7,
+        "prop_3_spin": 19074.1,
+        "prop_4_spin": -18902.9,
+        "prop_5_spin": 18732.9,
+        "prop_6_spin": -18810.1
+      },
+      "pos": [
+        0.0288,
+        0.0189,
+        0.6812
+      ],
+      "quat": [
+        -5e-05,
+        1e-05,
+        0.71488,
+        0.69925
+      ]
+    },
+    {
+      "t": 33.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.399,
+        "gimbal_pitch": -0.327,
+        "prop_1_spin": 19100.4,
+        "prop_2_spin": -19290.8,
+        "prop_3_spin": 19196.6,
+        "prop_4_spin": -19024.3,
+        "prop_5_spin": 18853.3,
+        "prop_6_spin": -18931.0
+      },
+      "pos": [
+        0.0283,
+        0.0193,
+        0.5698
+      ],
+      "quat": [
+        6e-05,
+        4e-05,
+        0.71496,
+        0.69917
+      ]
+    },
+    {
+      "t": 33.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.403,
+        "gimbal_pitch": -0.335,
+        "prop_1_spin": 19223.2,
+        "prop_2_spin": -19414.2,
+        "prop_3_spin": 19319.9,
+        "prop_4_spin": -19146.0,
+        "prop_5_spin": 18974.5,
+        "prop_6_spin": -19052.2
+      },
+      "pos": [
+        0.0279,
+        0.0197,
+        0.4654
+      ],
+      "quat": [
+        4e-05,
+        1e-05,
+        0.71501,
+        0.69911
+      ]
+    },
+    {
+      "t": 33.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.405,
+        "gimbal_pitch": -0.332,
+        "prop_1_spin": 19345.8,
+        "prop_2_spin": -19537.9,
+        "prop_3_spin": 19443.0,
+        "prop_4_spin": -19268.0,
+        "prop_5_spin": 19095.5,
+        "prop_6_spin": -19173.7
+      },
+      "pos": [
+        0.0275,
+        0.02,
+        0.3691
+      ],
+      "quat": [
+        9e-05,
+        2e-05,
+        0.71505,
+        0.69907
+      ]
+    },
+    {
+      "t": 33.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.392,
+        "gimbal_pitch": -0.338,
+        "prop_1_spin": 19468.6,
+        "prop_2_spin": -19661.7,
+        "prop_3_spin": 19566.5,
+        "prop_4_spin": -19390.1,
+        "prop_5_spin": 19216.9,
+        "prop_6_spin": -19295.2
+      },
+      "pos": [
+        0.0271,
+        0.0203,
+        0.2814
+      ],
+      "quat": [
+        0.0002,
+        3e-05,
+        0.71511,
+        0.69901
+      ]
+    },
+    {
+      "t": 33.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.406,
+        "gimbal_pitch": -0.336,
+        "prop_1_spin": 19591.8,
+        "prop_2_spin": -19785.8,
+        "prop_3_spin": 19690.2,
+        "prop_4_spin": -19512.5,
+        "prop_5_spin": 19338.4,
+        "prop_6_spin": -19417.1
+      },
+      "pos": [
+        0.0269,
+        0.0206,
+        0.2026
+      ],
+      "quat": [
+        0.00012,
+        -1e-05,
+        0.71518,
+        0.69894
+      ]
+    },
+    {
+      "t": 34.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 75.007,
+        "gimbal_roll": 0.409,
+        "gimbal_pitch": -0.329,
+        "prop_1_spin": 19715.3,
+        "prop_2_spin": -19910.2,
+        "prop_3_spin": 19814.3,
+        "prop_4_spin": -19635.2,
+        "prop_5_spin": 19460.4,
+        "prop_6_spin": -19539.3
+      },
+      "pos": [
+        0.0267,
+        0.0207,
+        0.1338
+      ],
+      "quat": [
+        0.00011,
+        3e-05,
+        0.71522,
+        0.6989
+      ]
+    },
+    {
+      "t": 34.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.009,
+        "leg_r": 74.936,
+        "gimbal_roll": 1.103,
+        "gimbal_pitch": -0.293,
+        "prop_1_spin": 19837.2,
+        "prop_2_spin": -20031.7,
+        "prop_3_spin": 19936.5,
+        "prop_4_spin": -19750.3,
+        "prop_5_spin": 19576.2,
+        "prop_6_spin": -19654.1
+      },
+      "pos": [
+        0.0126,
+        0.02,
+        0.1197
+      ],
+      "quat": [
+        -0.0058,
+        -0.00604,
+        0.71543,
+        0.69863
+      ]
+    },
+    {
+      "t": 34.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.004,
+        "leg_r": 73.401,
+        "gimbal_roll": 1.986,
+        "gimbal_pitch": -0.328,
+        "prop_1_spin": 19955.3,
+        "prop_2_spin": -20152.0,
+        "prop_3_spin": 20054.6,
+        "prop_4_spin": -19859.2,
+        "prop_5_spin": 19683.7,
+        "prop_6_spin": -19763.1
+      },
+      "pos": [
+        -0.0061,
+        0.0196,
+        0.1147
+      ],
+      "quat": [
+        -0.01106,
+        -0.01136,
+        0.7153,
+        0.69863
+      ]
+    },
+    {
+      "t": 34.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.068,
+        "leg_r": 74.133,
+        "gimbal_roll": 3.678,
+        "gimbal_pitch": -0.364,
+        "prop_1_spin": 20073.8,
+        "prop_2_spin": -20280.0,
+        "prop_3_spin": 20172.7,
+        "prop_4_spin": -19967.8,
+        "prop_5_spin": 19784.1,
+        "prop_6_spin": -19872.4
+      },
+      "pos": [
+        -0.0231,
+        0.0194,
+        0.1116
+      ],
+      "quat": [
+        -0.02016,
+        -0.02048,
+        0.71494,
+        0.6986
+      ]
+    },
+    {
+      "t": 34.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.002,
+        "leg_r": 72.767,
+        "gimbal_roll": 2.834,
+        "gimbal_pitch": -0.319,
+        "prop_1_spin": 20190.6,
+        "prop_2_spin": -20404.7,
+        "prop_3_spin": 20289.2,
+        "prop_4_spin": -20076.5,
+        "prop_5_spin": 19886.0,
+        "prop_6_spin": -19981.6
+      },
+      "pos": [
+        -0.0396,
+        0.0196,
+        0.1124
+      ],
+      "quat": [
+        -0.01319,
+        -0.01351,
+        0.71525,
+        0.69861
+      ]
+    },
+    {
+      "t": 35.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.059,
+        "leg_r": 73.905,
+        "gimbal_roll": 3.489,
+        "gimbal_pitch": -0.347,
+        "prop_1_spin": 20311.0,
+        "prop_2_spin": -20527.9,
+        "prop_3_spin": 20409.1,
+        "prop_4_spin": -20181.9,
+        "prop_5_spin": 19989.7,
+        "prop_6_spin": -20087.9
+      },
+      "pos": [
+        -0.0546,
+        0.0196,
+        0.1112
+      ],
+      "quat": [
+        -0.01961,
+        -0.01998,
+        0.71523,
+        0.69833
+      ]
+    },
+    {
+      "t": 35.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.003,
+        "leg_r": 72.651,
+        "gimbal_roll": 3.003,
+        "gimbal_pitch": -0.32,
+        "prop_1_spin": 20427.9,
+        "prop_2_spin": -20653.0,
+        "prop_3_spin": 20525.6,
+        "prop_4_spin": -20290.0,
+        "prop_5_spin": 20090.7,
+        "prop_6_spin": -20196.5
+      },
+      "pos": [
+        -0.0691,
+        0.0195,
+        0.1113
+      ],
+      "quat": [
+        -0.01486,
+        -0.01524,
+        0.71523,
+        0.69856
+      ]
+    },
+    {
+      "t": 35.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.017,
+        "leg_r": 73.801,
+        "gimbal_roll": 3.27,
+        "gimbal_pitch": -0.31,
+        "prop_1_spin": 20547.1,
+        "prop_2_spin": -20778.1,
+        "prop_3_spin": 20644.4,
+        "prop_4_spin": -20396.3,
+        "prop_5_spin": 20192.4,
+        "prop_6_spin": -20303.6
+      },
+      "pos": [
+        -0.0818,
+        0.0195,
+        0.1117
+      ],
+      "quat": [
+        -0.01826,
+        -0.0187,
+        0.71529,
+        0.69834
+      ]
+    },
+    {
+      "t": 35.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.003,
+        "leg_r": 72.609,
+        "gimbal_roll": 2.978,
+        "gimbal_pitch": -0.32,
+        "prop_1_spin": 20666.0,
+        "prop_2_spin": -20901.6,
+        "prop_3_spin": 20762.9,
+        "prop_4_spin": -20503.1,
+        "prop_5_spin": 20295.7,
+        "prop_6_spin": -20411.0
+      },
+      "pos": [
+        -0.0952,
+        0.0196,
+        0.1105
+      ],
+      "quat": [
+        -0.01619,
+        -0.01666,
+        0.71542,
+        0.69831
+      ]
+    },
+    {
+      "t": 35.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 73.224,
+        "gimbal_roll": 3.155,
+        "gimbal_pitch": -0.301,
+        "prop_1_spin": 20785.2,
+        "prop_2_spin": -21027.0,
+        "prop_3_spin": 20881.5,
+        "prop_4_spin": -20609.1,
+        "prop_5_spin": 20396.8,
+        "prop_6_spin": -20517.8
+      },
+      "pos": [
+        -0.1065,
+        0.0196,
+        0.1114
+      ],
+      "quat": [
+        -0.01671,
+        -0.01718,
+        0.71542,
+        0.69829
+      ]
+    },
+    {
+      "t": 36.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.048,
+        "leg_r": 73.167,
+        "gimbal_roll": 3.267,
+        "gimbal_pitch": -0.346,
+        "prop_1_spin": 20904.3,
+        "prop_2_spin": -21151.6,
+        "prop_3_spin": 21000.1,
+        "prop_4_spin": -20715.8,
+        "prop_5_spin": 20499.1,
+        "prop_6_spin": -20625.3
+      },
+      "pos": [
+        -0.118,
+        0.0196,
+        0.1104
+      ],
+      "quat": [
+        -0.0185,
+        -0.01893,
+        0.71552,
+        0.69809
+      ],
+      "label": "Landed"
+    },
+    {
+      "t": 36.2,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.003,
+        "leg_r": 72.63,
+        "gimbal_roll": 3.124,
+        "gimbal_pitch": -0.31,
+        "prop_1_spin": 21023.8,
+        "prop_2_spin": -21276.1,
+        "prop_3_spin": 21119.2,
+        "prop_4_spin": -20821.7,
+        "prop_5_spin": 20601.4,
+        "prop_6_spin": -20732.0
+      },
+      "pos": [
+        -0.1287,
+        0.0197,
+        0.1106
+      ],
+      "quat": [
+        -0.01595,
+        -0.01639,
+        0.71569,
+        0.69804
+      ]
+    },
+    {
+      "t": 36.4,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.011,
+        "leg_r": 73.322,
+        "gimbal_roll": 3.175,
+        "gimbal_pitch": -0.29,
+        "prop_1_spin": 21143.5,
+        "prop_2_spin": -21401.2,
+        "prop_3_spin": 21238.2,
+        "prop_4_spin": -20927.5,
+        "prop_5_spin": 20702.9,
+        "prop_6_spin": -20838.7
+      },
+      "pos": [
+        -0.1384,
+        0.0198,
+        0.1111
+      ],
+      "quat": [
+        -0.01772,
+        -0.01816,
+        0.7157,
+        0.69795
+      ]
+    },
+    {
+      "t": 36.6,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.036,
+        "leg_r": 72.785,
+        "gimbal_roll": 3.234,
+        "gimbal_pitch": -0.325,
+        "prop_1_spin": 21262.5,
+        "prop_2_spin": -21526.2,
+        "prop_3_spin": 21356.7,
+        "prop_4_spin": -21033.9,
+        "prop_5_spin": 20804.6,
+        "prop_6_spin": -20945.9
+      },
+      "pos": [
+        -0.1483,
+        0.0197,
+        0.1099
+      ],
+      "quat": [
+        -0.01788,
+        -0.01833,
+        0.71568,
+        0.69796
+      ]
+    },
+    {
+      "t": 36.8,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.004,
+        "leg_r": 72.585,
+        "gimbal_roll": 3.217,
+        "gimbal_pitch": -0.306,
+        "prop_1_spin": 21380.2,
+        "prop_2_spin": -21653.0,
+        "prop_3_spin": 21473.7,
+        "prop_4_spin": -21141.3,
+        "prop_5_spin": 20904.0,
+        "prop_6_spin": -21054.1
+      },
+      "pos": [
+        -0.1568,
+        0.0196,
+        0.1102
+      ],
+      "quat": [
+        -0.01668,
+        -0.01705,
+        0.71567,
+        0.69803
+      ]
+    },
+    {
+      "t": 37.0,
+      "ease": "linear",
+      "joints": {
+        "leg_l": 75.007,
+        "leg_r": 72.985,
+        "gimbal_roll": 3.162,
+        "gimbal_pitch": -0.295,
+        "prop_1_spin": 21498.9,
+        "prop_2_spin": -21779.7,
+        "prop_3_spin": 21591.9,
+        "prop_4_spin": -21248.2,
+        "prop_5_spin": 21004.3,
+        "prop_6_spin": -21161.9
+      },
+      "pos": [
+        -0.1647,
+        0.0196,
+        0.1107
+      ],
+      "quat": [
+        -0.01714,
+        -0.0176,
+        0.71576,
+        0.69792
+      ]
+    }
+  ]
+}

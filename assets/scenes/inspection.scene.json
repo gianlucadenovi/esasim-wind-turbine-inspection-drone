@@ -1,0 +1,80 @@
+{
+  "format": "esasim.scene/2",
+  "title": "Wind turbine inspection · Northumberlandia",
+  "units": "m",
+  "up": "z",
+  "renderer": { "far": 9000 },
+  "scripts": ["scenes/inspection.js"],
+  "data": { "events": "event", "smooth": 0.25, "delay": 0.5 },
+  "environment": {
+    "sky": "day",
+    "time": "14:30",
+    "fog": { "color": "#c6d2dd", "near": 1800, "far": 11000 },
+    "ground": { "type": "none" }
+  },
+  "lights": [
+    { "type": "sun", "intensity": 3.0, "shadows": true },
+    { "type": "ambient", "color": "#d6e2ef", "intensity": 0.35 }
+  ],
+  "models": [
+    { "id": "fields", "shape": "plane", "size": [12000, 12000], "color": "#86894a", "position": [0, 0, -25.35] },
+    { "id": "terrain_far", "model": "models/terrain-far.glb", "position": [0, 0, 0] },
+    { "id": "terrain_near", "model": "models/terrain-near.glb", "position": [0, 0, 0] },
+    { "id": "plinth", "shape": "cylinder", "radius": 3.4, "height": 1.55, "color": "#9e9b94", "position": [0, 0, -0.43] },
+    { "id": "turbine", "model": "wind_turbine_692872780.preview.glb", "position": [0, 0, 0], "rotation": [0, 0, 180] },
+    { "id": "drone", "model": "hexa_xt2_333380157.preview.glb", "position": "@drone.pos", "rotation": "@drone.quat",
+      "parts": {
+        "base_link": { "position": [0, 0, 0] },
+        "prop_1": { "rotation": [0, 0, "@drone.prop"] },
+        "prop_2": { "rotation": [0, 0, "@drone.prop_r"] },
+        "prop_3": { "rotation": [0, 0, "@drone.prop"] },
+        "prop_4": { "rotation": [0, 0, "@drone.prop_r"] },
+        "prop_5": { "rotation": [0, 0, "@drone.prop"] },
+        "prop_6": { "rotation": [0, 0, "@drone.prop_r"] },
+        "leg_l": { "rotation": ["@drone.gear_l", 0, 0] },
+        "leg_r": { "rotation": ["@drone.gear_r", 0, 0] },
+        "gimbal_pitch": { "rotation": [0, "@drone.tilt", 0] }
+      },
+      "trail": { "length": 40, "color": "#5c8dff" } },
+    { "id": "gimbal", "shape": "sphere", "radius": 0.02, "color": "#111111", "position": "@cam.pos", "rotation": "@cam.quat", "visible": false },
+    { "each": "@findings.items", "id": "finding-{id}", "shape": "sphere", "radius": 0.35, "color": "@item.color",
+      "opacity": 0.8, "position": "@item.pos", "label": "{@item.label}" }
+  ],
+  "cameras": [
+    { "id": "chase", "type": "follow", "target": "drone", "offset": [-7, 0, 2.5], "lag": 0.4 },
+    { "id": "gimbal", "type": "attached", "parent": "gimbal", "position": [0.05, 0, 0], "look": [1, 0, 0], "fov": 32 },
+    { "id": "orbit", "type": "orbit", "target": "drone", "distance": 18 },
+    { "id": "tracking", "type": "tracking", "position": [-200, -150, -10], "target": "drone", "zoom": "auto" },
+    { "id": "overview", "type": "orbit", "target": "turbine", "distance": 220 }
+  ],
+  "start": "chase",
+  "effects": [
+    { "type": "wind", "rate": { "bind": "@drone.wind", "map": [0, 16], "to": [0, 1] } }
+  ],
+  "sounds": [
+    { "synth": "rotor", "parent": "drone", "rate": "@drone.rpm" },
+    { "synth": "wind", "volume": { "bind": "@drone.wind_speed", "map": [0, 20], "to": [0, 0.6] } }
+  ],
+  "overlay": [
+    { "type": "text", "at": "top", "text": "{@drone.pass}", "size": "large" },
+    { "type": "tiles", "at": "left", "items": [
+      { "label": "Wind", "value": "@drone.wind_speed", "unit": "m/s", "format": "0.0" },
+      { "label": "Off its track", "value": "@drone.err", "unit": "m", "format": "0.00" },
+      { "label": "Battery", "value": "@drone.battery", "unit": "%", "format": "0" },
+      { "label": "Route done", "value": "@drone.done_pct", "unit": "%", "format": "0" },
+      { "label": "To the surface", "value": "@cam.dist", "unit": "m", "format": "0.0" },
+      { "label": "Zoom", "value": "@cam.zoom", "unit": "x", "format": "0.0" },
+      { "label": "Detail", "value": "@cam.gsd_mm", "unit": "mm/px", "format": "0.0" },
+      { "label": "Surface inspected", "value": "@coverage.seen_pct", "unit": "%", "format": "0" },
+      { "label": "Photos", "value": "@mission.photos", "format": "0" },
+      { "label": "Defects found", "value": "@mission.found", "format": "0" },
+      { "label": "False alarms", "value": "@mission.false_alarms", "format": "0" }
+    ] },
+    { "type": "events", "at": "top-right" }
+  ],
+  "controls": [
+    { "type": "slider", "name": "wind", "min": 0, "max": 16, "value": 9, "label": "Wind (m/s)" },
+    { "type": "toggle", "name": "coverage", "label": "Inspection colours", "value": true },
+    { "type": "button", "label": "Finish", "send": "finish" }
+  ]
+}

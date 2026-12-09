@@ -1,0 +1,49 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 212
+    },
+    "name": "Maintenance · Probe the marketplace models",
+    "description": "Scratch: geometry, UVs, textures and node names of the turbine and the hexacopter.",
+    "published_version": 1,
+    "updated": "2026-12-09 03:41:19",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -300,
+                "y": 0,
+                "params": {
+                    "files": "assets/wind_turbine*, assets/hexa_xt2*"
+                },
+                "title": "Turbine and hexacopter files"
+            },
+            {
+                "id": "probe",
+                "type": "ws-turbine-and-drone-probe-scratch",
+                "x": 100,
+                "y": 0,
+                "params": [],
+                "title": "Probe"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>probe.in",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "probe",
+                    "port": "in"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

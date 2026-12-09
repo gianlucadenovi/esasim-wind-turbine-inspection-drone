@@ -1,0 +1,335 @@
+{
+    "id": "ws-wind-turbine-inspection-drone",
+    "version": "1",
+    "name": "Wind turbine inspection drone",
+    "category": "Simulation",
+    "icon": "wind",
+    "side": "backend",
+    "customizable": true,
+    "summary": "An onshore turbine on Northumberlandia and an M600-class hexacopter with a Zenmuse XT2: make the 3D models, learn to fly the six rotors and hold station in gusty shifting wind (PPO), learn to see crac",
+    "help": "Mode picks the job. Make the 3D models: models/turbine.glb and models/drone.glb (keep them in the assets folder models). Learn to hold station: the hexacopter as a rigid body with six rotors, gravity and wind; the policy sets the six thrusts 50 times a second. PPO on thousands of drones at once (GPU or CPU), warm-started by imitating a hand-written cascade autopilot, tested against it per wind band; then one tower pass flown live in 12 m/s. Learn to see defects: renders photos of many turbines as a real camera takes them (haze, distortion, vignetting, blur, noise, JPEG) with exact labels, fine-tunes YOLO and shows it on turbines it never saw. Turbine: wire the marketplace turbine (project assets wind_turbine*) to Turbine; its surfaces are measured on the mesh, and each run paints its damage onto patches of the turbine's own texture. Inspect the turbine: flies the plan (4 tower passes, the nacelle, 4 passes per blade) with the policy wired to Policy, takes a photo every 2.5 m, runs the detector wired to Detector, places each finding in 3D and writes the report. Telemetry: drone, cam (gimbal pose), findings, photo, mission, train, event. Controls (channel control): wind, finish.",
+    "inputs": [
+        {
+            "id": "policy",
+            "label": "Policy",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ],
+            "help": "hold-policy.pt from Learn to hold station (to continue it, or to fly the inspection)"
+        },
+        {
+            "id": "detector",
+            "label": "Detector",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt"
+            ],
+            "help": "defect-detector.pt from Learn to see defects"
+        },
+        {
+            "id": "terrain",
+            "label": "Terrain",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "glb"
+            ],
+            "help": "terrain-near.glb and terrain-far.glb (the site, in the assets folder models): the camera sees them, the flight plan keeps clear of them"
+        },
+        {
+            "id": "turbine",
+            "label": "Turbine",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "help": "The marketplace turbine: wind_turbine*.xml with its meshes and textures (project assets wind_turbine*). Without it, the parametric turbine."
+        }
+    ],
+    "outputs": [
+        {
+            "id": "models",
+            "label": "3D models",
+            "type": "files",
+            "formats": [
+                "glb",
+                "json"
+            ],
+            "help": "turbine.glb, drone.glb, turbine-defects.json"
+        },
+        {
+            "id": "policy",
+            "label": "Policy",
+            "type": "files",
+            "formats": [
+                "pt"
+            ],
+            "help": "hold-policy.pt"
+        },
+        {
+            "id": "detector",
+            "label": "Detector",
+            "type": "files",
+            "formats": [
+                "pt"
+            ],
+            "help": "defect-detector.pt (YOLO)"
+        },
+        {
+            "id": "curve",
+            "label": "Learning curve",
+            "type": "table",
+            "formats": [
+                "csv"
+            ]
+        },
+        {
+            "id": "test",
+            "label": "Hold test",
+            "type": "table",
+            "formats": [
+                "csv"
+            ],
+            "help": "Policy against the hand-written controller, per wind band"
+        },
+        {
+            "id": "examples",
+            "label": "Detector examples",
+            "type": "files",
+            "formats": [
+                "jpg"
+            ]
+        },
+        {
+            "id": "photos",
+            "label": "Inspection photos",
+            "type": "files",
+            "formats": [
+                "jpg"
+            ]
+        },
+        {
+            "id": "findings",
+            "label": "Findings",
+            "type": "table",
+            "formats": [
+                "csv"
+            ]
+        },
+        {
+            "id": "report",
+            "label": "Report",
+            "type": "text",
+            "formats": [
+                "md"
+            ]
+        },
+        {
+            "id": "metrics",
+            "label": "Numbers",
+            "type": "metrics",
+            "formats": [
+                "json"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "mode",
+            "label": "Mode",
+            "type": "select",
+            "default": "Inspect the turbine",
+            "options": [
+                "Inspect the turbine",
+                "Learn to hold station",
+                "Learn to see defects",
+                "Make the 3D models"
+            ]
+        },
+        {
+            "key": "wind",
+            "label": "Wind (m/s)",
+            "type": "number",
+            "default": 9,
+            "min": 0,
+            "max": 16,
+            "help": "Inspect: the mean wind; gusts, turbulence and sudden shifts come with it"
+        },
+        {
+            "key": "speed",
+            "label": "Speed (x real time)",
+            "type": "number",
+            "default": 2,
+            "min": 0.25,
+            "max": 20,
+            "help": "Inspect: how fast the flight plays; the photos may slow it"
+        },
+        {
+            "key": "parts",
+            "label": "Inspect",
+            "type": "select",
+            "default": "Everything",
+            "options": [
+                "Everything",
+                "Tower and nacelle",
+                "Blades"
+            ]
+        },
+        {
+            "key": "detail_mm",
+            "label": "Camera: detail to zoom for (mm per pixel)",
+            "type": "number",
+            "default": 4,
+            "min": 1,
+            "max": 20,
+            "help": "The zoom is set for this detail on the surface at the distance the drone really is (the wind moves it): it compensates the distance, up to its end (x1 to about x8.5)"
+        },
+        {
+            "key": "gsd_max_mm",
+            "label": "Counts as inspected at (mm per pixel) or finer",
+            "type": "number",
+            "default": 6,
+            "min": 1,
+            "max": 30,
+            "help": "A patch of surface turns green or red only if a sharp photo saw it this fine: the detail there depends on its distance, the zoom and how slanted it is to the camera"
+        },
+        {
+            "key": "min_dist",
+            "label": "Closest a photo counts (m)",
+            "type": "number",
+            "default": 4,
+            "min": 1,
+            "max": 30
+        },
+        {
+            "key": "max_dist",
+            "label": "Farthest a photo counts (m)",
+            "type": "number",
+            "default": 20,
+            "min": 3,
+            "max": 100
+        },
+        {
+            "key": "blur_max_px",
+            "label": "Sharp enough: shake at most (px)",
+            "type": "number",
+            "default": 3,
+            "min": 0.5,
+            "max": 20,
+            "help": "The drone's shake blurs the photo more with more zoom and more wind; blurrier photos are kept but not counted"
+        },
+        {
+            "key": "photo_every",
+            "label": "A photo every (m)",
+            "type": "number",
+            "default": 2,
+            "min": 0.5,
+            "max": 20
+        },
+        {
+            "key": "confidence",
+            "label": "Detector confidence",
+            "type": "number",
+            "default": 0.35,
+            "min": 0.01,
+            "max": 0.95
+        },
+        {
+            "key": "minutes",
+            "label": "Learning minutes",
+            "type": "number",
+            "default": 20,
+            "min": 0.2,
+            "max": 600,
+            "help": "Learn to hold station"
+        },
+        {
+            "key": "drones",
+            "label": "Drones learning at once",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 65536,
+            "help": "0: 4,096 on a GPU, 512 on a CPU"
+        },
+        {
+            "key": "start",
+            "label": "Training",
+            "type": "select",
+            "default": "Continue",
+            "options": [
+                "Continue",
+                "Start over"
+            ],
+            "help": "Continue from the policy wired in, if any"
+        },
+        {
+            "key": "show_flight",
+            "label": "Fly a tower pass after learning",
+            "type": "bool",
+            "default": true
+        },
+        {
+            "key": "images",
+            "label": "Photos to render",
+            "type": "number",
+            "default": 1200,
+            "min": 20,
+            "max": 50000,
+            "help": "Learn to see defects"
+        },
+        {
+            "key": "turbines",
+            "label": "Turbines",
+            "type": "number",
+            "default": 12,
+            "min": 2,
+            "max": 500,
+            "help": "Each with its own defects; the last 15 % are kept for testing"
+        },
+        {
+            "key": "epochs",
+            "label": "Epochs",
+            "type": "number",
+            "default": 40,
+            "min": 1,
+            "max": 500
+        },
+        {
+            "key": "imgsz",
+            "label": "Detector image size",
+            "type": "number",
+            "default": 960,
+            "min": 320,
+            "max": 1920
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 0,
+            "help": "Inspect: 0 = new defects and a new flight path every run; the report gives the seed it used, to fly that one again"
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "packages": [
+        "torch",
+        "mujoco>=3.2",
+        "trimesh",
+        "scipy",
+        "pillow",
+        "numpy",
+        "ultralytics"
+    ],
+    "esasim": {
+        "version": 23
+    }
+}

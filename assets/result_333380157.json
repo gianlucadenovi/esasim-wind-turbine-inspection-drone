@@ -1,0 +1,29 @@
+{
+  "mass_kg": 11.91,
+  "hover_thrust_n": [
+    19.74,
+    19.45,
+    19.84,
+    19.21,
+    19.51,
+    19.11
+  ],
+  "hover_thrust_kgf_per_rotor": 1.99,
+  "hover_share_of_max_pct": 39.0,
+  "hover_power_w": 1407.0,
+  "camera_tilt_error_deg_hover": 0.045,
+  "endurance_min_to_reserve": 35.5,
+  "voltage_at_reserve_v": 43.63,
+  "max_tilt_deg": 5.83,
+  "camera_tilt_error_deg_max": 2.746,
+  "gear_up_at_s": 9.57,
+  "gear_down_by_s": 31.99,
+  "touchdown_s": 33.97,
+  "final_position_m": [
+    -0.165,
+    0.02,
+    -0.013
+  ],
+  "battery_used_pct": 2.07,
+  "flight_s": 37.0
+}

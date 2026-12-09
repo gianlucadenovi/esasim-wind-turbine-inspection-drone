@@ -1,0 +1,20 @@
+{
+ "format": "esasim.robot-lab/1",
+ "id": "wind_turbine",
+ "title": "Wind turbine (kinematic)",
+ "kind": "fixed",
+ "model": "wind_turbine_692872780.xml",
+ "profile": "wind_turbine_692872780.profile.json",
+ "floating": false,
+ "joints": 5,
+ "origin": "wind_turbine.glb (project owner); mesh: \"Wind Turbine\" by Sket_h (https://sketchfab.com/skettch), CC BY 4.0",
+ "notes": [
+  "kinematic model: tower fixed to the ground; nacelle yaw, rotor spin and three blade pitches, each a servo; no aerodynamics, contacts off; masses only indicative (assumed)",
+  "mesh: \"Wind Turbine\" by Sket_h (https://sketchfab.com/skettch), CC BY 4.0: turned Z up, origin at the tower base, split into its moving parts (nacelle, hub, three blades), red bands painted grey, not reshaped, at its authored size",
+  "blades thinned to 55 % across the rotor plane from 7 m out (chord, twist and length unchanged); added: main shaft with flange from a bearing housing on the nacelle front into the hub; balcony door (0.75 x 1.8 m), roof hatch (0.8 m) and ladder on the nacelle; PBR texture maps (colour, normal, ORM; opacity for the grating and rust-streak decals) with small rust streaks and wear; steel door (0.72 x 1.68 m, sill 0.96 m) at the back of the tower foot (-x) and galvanised steel stairs (6 x 0.16 m rises, 0.72 m wide) with a 1.04 x 1.28 m landing and 0.8 m handrails",
+  "measured on the mesh: hub height 75.3 m, rotor diameter 67.6 m, tower 74.2 m (2.7 m across), rotor axis level (no tilt)",
+  "checked (MuJoCo): every joint moves through its range; the blades clear the tower by 1.6 m at worst over a full turn, any yaw and any pitch; yaw 90 deg, rotor 1.5 rad/s and pitch 80 deg reached and held",
+  "Robot Lab: no scenarios (kinematic model)"
+ ],
+ "curriculum": []
+}
