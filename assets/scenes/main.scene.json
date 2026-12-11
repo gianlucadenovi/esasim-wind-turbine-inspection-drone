@@ -167,7 +167,7 @@
     "leg_l": {
      "rotation": [
       {
-       "expr": "@drone.pos ? @drone.gear_l : -90"
+       "expr": "@drone.pos ? @drone.gear_l : -70"
       },
       0,
       0
@@ -176,7 +176,7 @@
     "leg_r": {
      "rotation": [
       {
-       "expr": "@drone.pos ? @drone.gear_r : 90"
+       "expr": "@drone.pos ? @drone.gear_r : 70"
       },
       0,
       0

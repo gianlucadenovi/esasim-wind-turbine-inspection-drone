@@ -7,8 +7,8 @@
     "name": "Wind turbine inspection drone",
     "description": "An inspection hexacopter learns to hold its position in gusty, shifting wind (PPO), a camera detector learns to find cracks, rust, leading-edge erosion and lightning damage on rendered photos (YOLO), then the drone inspects a whole onshore wind turbine (tower, nacelle and the three blades) live in 3D, with its findings, their photos and a report.",
     "type": "drones",
-    "cover": "c2",
-    "cover_file": "assets/cover.svg",
+    "cover": "upload",
+    "cover_file": "assets/cover.jpg",
     "readme": "README.md",
     "blueprints": [
         {
@@ -45,7 +45,7 @@
     "blocks": [
         {
             "id": "ws-wind-turbine-inspection-drone",
-            "version": 41,
+            "version": 42,
             "name": "Wind turbine inspection drone"
         },
         {

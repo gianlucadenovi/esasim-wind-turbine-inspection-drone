@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Wind turbine inspection drone (ws-wind-turbine-inspection-drone) · version 41 · worker block, Python: def run(ctx)
+# Wind turbine inspection drone (ws-wind-turbine-inspection-drone) · version 42 · worker block, Python: def run(ctx)
 # An onshore turbine on Northumberlandia and an M600-class hexacopter with a Zenmuse XT2: make the 3D models, learn to fly the six rotors and hold station in gusty shifting wind (PPO), learn to see crac
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-09
@@ -2582,7 +2582,7 @@ def mission_env(seed, wind_mps):
     return env
 
 
-def fly(W, act_fn, wind_mps=9.0, seed=7, photo_every_m=2.5, on_tick=None, on_photo=None, stop=None, controls=None, rth=None):
+def fly(W, act_fn, wind_mps=9.0, seed=7, photo_every_m=2.5, on_tick=None, on_photo=None, stop=None, controls=None, rth=None, yaw0=None):
     """flies the plan: the setpoint walks along it (slowing when the drone falls behind), the drone follows with
     act_fn; on_tick(state) every control step, on_photo(state, pos, look, rot) every photo_every_m along a pass"""
     import numpy as np
@@ -2667,10 +2667,12 @@ def fly(W, act_fn, wind_mps=9.0, seed=7, photo_every_m=2.5, on_tick=None, on_pho
         tgt = look if look is not None else next_look[min(i + 1, len(W) - 1)]
         h = np.asarray(tgt) - sp
         want = math.atan2(h[1], h[0]) if np.hypot(h[0], h[1]) > 0.8 else (yaw_sp if yaw_sp is not None else 0.0)
-        if yaw_sp is None:
-            yaw_sp = want
-            d.set_pose(0, torch.tensor(P[0], dtype=torch.float32), want)
+        if yaw_sp is None:                                 # facing as it stood on the ground; it turns from there, at the
+            yaw_sp = want if yaw0 is None else yaw0        # rate a heading can change, never in one jump
+            d.set_pose(0, torch.tensor(P[0], dtype=torch.float32), yaw_sp)
         dy = math.atan2(math.sin(want - yaw_sp), math.cos(want - yaw_sp))
+        if float(d.pos[0][2]) - float(P[0][2]) < 3.0 and t < 30.0:
+            dy = 0.0
         yaw_sp += max(-math.radians(45) * dtc, min(math.radians(45) * dtc, dy))
         env.sp[0] = torch.tensor(sp, dtype=torch.float32)
         env.sp_v[0] = torch.tensor(dirv * v, dtype=torch.float32)
@@ -3036,6 +3038,9 @@ def learn_see(ctx):
 
 
 # ── 3 · the inspection ───────────────────────────────────────────────────────────────────────────────────────────
+GEAR_DOWN = 70.0   # legs down: splayed 20 deg out from vertical, the same on the pad, at take-off and at landing
+
+
 def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=None, ctl=None, on_live=None, ground=None):
     """flies a plan with the drone and its gimbal camera streamed to the 3D view, paced to speed x real time"""
     Mi = __import__("part_mission")
@@ -3069,7 +3074,7 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
              "wind": round(wind, 1), "wind_vec": [round(wind, 2), 0.0, 0.0], "wind_speed": round(wind, 1), "wind_mean": round(wind, 1),
              "battery": round(last["bat"], 1), "part": "transfer", "pass": pname, "done_pct": 0.0 if not extra else 100.0,
              "p1": round(ang[0], 1), "p2": round(ang[1], 1), "p3": round(ang[2], 1), "p4": round(ang[3], 1), "p5": round(ang[4], 1), "p6": round(ang[5], 1),
-             "thrust": [0.0] * 6, "rpm": [round(rpm)] * 6, "rpm_mean": round(rpm), "gear_l": -90.0, "gear_r": 90.0, "tilt": 0.0, "landed": False}
+             "thrust": [0.0] * 6, "rpm": [round(rpm)] * 6, "rpm_mean": round(rpm), "gear_l": -GEAR_DOWN, "gear_r": GEAR_DOWN, "tilt": 0.0, "landed": False}
         d.update(extra or {})
         send_raw("drone", d)
         yaw = 2 * math.atan2(q[2], q[3])
@@ -3094,6 +3099,10 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
     # on the ground first, motors off: the crew's checks, then the motors start, idle, and spin up for the take-off
     # (in a thread: it holds the drone at take-off power until the simulation's first step is ready, so the views
     # never wait between the two)
+    # the drone stands facing where it will first look (the crew sets it down so): no turn on the pad
+    lk = next((w["look"] for w in W if w.get("look") is not None), None)
+    yaw0 = math.atan2(float(lk[1]) - p0[1], float(lk[0]) - p0[0]) if lk is not None else 0.0
+    q0 = [0.0, 0.0, math.sin(yaw0 / 2), math.cos(yaw0 / 2)]
     PRE_OFF, PRE_IDLE, PRE_UP = 5.0, 3.0, 1.2
     pre = {"go": False}
 
@@ -3109,7 +3118,7 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
                 rpm, pname = 1700.0 * min(1.0, (e - PRE_OFF) / 1.5), "Motors started"
             else:
                 rpm, pname = 1700.0 + (RPM_HOVER - 1700.0) * min(1.0, (e - PRE_OFF - PRE_IDLE) / PRE_UP), "Taking off"
-            ground_sample(time.time() - t_wall0, p0, [0.0, 0.0, 0.0, 1.0], rpm, pname)
+            ground_sample(time.time() - t_wall0, p0, q0, rpm, pname)
             time.sleep(0.1)
     pre_th = threading.Thread(target=preflight, daemon=True)
     pre_th.start()
@@ -3246,6 +3255,8 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
         last["tw"] = tw
         if last.get("replan"):
             tel_q("plan", plan_msg(last.pop("replan"), tw))
+        if math.hypot(float(p[0]) - p0[0], float(p[1]) - p0[1]) < 3.0 and float(p[2]) < p0[2]:
+            p = [float(p[0]), float(p[1]), p0[2]]           # (on the pad: the gear stands on it, it does not sink in)
         tel_q("drone", {"t": tw, "sim_t": round(t, 2), "pos": [round(float(v), 3) for v in p], "quat": [round(v, 4) for v in q],
                                 "err": round(st["err"], 3), "wind": round(st["wind_speed"], 1), "wind_vec": [round(v, 2) for v in st["wind"]],
                                 "wind_speed": round(math.hypot(st["wind"][0], st["wind"][1]), 1), "wind_mean": round(st["wind_speed"], 1),
@@ -3257,7 +3268,7 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
                                 "thrust": [round(float(v), 1) for v in Tr],
                                 "rpm": [round(RPM_HOVER * math.sqrt(max(0.0, float(v)) / Fl.HOVER)) for v in Tr],
                                 "rpm_mean": round(sum(RPM_HOVER * math.sqrt(max(0.0, float(v)) / Fl.HOVER) for v in Tr) / 6),
-                                "gear_l": round(g - 90.0, 1), "gear_r": round(90.0 - g, 1),
+                                "gear_l": round(-GEAR_DOWN * (1 - g / 90.0), 1), "gear_r": round(GEAR_DOWN * (1 - g / 90.0), 1),
                                 "tilt": round(-tilt, 1), "landed": False,
                                 # the wind's push on the drone (N) and the moment it makes about its centre (N m)
                                 "wf": [round(float(v), 2) for v in st.get("wind_force", [0, 0, 0])],
@@ -3279,7 +3290,7 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
             ctx.progress(min(97, 3 + 94 * last["prog"]), "%s · %.0f %%" % (st["pass"] if st["part"] != "transfer" else "moving", 100 * last["prog"]))
 
     ctx.telemetry("event", {"t": _clock(), "text": "Flying with %s in %.0f m/s wind" % (label, wind)})
-    res = Mi.fly(W, act_fn, wind_mps=wind, seed=int(_num(ctx, "seed", 1)) + 7, photo_every_m=_num(ctx, "photo_every", 2.0),
+    res = Mi.fly(W, act_fn, wind_mps=wind, seed=int(_num(ctx, "seed", 1)) + 7, photo_every_m=_num(ctx, "photo_every", 2.0), yaw0=yaw0,
                  on_tick=tick, on_photo=on_photo if photos else None, controls=ctl,
                  rth=lambda: "battery at its 30 % reserve" if last["bat"] < RESERVE else ("inspection called off" if ctl.finish else None))
     # the queue played out, then back to sending straight away
@@ -3328,7 +3339,7 @@ def fly_live(ctx, W, act_fn, wind, speed=2.0, label="", photos=True, on_photo=No
                     cy, sy, cr, sr = math.cos(yw / 2), math.sin(yw / 2), math.cos(r / 2), math.sin(r / 2)
                     q = np.array([sr * cy, sr * sy, cr * sy, cr * cy])
             ground_sample(tw0 + 0.05 + e, [float(v) for v in P], [float(v) for v in q], 0.0, msg,
-                          {"crashed": True, "landed": False, "gear_l": last.get("gear", 0.0) - 90.0, "gear_r": 90.0 - last.get("gear", 0.0)})
+                          {"crashed": True, "landed": False, "gear_l": -GEAR_DOWN * (1 - last.get("gear", 0.0) / 90.0), "gear_r": GEAR_DOWN * (1 - last.get("gear", 0.0) / 90.0)})
             if down and e - e_down > 4.0:
                 break
             if e > 40:

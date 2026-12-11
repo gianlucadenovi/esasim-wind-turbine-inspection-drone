@@ -1,5 +1,5 @@
 <!-- esasim: cover -->
-![Wind turbine inspection drone](assets/cover.svg)
+![Wind turbine inspection drone](assets/cover.jpg)
 <!-- /esasim: cover -->
 
 <div align="center">
@@ -158,7 +158,7 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Workspace blocks it uses
 
-- [Wind turbine inspection drone](blocks/ws-wind-turbine-inspection-drone) · version 41
+- [Wind turbine inspection drone](blocks/ws-wind-turbine-inspection-drone) · version 42
 - [Findings with photos](blocks/ws-findings-with-photos) · version 1
 - [Turbine and drone probe (scratch)](blocks/ws-turbine-and-drone-probe-scratch) · version 6
 
@@ -172,6 +172,7 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [README_692872780.md](assets/README_692872780.md) · 4.0 KB
 - [cover_333380157.webp](assets/cover_333380157.webp) · 32 KB
 - [cover_692872780.webp](assets/cover_692872780.webp) · 17 KB
+- [covers/928cafd0-3f68-4d04-a454-63f08750897f.png](assets/covers/928cafd0-3f68-4d04-a454-63f08750897f.png) · 546 KB
 - [demo_333380157.json](assets/demo_333380157.json) · 105 KB
 - [demo_692872780.json](assets/demo_692872780.json) · 29 KB
 - [flight_333380157.csv](assets/flight_333380157.csv) · 531 KB
@@ -225,7 +226,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [hexa_xt2__prop_6__ReflectiveA06D23_333380157.obj](assets/hexa_xt2__prop_6__ReflectiveA06D23_333380157.obj) · 105 KB
 - [models/drone.glb](assets/models/drone.glb) · 44 KB
 - [models/lighthouse.glb](assets/models/lighthouse.glb) · 3.0 MB
-- [models/rocks.glb](assets/models/rocks.glb) · 1.9 MB
-- and 101 more
+- and 102 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.

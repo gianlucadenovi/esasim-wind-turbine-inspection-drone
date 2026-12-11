@@ -49,6 +49,13 @@
             "in": "repo"
         },
         {
+            "path": "covers/928cafd0-3f68-4d04-a454-63f08750897f.png",
+            "size": 559243,
+            "sha256": "90eceada31834564f763f7e9e12b6e931016f2ad5cf1a21af74be23c739178d1",
+            "zip": "assets/covers/928cafd0-3f68-4d04-a454-63f08750897f.png",
+            "in": "repo"
+        },
+        {
             "path": "demo_333380157.json",
             "size": 107141,
             "sha256": "3c6a2ea727de2d04b3408285772796cbad4b805c036c73411e826654e216bc27",
@@ -541,7 +548,7 @@
         {
             "path": "scenes/main.scene.json",
             "size": 4314,
-            "sha256": "01d735eaeddd59d67f7846f6196c2ce0715263a8d0af8f08f0f12bbc6c586907",
+            "sha256": "6dc2a5841fb8a358f1bf43e55b7da01daa30e86070f0ad1fa89f4ae42dd3616d",
             "zip": "assets/scenes/main.scene.json",
             "in": "repo"
         },
@@ -1134,5 +1141,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-09T23:23:14+00:00"
+    "saved": "2026-12-11T16:55:00+00:00"
 }
